@@ -114,16 +114,20 @@ Then the following input values (left) will format as shown on the right of this
 ! Input 
 ! Output 
 ! Comments
-|- 10000uf 
+|- 
+| 10000uf 
 | 0.01F 
 | Undesirable units
-|- 345uf 
+|- 
+| 345uf 
 | 0.345E-3F 
 | Undesirable units and format
-|- 3.56uf 
+|- 
+| 3.56uf 
 | 3.56uF 
 | OK
-|- 0.398uf 
+|- 
+| 0.398uf 
 | 0.398uF 
 | OK
 |}
