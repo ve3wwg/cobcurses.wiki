@@ -1,0 +1,30 @@
+=SCRFSTA.X Indexed Sequential File=
+This file contains information about field states (field states do not apply to 3270 mode screens).
+
+==SCREEN-FS Copy Book==
+<pre>
+            10  SCR-FST-KEY.
+                20  SCR-FST-SCREEN-NAME         PIC X(16).
+                20  SCR-FST-STATE-NO            PIC 999.
+            10  SCR-FST-FIELD-NO                PIC 999.
+            10  SCR-FST-BACK-TO                 PIC 999.
+            10  SCR-FST-FORWARD-TO              PIC 999.
+            10  SCR-FST-ESCAPE-TO               PIC 999.
+            10  SCR-FST-SLASH-TO                PIC 999.
+            10  SCR-FST-GROUP-HEADER            PIC X.
+            10  SCR-FST-STATE-COBOL-NAME        PIC X(24).
+</pre>
+==Description==
+The key fields are SCR-FST-SCREEN-NAME (screen name) and SCR-FST-STATE-NO (state number).
+
+Value SCR-FST-FIELD-NO identifies the field number, to which the state applies (the field is defined in SCRFDEF.X).
+
+The values (all prefix with "SCR-FST-") BACK-TO, FORWARD-TO, ESCAPE-TO, and SLASH-TO all reference new state numbers. The special state number zero is used when the field state machine is to stop and return control to the calling application. These all specify new state values when the user is going back to the previous field, forward to the next field, escaping the current field, or slashing to the next field respectively.
+
+When an event (say "escape") is being ignored, then the state number (SCR-FST-ESCAPE-TO in this example) will list the same state number as the current record's (SCR-FST-STATE-NO).
+
+When SCR-FST-GROUP-HEADER is set to 'Y', this indicates that this state is the group header for another subset of states. Normally the input starts at state number 1, and works through each state (often state number and the field number is identical in this case, though it need not be so). However, you could have other small groups of input state sequences, where for example, one or more inputs are required to search for a record. In this second example, the first of this group of states, should have its flag set to 'Y'.
+
+Currently the SCR-FST-GROUP-HEADER is ignored. It is planned that this flag will help in the automatic code generation in a future version of CobCurses.
+
+The field SCR-FST-STATE-COBOL-NAME, when it contains a valid COBOL name, causes CobCurses to generate 77 items in the WORKING-STORAGE SECTION, that identifies the state by name. If the name that was given in SCR-FST-STATE-COBOL-NAME as "SEARCH-STATE-START", then a generated constant named FSEQ-SEARCH-STATE-START will be defined and associated with the state number used (SCR-FST-STATE-NO). This allows your application to safely use meaningful state names as opposed to hard-coded state numbers.
