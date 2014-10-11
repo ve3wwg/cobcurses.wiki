@@ -1,7 +1,7 @@
 =Initializing Your CobCurses Database=
 CobCurses makes use of a number of Indexed Sequential files to store its definitions of screens, fields and other screen components. This was temporarily done during the "make" step, but now it will be necessary to initialize and create these files for your own personal use. This is done by using the provided CobCurses init-cobcurses command:
 
-__//**Note:**//__ The original command name was init-cobcurses. But this has changed to **init-cobc** in a more recent release, and so this example display is somewhat out of date.
+<ul>'''Note:'''</u> The original command name was init-cobcurses. But this has changed to '''init-cobc''' in a more recent release, and so this example display is somewhat out of date.
 <pre>
 $ init-cobc
 Initializing Indexed files in /home/snark/cobcurses/data :
