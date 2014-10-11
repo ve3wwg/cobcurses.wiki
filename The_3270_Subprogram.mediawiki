@@ -1,0 +1,84 @@
+=The 3270 Mode Screen Subprogram=
+Once the main program has taken care of CobCurses initialization (and will perform the shutdown), all the subprogram has to worry about is to draw the screen and perform screen I/O using the facilities provided.
+==Opening Files==
+Subprograms usually need to open one or more files. If you want to take advantage of [[API_NC-EDIT-PATHNAME|NC-EDIT-PATHNAME]], you can have your files location based upon environment variables. See the link [[Opening_Files|Opening Files]] for more information.
+==Program Linkage==
+The COBOL subprogram that is called, must have access to the CobCurses global areas. This is done by defining the globals in the LINKAGE SECTION:
+<pre>
+        LINKAGE SECTION.
+            COPY COBCURSG.
+        PROCEDURE DIVISION USING NC-COBCURSES.
+</pre>
+This conveniently declares the CobCurses global items to the subprogram, and allows the subprogram to access the passed main program's area. This allows main and subprogram to use the same CobCurses global areas. //This is essential for proper operation.//
+==Local Data Items==
+Action mode screens, also must store information about fields and field states in arrays. Since these are local to the current screen, they are not usually shared with other modules. So this is declared by the use of copy book [[COBCURSL_Explained|COBCURSL]] (think "Locals") in your WORKING-STORAGE SECTION:
+<pre>
+        DATA DIVISION.
+        ...
+        WORKING-STORAGE SECTION.
+            ...
+            COPY COBCURSL.
+</pre>
+Unfortunately, there are often dependencies (in [[COBCURSQ_Explained|COBCURSQ]]) that may require the following additional copy books, to be placed ahead of the COBCURSL copy book:
+<pre>
+            COPY COBCATTR.
+            COPY COBCCOLOUR.
+</pre>
+You might try leaving them out initially, and include them only if symbols come up undefined in the compile.
+==Screen Specific Data Items==
+If you have designed your screen with the Screen Designer, one of the generated copy books will include definitions of WORKING-STORAGE data items. For the demo [[Template_Programs|Template program]], this involves the following copy book:
+<pre>
+        COPY TEMPLATE-WS.
+</pre>
+This will declare all of the data items necessary to support the "template" screen.
+==Screen Initialization==
+Within the PROCEDURE DIVISION, initialization must be performed by all action mode screens is to initialize and clear the screen:
+<pre>
+        PERFORM NC-INIT-3270.
+        PERFORM NC-CLEAR.
+</pre>
+Notice that a 3270 mode screen must call [[API_NC-INIT-3270|NC-INIT-3270]] (not [[API_NC-INIT|NC-INIT]]).
+==Drawing the Screen==
+After the screen has been initialized and cleared by NC-CLEAR, you can include the procedure division generated code. For the template program this is:
+<pre>
+        COPY TEMPLATE-PD.
+        PERFORM NC-DRAW-SCREEN.
+        PERFORM NC-CLEAR-FIELDS.
+        PERFORM NC-DRAW-FIELDS.
+</pre>
+The [[Template_Programs|TEMPLATE-PD]] code initializes the arrays to define screen background texts, fields and field state arrays. Calling NC-DRAW-SCREEN draws the screen background text (this only needs to be done once). The use of [[API_NC-CLEAR-FIELDS|NC-CLEAR-FIELDS]] makes certain that all of the input fields are containing blanks (optional). The routine [[API_NC-DRAW-FIELDS|NC-DRAW-FIELDS]] then paints all of the fields on the screens prior to any screen I/O operations. At this point, the user should be able to see a final screen, with the exception that no field has received the input focus.
+==Specifying the Starting Field==
+The 3270 mode form does not use a state array like action mode screens. It is only necessary to specify the starting field number to use:
+<pre>
+        MOVE 1 TO NC-FIELD-NUMBER.
+</pre>
+In the example shown, this screen will start with the input focus in the first field.
+==Declaring the Callbacks==
+3270 mode screens do not use callbacks, so you do not need to specify null paragraphs. This is already done in the copy book [[COBC3270_Explained|COBC3270]] (see below).
+==Including API Support==
+API support for the screen functions is primarily provided by using the copy book [[COBCURSQ_Explained|COBCURSQ]] at the tail end of your PROCEDURE DIVISION. For 3270 form support, you also need to include the [[COBC3270_Explained|COBC3270]] copy book:
+<pre>
+            COPY COBCURSQ.
+            COPY COBC3270.
+
+</pre>
+These copy book defines all of the paragraph names (like [[API_NC-DRAW-FIELDS|NC-DRAW-FIELDS]]) that will interface between your COBOL program and the CobCurses shared library. The [[COBC3270_Explained|COBC3270]] copy book defines the 3270 mode interfaces and provides null callback paragraphs, so that you won't need to specify them (they will be unused, but are necessary to make the compile succeed).
+
+__'''''Note:'''''__ It is __not__ necessary and //undesirable// to include copy book [[COBCURSP_Explained|COBCURSP]] in your screen module. Unless you have combined the main program with the screen subprogram, do __not__ include [[COBCURSP_Explained|COBCURSP]]. The COBCURSP copy book is only needed for access to the routines [[API_NC-OPEN|NC-OPEN]] and [[API_NC-CLOSE|NC-CLOSE]], and may otherwise be omitted.
+==Invoking the Field State Machine==
+Once you have all of the initialization taken care of, you may then invoke the Field State Machine (FSM) to handle all of the screen input. As part of this processing, no callbacks will occur and the routine returns to your program the moment the Enter (return) key or function (PF) key has been pressed. If necessary, your program can then verify the field data further and re-invoke the [[API_NC-3270-STATE-MACHINE|NC-3270-STATE-MACHINE]] if necessary (NC-FIELD-NUMBER indicates the field of initial focus):
+<pre>
+        PERFORM NC-3270-STATE-MACHINE.
+</pre>
+==Screen Termination==
+If you are using the subprogram approach for each screen, then you must assume that the main program may invoke another screen (action mode or 3270 mode). So your screen should only perform the following as part of its shutdown:
+# Close files it has opened and any other application cleanup
+# Clear the screen by calling [[API_NC-CLEAR|NC-CLEAR]]
+Here is an example finalization paragraph:
+<pre>
+    9000-FINALIZE.
+        CLOSE CUSTOMERS-FILE.
+        PERFORM NC-CLEAR.
+        EXIT.
+</pre>
+After this, the control passes back to the main program. If the main program is designed to call another screen, it can do so. Otherwise, the main program will call upon [[API_NC-CLOSE|NC-CLOSE]] and terminate.
