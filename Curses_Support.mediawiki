@@ -1,0 +1,19 @@
+=Support for curses(3X)/ncurses(3X)=
+The basic needs of an ncurses(3X) programmer are provided by the CobCurses project at this point. There is no support for panels or curses menu panels at this time.
+
+All basic functionality is provided by a NC-* perform call to do the following:
+
+* Open/Close terminal for ncurses display
+* Clear screen, to end of line/screen
+* Move cursor
+* Display character or string
+* Get a character or keycode
+* Set attributes
+* Configure a colour pair
+* Set colour pair
+
+Programming using ncurses(3X) functionality alone in Cobol is rather clumsy, and will result in large and buggy programs. The reader is encouraged to take advantage of the Screen Designer and the “field concepts” supported by the Field State Machine (FSM).
+
+However, the curses(3X) interface provided by CobCurses does allow applications to meet custom needs that the general framework does not support. See the API section of the manual for a list of routines and calling requirements.
+----
+'''Next: [[CobCurses_Concepts|CobCurses Concepts]]'''
