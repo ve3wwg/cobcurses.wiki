@@ -1,0 +1,63 @@
+=NC-PUT-TEXT=
+This routine puts information into a CobCurses field on the screen. If the “window length” of the field is less than the buffer size, the text is automatically truncated on the right hand side. The attribute and colour used for the field is as it would be for field input (unless it is a read-only field). This routine is the normal way to populate a read-only field. It can also be used for input fields when the input is reformatted, as might be done with a numeric item and a special picture format.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-PUT-TEXT
+</pre>
+===Inputs===
+<pre>
+    01  NC-FIELD-DESCRIPTORS.
+        10  NC-FIELD-NUMBER             PIC 99 COMP-5.
+        10  NC-FDESC OCCURS 1 TO 80 TIMES.
+            20  NC-FDESC-LINE           PIC 9999 COMP-5.
+            20  NC-FDESC-COLUMN         PIC 9999 COMP-5.
+            20  NC-FDESC-ADDRESS        POINTER.
+            20  NC-FDESC-LENGTH         PIC 9999 COMP-5.
+            20  NC-FDESC-WINLENGTH      PIC 9999 COMP-5.
+            20  NC-FDESC-CLEAR          PIC X.
+            20  NC-FDESC-UPPERCASE      PIC X.
+            20  NC-FDESC-MASK           PIC X.
+            20  NC-FDESC-NOT-BLANK      PIC X.
+            20  NC-FDESC-YN             PIC X.
+            20  NC-FDESC-RESTRICT       PIC 9999 COMP-5.
+            20  NC-FDESC-SIGNED         PIC X.
+            20  NC-FDESC-DIGITS         PIC 9999 COMP-5.
+            20  NC-FDESC-DECPLACES      PIC 9999 COMP-5.
+            20  NC-FDESC-VERIFY         PIC X.
+            20  NC-FDESC-VISIBLE        PIC X.
+            20  NC-FDESC-IGNORE-CHGS    PIC X.
+            20  NC-FDESC-INFO           POINTER.
+            20  NC-FDESC-INFOLEN        PIC 9999 COMP-5.
+            20  NC-FDESC-CHG-FLAG       PIC X.
+                88  NC-FDESC-CHANGED    VALUE 'Y'.
+            20  NC-FDESC-COLOUR-FLAG    PIC X.
+            20  NC-FDESC-COLOUR-PAIR    PIC 999 COMP-5.
+
+</pre>
+===Outputs===
+<pre>
+    01  NC-COBCURSES.
+        01  NC-LOCALS-77.
+            10  NC-TEMP-COLOUR-PAIR         PIC 999 COMP-5.
+        10  NC-FIELD.
+            20  NC-FIELD-Y              PIC 9999 COMP-5 VALUE 1.
+            20  NC-FIELD-X              PIC 9999 COMP-5 VALUE 1.
+            20  NC-FIELD-LENGTH         PIC 9999 COMP-5 VALUE 0.
+            20  NC-FIELD-WINLEN         PIC 9999 COMP-5 VALUE 0.
+            20  NC-FIELD-BUFFER         POINTER VALUE NULL.
+            20  NC-FIELD-CLEAR          PIC X VALUE 'Y'.
+            20  NC-FIELD-UPPERCASE      PIC X VALUE 'Y'.
+            20  NC-FIELD-MASK           PIC X VALUE 'N'.
+            20  NC-FIELD-NOT-BLANK      PIC X VALUE 'N'.
+            20  NC-FIELD-RESTRICT       POINTER VALUE NULL.
+            20  NC-FIELD-SIGNED         PIC X VALUE 'N'.
+            20  NC-FIELD-DIGITS         PIC 9999 COMP-5 VALUE 0.
+            20  NC-FIELD-DECPLACES      PIC 9999 COMP-5 VALUE 0.
+</pre>
+# This call implies calls to [[API_NC-SELECT-FIELD|NC-SELECT-FIELD]] and [[API_NC-PUT-TEXT-RAW|NC-PUT-TEXT-RAW]].
+# NC-SELECT-FIELD modifies the value NC-TEMP-COLOUR-PAIR.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
