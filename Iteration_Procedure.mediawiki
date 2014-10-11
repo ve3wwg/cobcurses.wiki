@@ -1,0 +1,14 @@
+=Iterating Through an Associative Array=
+The procedure for iterating through an associative array consists of the following basic steps:
+# Calling [[COBCURSEX-ASSOC-FIRST]] to return the handle to the first item in the array, if any (check the RETURN-CODE).
+# Obtain the item key and data, just key or just data using [[COBCURSEX-ASSOC-FETCH-X]], [[COBCURSEX-ASSOC-FETCH-KEY-X]] or [[COBCURSEX-ASSOC-FETCH-DATA-X]] respectively.
+# Call [[COBCURSEX-ASSOC-NEXT]] to get successive items (check the RETURN-CODE).
+# Provided that step 3 succeeded, repeat steps 2 and 3 until no further items are returned.
+
+If you need to know in advance how many iterations will be involved, you may call [[COBCURSEX-ASSOC-COUNT]] to determine how many items will be returned.
+
+==Note:==
+* At the present time, there is no facility to iterate through all instances of defined associative arrays. Your application will need to keep track of them separately, perhaps in another associative array.
+
+----
+Return to [[Associative_Arrays|Associative Arrays API]]
