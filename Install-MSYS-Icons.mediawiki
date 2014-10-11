@@ -1,0 +1,76 @@
+=MSYS Manual Setup and Icon Creation=
+There are two things that need further attention:
+# File system linkage to your C:\MinGW environment (/etc/fstab)
+# An icon for running in the C:\MinGW environment
+===MSYS /etc/fstab===
+
+----
+'''''NOTE:'''''
+
+You might not have to do this step, if the setup script was successful earlier. Check for the MSYS file /etc/fstab (C:\MinGW\MSYS10.0\etc\fstab). //If it exists, and is populated, then skip this intervention step.//
+
+----
+
+To get our MSYS build environment setup completed, we need to configure a "mount". You should now have an MSYS icon on your desktop, so click that. Then perform the following:
+<pre>
+$ cd /etc
+$ cat >fstab
+C:/MinGW /mingw
+$
+</pre>
+If you chose a different location for your C:\MinGW directory, be sure to substitute its location in the above. The input to the cat command is terminated by typing ^D (Control-D).
+
+If you had performed an ls of /mingw before, it would have been an empty directory. But if you
+setup of /etc/fstab correctly (as shown above), it should now show the contents of your C:\MinGW directory:
+<pre>
+$ ls /mingw
+COPYING      MinGW-5.1.3.exe  doc      installed.ini  man
+COPYING.LIB  MinGW.url        include  lib            mingw32
+MSYS1.0      bin              info     libexec        uninst.exe
+$
+</pre>
+So within your MSYS environment, /mingw will refer to those files found in C:\MinGW. Other directories and files found starting with root (/), refer to files in the MSYS environment only. This is a little confusing at first, but this will become clearer as you work with it more.
+==MinGW Icon==
+At this point, you now have a working "build" environment. You should have an "MSYS" icon installed on your desktop. Double-click that, to bring up an MSYS rxvt terminal window, from which you can perform the following steps.
+
+It is convenient however, at this point, to set up an icon for the console window. To do so, first create a spath.bat file as shown below:
+<pre>
+$ cd /mingw
+$ cat >spath.bat
+PATH=C:\MinGW\BIN
+set COB_LIBRARY_PATH=C:\MinGW\lib
+$
+</pre>
+Add any other directories as you see fit to the PATH variable, but this is probably sufficient. The COB_LIBRARY_PATH is for Open-Cobol's use later on.
+
+Now create a shortcut by doing:
+# Right-click on the desktop and choose '''New'''->'''Shortcut'''
+# Browse or enter "'''C:\WINDOWS\system32\cmd.exe'''"
+# Click "'''Next'''"
+# Click "'''Finish'''"
+# Right click on your new shortcut's icon, and choose "'''Properties'''"
+# In the "Shortcut" tab, change "'''Start in:" to C:\MinGW'''
+# Optionally: Clock on "Change Icon" and choose '''C:\MinGW\MSYS1.0\msys.ico''', and click OK.
+# Optionally change font and screen size information
+# Click OK again.
+
+Now when you click on that console window icon, you should be presented with a console window with the current directory set to C:\MinGW. To set your environment, invoke the SPATH.BAT file. Once you've done that, you should be able to verify that gcc can be executed:
+<pre>
+Microsoft Windows XP [Version 5.1.2600]
+(C) Copyright 1985-2001 Microsoft Corp.
+
+C:\MinGW>SPATH
+C:\MinGW>PATH=C:\MinGW\bin
+C:\MinGW>set COB_LIBRARY_PATH=C:\MinGW\lib
+C:\MinGW>gcc --version
+gcc (GCC) 3.4.2 (mingw-special)
+Copyright (C) 2004 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+</pre>
+
+Now you have verified that you have a working MSYS build environment, and a working MinGW console window to do any MinGW only testing in.
+
+At this point, you might want to install these two icons into your task bar, for your own personal convenience.
+----
+Next: '''[[Install-MinGW-libgmp|Install libgmp]]''' (if building from CVS sources, next is '''[[Install-MinGW-bison|Installing bison]]''')
