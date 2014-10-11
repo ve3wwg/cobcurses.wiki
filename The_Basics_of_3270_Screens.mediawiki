@@ -1,0 +1,17 @@
+=The Basics of Creating a 3270 Mode Screen=
+The overall procedure is very similar to [[The_Basics_of_Action_Mode_Screen|the basics for action mode screens]], except that you can omit a few things.
+==The Overall Procedure==
+# [[Define_Your_Screen|Define your screen "name".]]
+# [[Paint_Your_Screen|Paint your screen background]].
+# [[Define_Character_Sets|Optionally define any restricted character sets]]
+# [[Define_Your_Fields|Define your input and display fields]]
+# [[Generate_Copy_Books|Generate your screen and field copy books]]
+# [[Your_Main_Program|The main program]]
+# [[The_Subprogram|The 3270 screen subprogram]]
+
+If you are comparing the overall procedure to the action mode screen design, you'll note that the steps that included defining an action field and defined field states has been eliminated. 3270 mode programs do not use a CobCurses "action field", and do not operate on a field state array.
+
+If you haven't already done so, it is a good idea to read/review the [[General_Documentation|User Guide]] document. The success of using CobCurses depends upon the proper application of certain design conventions. These are all described in the [[General_Documentation|User's Guide]].
+
+----
+Return to the [[Programmers_Guide|Programmer's Guide]]
