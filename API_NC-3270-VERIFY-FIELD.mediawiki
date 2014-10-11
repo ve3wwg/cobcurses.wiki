@@ -1,0 +1,17 @@
+=NC-3270-VERIFY-FIELD=
+This routine allows the application program verify a single field within the form. Simply specify the field number in NC-FIELD-NUMBER and consult the NC-FIELD-NUMBER upon return.
+==Copy Book==
+[[COBC3270_Explained| COBC3270]]
+===Call===
+<pre>
+    PERFORM NC-3270-VERIFY-FIELD
+</pre>
+===Inputs===
+* NC-FIELD-NUMBER
+===Outputs===
+* NC-FIELD-NUMBER is set to zero if validation successful, else it retains its original value.
+===Notes===
+# When the NC-FIELD-NUMBER is cleared to zero, this indicates that the field validated sucessfully. Otherwise the field number in error will remain in the value NC-FIELD-NUMBER.
+
+----
+Return to the [[Programmers_Guide_Index|]][[COBC3270_Explained|COBC3270 API Index]].
