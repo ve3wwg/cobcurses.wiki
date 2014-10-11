@@ -1,0 +1,32 @@
+=NC-RESET-CHANGES=
+This routine resets the “changed” flag for all defined fields.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-RESET-CHANGES
+</pre>
+===Inputs===
+None.
+===Outputs===
+The following values are affected in copy book COBCURSL:
+<pre>
+    01  NC-FIELD-DESCRIPTORS.
+        10  NC-FIELD-NUMBER             PIC 99 COMP-5.
+        10  NC-FDESC OCCURS 1 TO 80 TIMES.
+            20  NC-FDESC-CHG-FLAG PIC X.
+                88  NC-FDESC-CHANGED VALUE 'Y'.
+</pre>
+The values affected in copy book COBCURSG are:
+<pre>
+    01  NC-COBCURSES.
+        10  NC-FIELD.
+            20  NC-FIELD-CHG-FLAG       PIC X VALUE ' '.  
+                88  NC-FIELD-CHANGED    VALUE 'Y'.
+</pre>
+The value NC-FIELD-CHG-FLAG is reset to the value 'N'.
+# The values for all NC-FDESC-CHG-FLAG(*) are reset to 'N'.
+# The value in NC-FIELD-NUMBER is destroyed.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
