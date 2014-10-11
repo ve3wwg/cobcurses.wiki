@@ -1,0 +1,14 @@
+=Change Log - Release 0.40=
+This release was made on January 11, 2007. Consists mainly of bug fixes.
+==Changes==
+# Bug regarding screen titles is now fixed in BGGEN.cob.
+# Endianness of the OpenCobol compiler should no longer be an issue. All affected CobCurses COMP items now use COMP-5 so that communication with cobcurses.c is ok.
+# Bootstraped Screen Designer 2 (SD002) has been completed. Some features are still outstanding, but SD002 should be quite usable now.
+# The field maintenance screen has been optimized for faster field creation. Options can be visited on an as needed basis, rather than having to go through all input fields on the screen.
+# Improvements to BGGEN.cob :
+## Now suppresses 01 level headings for sections that are lacking items (10 level items).
+## Now automatically replaces double quotes in screen background text with single quotes to allow compiles to succeed, when generating files. The original text is preserved on the file.
+# Text file unload/load utilities now available for backing up the screen database. The text files are editable if you want to clone screens.
+
+----
+Release 0.40
