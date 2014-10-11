@@ -1,0 +1,32 @@
+=Field Maintenance Screen Fields=
+==1.Field No.==
+[[image:Field_Number.PNG align="left"]] This is the field number that you choose, using the guidelines above. The Screen Designer will generate constants of the form FNO-name to allow the programmer to refer to fields by number in a symbolic fashion. Avoid using hard coded field numbers in your Cobol source code.
+==2.Name==
+[[image:Field_Name.PNG align="left"]] This is the Cobol name of the field you are defining. The input fields will get a buffer declaration of the form FLD-name where name is the part you supply. The length of this character buffer will be specified by field #6 (Length).
+==3.Description==
+[[image:Field_Description.PNG align="right"]] The content of this field is for documentation purposes only. It’s content may appear in a few generated places in the source code comment.s
+==4.Line and 5.Col==
+[[image:Field_Line_Col.PNG align="left"]]These are the line and column starting positions of the field respectively. Normally, you will initially just press Return to accept zero for these inputs. The screen painter will be able to point at the position of the field later on. If however, you know exactly what the line and column coordinates are, then they can be entered.
+==6.Length==
+[[image:Field_Length.PNG align="right"]] This is the required buffer length of the input field. One powerful feature of Screen Designer is that the input fields can be longer than their windows on the screen itself (they are self scrolling). If you need to make the screen length (window) shorter than the actual buffer length, you will specify this in field 17 (Window).
+
+Note that the length of binary input fields (Y/N) should be one.
+==7.Help Info==
+[[image:Field_Help.PNG align="left"]] The contents of this field are displayed on the status line whenever the user is visiting the field being defined (by default). Note that pre-emptive messages can be displayed for a given field if used by the program (NC-PUT-MESSAGE-OVERRIDE or NC-PUT-ERROR-OVERRIDE).
+==Action==
+[[image:Field_Action.PNG align="right"]] The field number is not shown for the action field, but following actions are supported in the Field Design and Maintenance screen:
+* S - Save record
+* E - Exit program
+* N - New record
+* D - Delete record
+* C - Cancel record
+* F - Find record (by field number)
+* P - Paint (locate a field)
+* # - Field # to edit
+Most of these actions should be obvious now that you know how they work in the main screen. The Paint action invokes the same screen painter you saw before from the main screen. You can still make changes to the background if necessary, but its main purpose from this launching point is to //point at your field’s line and column number//. When you //exit// from the paint mode, your //field’s line and column numbers will be updated// with the last cursor position used (screen field numbers 4 and 5).
+
+===__//Warning//__===
+//Be careful with the use of the Paint action. Returning from the paint mode screen can __unintentionally__ alter the line and column of the field definition currently being displayed, if you end up saving that change. If it has changed and you don’t want to keep it, just use the Cancel option to avoid being prompted to save the change later.//
+----
+
+'''Next:''' [[Field_Definition_Options|Field Definition Options]]
