@@ -1,0 +1,15 @@
+=Change Log - Release 0.92=
+This release was made on May 14, 2007. Its main enhancement was the movement of code from the copy book [[COBCURSQ_Explained|COBCURSQ]] to shared library modules. In addition to this, pathname editing became possible with the addition of the [[API_NC-EDIT-PATHNAME|NC-EDIT-PATHNAME]] routine and the documentation moved from the unportable MS Word document to the SourceForge wiki resource.
+==Changes==
+# The major change at this release was the incorporation of the GNU autoconf and automake tools into the project. This should make CobCurses much more portable and ease the compile and subsequent install of the package.
+# Added option NC-NO-RECOVERY (COBCURSG), for [[API_NC-INIT|NC-INIT]] / [[API_NC-INIT-3270|NC-3270-INIT]]. Setting the flag to 'Y' disables any exit processing that would normally occur after a program abort.
+# Moved 77 items in [[COBCURSG_Explained|COBCURSG]] to 01 level named NC-LOCALS-77, for libcobcurses.sl support.
+# Copy book COBCPARMS was created to support consistent parameter passing into and within the libcobcurses.sl shared library.
+# Most of the code that previously existed in copy book [[COBCURSP_Explained|COBCURSP]]/[[COBCURSQ_Explained|Q]], has now been moved into shared library (module) libcobcurses.sl (.cob). This also includes copy book COBC3270.
+# Added optional ATEXIT_FINALIZATION code in cobcurses.c. By default this is disabled, since libcobcurses.sl is designed to handle the routine cases where endwin() might need to be called.
+# Added environment variable COBCURSES_NORECOVERY=Y so that problem programs can have this feature disabled without requiring a recompile. Note that under Cygwin, leaving this variable defined seems to create program aborts in some cases. Use only as required.
+# COBCURSQ now sports a [[API_NC-EDIT-PATHNAME|NC-EDIT-PATHNAME]] paragraph, to perform environment variable substitutions (recursively) for file name configuration. CobCurses uses the exported variable COBCURSES_DATADIR and COBCURSES_TOPDIR when defined (these have internal defaults if they are not defined).
+# All documentation has moved to the SF wiki resource, for ease of use and ease of maintenance. The documentation is now found here: http://cobcurses.wiki.sourceforge.net
+
+---
+CobCurses Release 0.92 Change Log
