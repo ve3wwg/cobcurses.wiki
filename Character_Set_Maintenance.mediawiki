@@ -1,0 +1,25 @@
+=Character Set Maintenance=
+This screen is invoked from the main screen by action "R". This brings up the following maintenance screen: Release 0.94 and later adds field # 4 (Test Unit Spec.) and read-only field "Value:". These two fields are not associated with "character sets", and should be ignored for character set maintenance.
+
+[[image:ChrSetMaintScreen.PNG]]
+This screen is pretty much self explanatory. It responds to all of the usual Save, Exit, New and Find commands. Browsing of defined character sets is also possible using the cursor up and down keys in field # 1. The "Charset Name" is the key reference for the character set being defined, and the field "Charset Data" contains all the valid characters that belong to the set.
+
+If the blank is to be included in the character set, it must be listed first. Otherwise, the character set definition is logically terminated with the first occurrence of a blank.
+==Units Specification Maintenance:==
+New definitions of units can be added, updated or deleted in the same way that character sets are maintained. To support testing of unit specifications however, there are two new features as of Release 0.94:
+* Action "U" to test "units"
+* Field # 4 to allow data entry tests against the displayed units definition.
+The following is an example units specification for electronic capacitance. The units are in "Farads", but can be more conveniently entered or displayed in:
+* uF - microfarads
+* uuF - micromicrofarads (equivalent to pF)
+* pF - picofarads
+
+The following screen shows what the "U" test would look like. The user has just entered "U" and return causing the screen to test the data in field "2. Charset Data". At the bottom of the screen it reports that there were 3 options and 3 unit specifications. It also indicates that the units specification parsed without errors:
+[[image:UActionTest.PNG]]
+
+===Testing Units Input/Output:===
+
+To make it easier to verify that your units specification string is going to behave correctly, the user can type "4" in the action field to perform tests in field # 4. What you see below is the aftermath of the user typing in the data ".002uf" and pressing return. Field # 4 is reformatted according to the units specification (from field 2), and the "Value:" field at the right. The "Value" field displays the actual number that will be returned to your application as a COMP-2 item (COMP-1 can also be used).[[image:pt002ufTest.PNG]]
+Entering "4" again in the action field will clear field # 4, and allow you to try a new input specification. When you press return, it will reformat the value and place it in field # 4, according to the unit specification. Note also that the status line indicates a successful parse of the units spec. If there was an error in the unit spec, this would be indicated on the status line.
+----
+'''Next:''' [[Code Generation|Code Generation Screen]]
