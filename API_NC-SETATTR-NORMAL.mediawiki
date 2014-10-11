@@ -1,0 +1,31 @@
+=NC-SETATTR-NORMAL=
+This is a convenience routine that merely calls [[API_NC-SET-ATTRIBUTE|NC-SET-ATTRIBUTE]] after moving the value NC-ATTR-NORMAL to NC-ATTRIBUTE. It is equivalent to:
+<pre>
+    MOVE NC-ATTR-NORMAL TO NC-ATTRIBUTE.
+    PERFORM NC-SET-ATTRIBUTE.
+</pre>
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-SETATTR-NORMAL
+</pre>
+===Inputs===
+
+<pre>
+    01  NC-ATTRIBUTE-DEFINITIONS.
+        10  NC-ATTR-NORMAL     PIC 9(18) COMP-5
+                               VALUE ...
+</pre>
+# Find the attribute definitions in copy book [[COBCATTR]].
+===Outputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-TERMINAL-ATTRIUBTES.
+            20  NC-ATTRIBUTE            PIC 9(18) COMP-5.
+</pre>
+===RETURN-CODE:===
+* 0 = Call was successful.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
