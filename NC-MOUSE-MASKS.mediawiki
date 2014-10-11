@@ -1,0 +1,26 @@
+=NC-MOUSE-MASKS=
+This area can return mouse event mask information or specify it when changing the mouse events that the application is interested in:
+<pre>
+            10  NC-MOUSE-MASKS.
+                20  NC-B1-MASK.
+                    25  NC-B1-PRESSED-MSK   PIC X.
+                    25  NC-B1-RELEASED-MSK  PIC X.
+                    25  NC-B1-CLICKED-MSK   PIC X.
+                    25  NC-B1-D-CLICKED-MSK PIC X.
+                    25  NC-B1-T-CLICKED-MSK PIC X.
+                20  NC-B2-MASK.
+                    25  NC-B2-PRESSED-MSK   PIC X.
+                    25  NC-B2-RELEASED-MSK  PIC X.
+                    25  NC-B2-CLICKED-MSK   PIC X.
+                    25  NC-B2-D-CLICKED-MSK PIC X.
+                    25  NC-B2-T-CLICKED-MSK PIC X.
+                20  NC-B3-MASK.
+                    25  NC-B3-PRESSED-MSK   PIC X.
+                    25  NC-B3-RELEASED-MSK  PIC X.
+                    25  NC-B3-CLICKED-MSK   PIC X.
+                    25  NC-B3-D-CLICKED-MSK PIC X.
+                    25  NC-B3-T-CLICKED-MSK PIC X.
+</pre>
+These values will contain only a ‘Y’ or ‘N’, or should be specified as ‘Y’ or ‘N’ when changing the mouse events that the application wishes to respond to.
+
+The flags NC-B1-CLICKED-MSK, NC-B1-D-CLICKED-MSK and NC-B1-T-CLICKED-MSK all refer to single-click, double-click and triple-click respectively for button one. Triple-click tends to be troublesome, and is usually avoided.
