@@ -1,0 +1,47 @@
+=What's New in Release 0.94=
+Started July 30, 2007, last modified September 18, 2007.
+==Data Migration==
+Be sure to visit the "[[Migrating-Data-To-0.94|Data Migration]]" notes if you have data from an existing installation of CobCurses.
+==Enhancements==
+# Added [[NC-EMIT-CSV-HEADINGS]] to allow generation of *.CSV column headings text
+# Added [[NC-EMIT-CSV-RECORD]] to allow generation of *.CSV content
+# Added [[COBCURSES-SCI-NOTATION-COMP-2]] to convert COMP-2 to displayable scientific/engineering formats.
+# Added [[COBCURSES-SCI-NOTATION-COMP-1]] as above, for COMP-1.
+# Added [[COBCURSES-ECVT-COMP-2]] and [[COBCURSES-ECVT-COMP-1]] routines for COMP-2/1 conversions.
+# Modified [[COBCURSES-INIT-PATHNAME]] to accept an omitted argument.
+# Support for Exponential and Engineering input fields being added.
+# sdesign allows specification of COMP-2 or COMP-1 fields.
+# COMP-2 or COMP-1 fields now have CMP-<cobol-name> COMP-X definitions generated and populated by NC-GETTEXT.
+# Unit specifications can be specified in the charsets area (for floating point COMP-X fields).
+# Script [[Command init-cobcurses|init-cobcurses]] has been replaced with Cobol program utils/init-cobc.cob, to allow initialization in a [[http://mingw.org/|MinGW]] environment where this is no shell.
+# Script [[Command sdgenerate|sdgenerate]] has been replaced with Cobol program sdgenerate (utils/sdgenerate.cob). This allows sdgenerate to be used in a non-shelled environment like MinGW.
+# COBCURSG now has a flag for whether the underline attribute is supported (MinGW with pdcurses cannot, since the DOS window cannot).
+# Instructions for Installing OpenCobol were added to the wiki documentation. Special notes for CobCurses in the MinGW environment to be added later.
+# A new flag is available in copy book COBCURSG to indicate if the underline attribute is supported (NC-HAS-UNDERLINE-FLAG).
+# test/testcurses.cob now reports on NC-HAS-UNDERLINE-FLAG
+# Added [[COBCURSES-TEST-UNITS]] to allow sdesign to test a unit specification string from the Character Set Maintenance screen.
+# Routines [[COBCURSES-EDIT-COMP-2]] and [[COBCURSES-EDIT-COMP-1]] were added to support processing of user text input to be converted to COMP-2/COMP-1 types.
+# Routines [[COBCURSES-FORMAT-COMP-2]] and [[COBCURSES-FORMAT-COMP-1]] were added to support COMP-2/1 input fields.
+==Changes==
+# Documented the purpose of each module in the sdesign/sd002*.cob sources.
+# CobCurses Indexed Sequential File SCRFDEF.X now has field SCR-FDEF-COMP-TYPE PIC 99 to allow specification of COMP-1 or COMP-2 fields.
+# Copy book COBCURSL now has an element named NC-FDESC-READ-ONLY to distinguish between a read-only field (rather than using colour information to determine this).
+# Code generator was modified to accomodate the above change.
+# Copy book COBCURSG changed to support COMP-1 or COMP-2 input fields.
+# Copy book BKU-RECD had BKU-FD-COMP-TYPE PIC 99 added to support COMP-1 or COMP-2 fields.
+# The sdesign program was modified to accommodate COMP-1 or COMP-2 input fields.
+# The configure script has been modified to allow a [[http://mingw.org/|MinGW]] build under MSYS.
+# lib/pathname.c was updated to look for "/dev/null". When found in a MinGW environment, the pathname is replaced with the Windows equivalent of "NUL". This affects the CALL "[[COBCURSES-INIT-PATHNAME]]".
+# The title of the screen no longer attempts to use the underline attribute when it is not supported (as with the MinGW port).
+==Fixes==
+# Fixed sdesign to close files prior to CALLing other screen modules. This is necessary when a new screen record is added, to force the write out to the indexed files.
+# sdesign now deletes the associated background, field definitions, and field state records when the main screen record entry has been deleted. Previously, these related records would remain as clutter in the database. A patch file cobcurses_patch-0.93-p1.gz was released for those wishing to include this fix in their 0.93 release.
+# Fixed ./configure to assume /usr/local as the --prefix when left unspecified.
+# The ./configure script should now __unset LPATH__ for HPUX builds automatically now.
+# Fixed cobcurses.c to look for CONTROL('H') in addition to KEY_BACKSPACE, since pdcurses returns ^H, while ncurses/curses returns KEY_BACKSPACE.
+# CobCurses does not try to underline the title of a screen in the MinGW environment. It cannot do so because the console (DOS) window does not support the underline attribute (via pdcurses). Attempting to use underscore causes the text background to become black, the foreground to become low intensity blue, and of course, no underline is shown. Now the code uses #ifdefs BUILD_MINGW to avoid the underline attribute in NC_TITLE of lib/cobcurses.c.
+# Corrected a bug in lib/libcobcurses_codegen.cob that would sometimes cause a field help message to contain a missing blank + 1 garbage character. This was caused by the code looking to skip leading blanks in the nth continuation segment. This has been corrected to not skip leading blanks.
+==Notes:==
+# There is no underline attribute available for console windows (win32)
+# Window resizing may occur under MinGW if the current console uses a non-default font size. The pdcurses package is unable to query the current font (no API exists for this), and when it uses the undocumented API to set colours (for init_color()), it must fallback to the default fonts. To avoid resizing of the window, either change the default fonts to match, or set the properties of the current window to match the defaults.
+# The [[Install-MinGW|MinGW build instructions]] for OpenCobol have been documented.
