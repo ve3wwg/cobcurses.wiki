@@ -1,0 +1,27 @@
+=Omitted CALL Parameters=
+==Calling Program==
+<pre>
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. caller.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 P1            PIC X    VALUE "A".
+       01 P2            PIC X(6) VALUE "NOT OK".
+       PROCEDURE DIVISION.
+           CALL "callee" USING P1 OMITTED.
+           STOP RUN.
+</pre>
+==Called Program==
+<pre>
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. callee.
+       DATA DIVISION.
+       LINKAGE SECTION.
+       01 P1            PIC X.
+       01 P2            PIC X(6).
+       PROCEDURE DIVISION USING P1 P2.
+           IF P2 OMITTED
+              DISPLAY "P2 WAS OMITTED"
+           END-IF.
+           EXIT PROGRAM.
+</pre>
