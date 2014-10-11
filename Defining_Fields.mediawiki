@@ -1,0 +1,24 @@
+=Defining Fields=
+Once you have created a screen and its background image with “paint mode”, you are ready to start defining fields. To enter the field designer, use the action “Q” from the main screen. This brings up the following screen (after we have searched for the first field with Find):
+[[image:Field_Design_Screen.PNG align="left"]]
+
+The blue fields are read-only fields that are there to display related descriptive information. The screen name TEMPLATE and its description from the main screen are show at the top, underneath the screen title line.
+
+Screen designer catalogs all fields by number. You have already seen field numbers used by the action field to allow subsequent editing of a field’s value. For example, in the screen shown above, if you were to enter the number 7 in the action field, the cursor would move to field #7 (Help Info) and allow you to make changes to it (which would need to be subsequently saved to persist). So every of the screen’s fields, whether input or for display purposes only, must have a field number assigned to it.
+==Field Numbering Convention==
+The Screen Designer has been designed around certain conventions. One of these important conventions is the way the fields are numbered. Other conventions are possible, but may provoke more trouble than it is worth.
+
+3270 Mode: The number assignments used for fields are unimportant if you plan to use the 3270 mode. The only requirement for 3270 fields is that the field numbers be unique and <= 80.
+
+Successful application of the Screen Designer will use these field-numbering conventions (in action mode):
+
+# Input fields should start with #1 and be assigned sequentially (as much as possible) until the last input field is reached (these are fields that are part of the “Input Sequence”).
+# The “Action Field” should be numbered higher than the last input sequence field (there can be a gap, to round this number up to the next higher multiple of 10).
+# There can be more than one input sequence defined in a given screen, but the longest most detailed one should be specified as in #1 above. Other input sequences are defined using field states (see a later section).
+# Later when you define “field states”, you will observe that input sequence state numbers will usually match input field numbers (this isn’t mandatory, but it does simplify things and may simplify custom screen code).
+# In simple record maintenance types of screens, field 1 is usually the primary key. There can be alternate keys (and alternate Finds), but field 1 is usually the entire primary key, or the first in a series of primary key fields.
+# When multiple input fields form a primary key, the designer should link these fields together starting at 1. For example a three element primary key may require entry in fields 1, 2 and 3.
+
+To define a new field for your screen, you would use action New, followed by entry of fields 1 through 7. The field number is chosen by you using the guidelines above. In the simple TEMPLATE example, we have the primary key labeled as field 1, and two data fields as fields 2 and 3 (recall from the screen background shown earlier).
+----
+'''Next:''' [[Field_Maintenance_Fields|Field Maintenance Screen Fields]]
