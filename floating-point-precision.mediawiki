@@ -1,0 +1,17 @@
+=Floating Point Precision=
+A binary floating point number consists of a binary mantissa and exponent. The mantissa determines how many digits will be "significant" in your result. Note of course, that other platforms using differing kinds of floating point representations will have slightly differing limits.
+
+On Intel (and several other) Platforms:
+* COMP-2 (C's double type) has up to 17 significant digits of precision ([[http://en.wikipedia.org/wiki/IEEE_754|IEEE 754 standard]]).
+* COMP-1 (C's float type) has up to 7 significant digits of precision ([[http://en.wikipedia.org/wiki/IEEE_754|IEEE 764 standard]]).
+* C's long double type has up to 31 significant digits of precision ([[http://publib.boulder.ibm.com/infocenter/pseries/v5r3/index.jsp?topic=/com.ibm.aix.genprogc/doc/genprogc/128bit_long_double_floating-point_datatype.htm|on IBM's AIX]]).
+
+Since the above values represent maximum values, you should use:
+* 15 digits for COMP-2
+* 6 digits for COMP-1
+
+Using more than the above, can result in difficult to resolve roundoff errors, especially in formatting results (either for fields on your screens or for your reports). For example, you might values like 15.00000000000001 instead of 15.0 in your edited results if you choose too many digits of precision.
+
+----
+
+Additional info here about [[http://en.wikipedia.org/wiki/Floating_point|Floating Point numbers]].
