@@ -1,0 +1,46 @@
+=Initializing Your CobCurses Database=
+CobCurses makes use of a number of Indexed Sequential files to store its definitions of screens, fields and other screen components. This was temporarily done during the "make" step, but now it will be necessary to initialize and create these files for your own personal use. This is done by using the provided CobCurses init-cobcurses command:
+
+__//**Note:**//__ The original command name was init-cobcurses. But this has changed to **init-cobc** in a more recent release, and so this example display is somewhat out of date.
+<pre>
+$ init-cobc
+Initializing Indexed files in /home/snark/cobcurses/data :
+--
+LOADED 0005 RECORDS TO TEMPLATE.X
+
+Loading from file: /usr/local/share/cobcurses/bak/backup.bak
+READ   000000293 BACKUP RECORDS.
+WROTE  000000009 SC RECORDS.
+WROTE  000000092 FD RECORDS.
+WROTE  000000128 BG RECORDS.
+WROTE  000000056 FS RECORDS.
+WROTE  000000008 CS RECORDS.
+ERRORS 000000000
+TOTAL  000000293 LOADED RECORDS.
+--
+Files initialized successfully.
+
+</pre>
+If you already have an existing set of CobCurses Indexed files, you will be prompted if you want to proceed or not. //Be aware, that answering "y" to proceed, involves deleting the existing files before they are recreated and loaded.//
+
+Here you can see that files are created and initialized under your $HOME/cobcurses/data subdirectory.
+
+You can view the files that are created below:
+<pre>
+$ ls -lR $HOME/.cobcurses
+/home/snark/.cobcurses:
+total 0
+drwx------+ 2 snark Domain Users 0 Jun 15 09:51 data
+
+/home/snark/.cobcurses/data:
+total 140
+-rw------- 1 snark Domain Users  2048 Jun 15 09:51 SCRCHRSET.X
+-rw------- 1 snark Domain Users 10240 Jun 15 09:51 SCREENS.X
+-rw------- 1 snark Domain Users 91136 Jun 15 09:51 SCRFDEF.X
+-rw------- 1 snark Domain Users  8192 Jun 15 09:51 SCRFSTA.X
+-rw------- 1 snark Domain Users 19456 Jun 15 09:51 SCRNBG.X
+-rw------- 1 snark Domain Users  2048 Jun 15 09:51 TEMPLATE.X
+</pre>
+
+===**IMPORTANT NOTE**===
+If you have been using CobCurses previously and have saved data from a prior install, it is important that you save this data before proceeding with this initialization. Initialization will cause the existing data to be **//LOST//**//!!!//
