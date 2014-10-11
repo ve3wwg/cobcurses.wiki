@@ -1,0 +1,13 @@
+=The CobCurses TEMPLATE.X Indexed Sequential File=
+This is a file that is not required for the use of the CobCurses library, or the Screen Designer. It is provided to supply the needs of the template (test/templ) test program. If you do not want the template program, this file can safely be deleted or ignored.
+
+==Copy Book TEMPDATA==
+<pre>
+            10  DTA-KEY                     PIC X(8).
+            10  DTA-DATA                    PIC X(32).
+            10  DTA-DESC                    PIC X(40).
+</pre>
+==Description==
+This is a very simple record, with a single key (DTA-KEY), some data of some sort (DTA-DATA), and an additional descriptive field (DTA-DESC). As far as the template program goes, you can put any kind of data you like in these fields, provided that the screen allows it.
+==Supporting Template Code==
+See the following link, for information about the [[Template_Programs|template test (demo) program and code]].
