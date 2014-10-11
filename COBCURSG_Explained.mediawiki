@@ -1,0 +1,315 @@
+=The COBCURSG Copy Book=
+The [[COBCURSG|full text of this copy book can be found here]] (though check your source version, since it may be more up to date).
+
+Everything that you need to pass to a CobCurses subprogram is grouped under the 01 level item NC-COBCURSES. This structure is initialized by NC-OPEN when it starts up the ncurses(3X) terminal software. That startup operation leaves information about the terminal’s capabilities in NC-COBCURSES for the application’s benefit.
+==NC-CURSES==
+The first section of this structure identifies capabilities:
+<pre>
+       01   NC-COBCURSES.
+            10  NC-CURSES.
+                20  NC-COLUMNS              PIC 999 COMP-5.
+                20  NC-LINES                PIC 999 COMP-5.
+                20  NC-CAP-COLOUR           PIC X.
+                    88 NC-HAS-COLOUR        VALUE 'Y'.
+                20  NC-CHG-COLOUR           PIC X.
+                    88 NC-CAN-CHANGE-COLOUR VALUE 'Y'.
+                20  NC-COLOUR-PAIRS         PIC 999 COMP-5.
+                20  NC-MOUSE-SUPPORT        PIC X.
+                    88 NC-MOUSE-SUPPORTED   VALUE ‘Y’.
+                20  NC-MOUSE-CLICK-MS       PIC 9(9) COMP-5.
+                20  NC-FIELD-MODE           PIC X.
+                    88 NC-FMODE-ACTION      VALUE 'A'.
+                    88 NC-FMODE-3270        VALUE 'F'.
+                20  NC-HAS-UNDERLINE-FLAG   PIC X.
+                    88  NC-HAS-UNDERLINE    VALUE 'Y'
+                        FALSE IS            'N'.
+</pre>
+From this you can see that the number of lines available is described in NC-LINES, while the number of columns is found in NC-COLUMNS. If the terminal has colour capability, the 88 value NC-HAS-COLOUR is True. Furthermore, when colour is supported, the value NC-COLOUR-PAIRS indicates how many colour pairs the terminal and software support. The 88 condition NC-CAN-CHANGE-COLOUR is True, if you are able to change the terminal’s colours.
+
+The 88 item NC-MOUSE-SUPPORTED indicates whether or not mouse support is compiled into the software and is supported. Value NC-MOUSE-CLICK-MS indicates the number of milliseconds that it takes for a mouse click to be considered as a “click”.
+
+Item NC-FIELD-MODE allows the application to know whether it is operating in an "Action Mode" screen or a "3270 mode" screen.
+
+The value of NC-HAS-UNDERLINE-FLAG allows the program to determine if it has underline attribute support. This is important to MinGW programs operating in a console (DOS) window, because the underline attribute is not supported there (Microsoft limitation). The CobCurses software will default to no underlined title, when this attribute is not available. However, if your application uses the underline in other places, then you may query this flag to see if it is supported.
+==NC-CONFIGURATION==
+The next section is also automatically initialized by NC-OPEN to standard values, according to the discovered terminal capabilities. However, it is possible for an application to change these values after NC-OPEN has returned to customize your look and feel somewhat.
+<pre>
+            10  NC-CONFIGURATION.
+                20  NC-ALERT-MSG-PAIR       PIC 999 COMP-5 VALUE 0.
+                20  NC-INFO-MSG-PAIR        PIC 999 COMP-5 VALUE 0.
+                20  NC-EDIT-ATTR            PIC 9999999999 COMP-5.
+                20  NC-EDIT-PAIR            PIC 999 COMP-5 VALUE 0.
+                20  NC-TITLE-PAIR           PIC 999 COMP-5 VALUE 1.
+                20  NC-BACKGROUND-PAIR      PIC 999 COMP-5 VALUE 2.
+                20  NC-YN                   PIC XXX VALUE 'YN '.
+                20  NC-NO-RECOVERY          PIC X VALUE 'N'.
+                20  NC-MAX-FIELDS           PIC 999 COMP-5 VALUE 80.
+                20  NC-MAX-STATES           PIC 999 COMP-5 VALUE 80.
+                20  NC-MAX-SCRSEGS          PIC 999 COMP-5 VALUE 80.
+
+</pre>
+===NC-ALERT-MSG-PAIR===
+This is the colour pair used for error and warning messages. This is initialized to the value NC-COLOUR-PAIRS – 1, if at least 16 colour pairs are supported (and colour is supported).
+===NC-INFO-MSG-PAIR===
+This is the colour pair used for informational messages. This is initialized to the value NC-COLOUR-PAIRS – 2, if at least 16 colour pairs are supported (and colour is supported).
+===NC-EDIT-PAIR===
+This is the colour pair used for any input fields, when at least 16 colour pairs are supported (and colour is supported). This is initialized to the value of NC-COLOUR-PAIRS -3.
+===NC-EDIT-ATTR===
+This is the terminal attribute to be applied to input fields. This is initialized to the value of NC-ATTR-REVERSE.
+===NC-TITLE-PAIR===
+This is the colour pair that is used for the title line of the screen, when a title is being displayed. This applies only when colour is supported by the terminal and software. This value is initialized to the value 1 when colour is supported.
+===NC-BACKGROUND-PAIR===
+This is the colour that is used for the screen background (and normal text). This colour pair only has meaning when colour is supported by the terminal and ncurses(3X) software. This value is initialized to the value 2 when colour is supported.
+===NC-YN===
+This is a constant string intended for use as the blank delimited character set for Y/N fields. It is recommended that this value not be modified.
+===NC-NO-RECOVERY===
+This flag controls the use of the libcobcurses “program exit recovery mechanism”. When left to the default value of ‘N’, libcobcurses will close the ncurses(3X) library if the application fails to PERFORM NC-CLOSE, as it normally should. This helps to preserve your session’s terminal settings, especially under UNIX/cygwin.
+
+The one disadvantage that this provides is that on some platforms, this causes the original error message(s) to become hidden on the screen. If you have are encountering unexplainable program exits without messages, try setting this flag to ‘Y’ to prevent automatic error recovery. This may allow you to view an error message that was left on the screen (note that your terminal settings may not be restored in this case).
+
+See also the environment variable COBCURSES_NORECOVERY, for a way to control this setting without having to recompile your program.
+==NC-MAX-FIELDS==
+This value reflects the maximum subscript for the field descriptor array (copy book COBCURSL) '''NC-FDESC'''.
+==NC-MAX-STATES==
+This value reflects the maximum subscript for the field state array (copy book COBCURSL) '''NC-FIELD-SEQUENCES'''.
+==NC-MAX-SCRSEGS==
+This value reflects the maximum subscript for the screen background text segment array '''NC-BG-SCREEN''' (copy book COBCURSL).
+==NC-INFO-MESSAGES==
+This is a group of values that participate in some CobCurses message APIs:
+<pre>
+            10  NC-INFO-MESSAGES.
+                20  NC-MSG-TEXT             POINTER VALUE NULL.
+                20  NC-MSG-LENGTH           PIC 9999 COMP-5 VALUE 0.
+                20  NC-MSG-PAUSE            PIC X VALUE 'N'.
+                20  NC-MSGBUF               PIC X(300).
+</pre>
+==NC-POSITION-DATA==
+This area is used in APIs that are concerned with setting a cursor position.
+<pre>
+            10  NC-POSITION-DATA.
+                20  NC-POS-LINE             PIC 9999 COMP-5 VALUE 0.
+                20  NC-POS-COLUMN           PIC 9999 COMP-5 VALUE 0.
+</pre>
+==NC-STRING-DATA==
+Some API’s use these areas to indicate where a string starts, and how many characters it points to:
+<pre>
+            10  NC-STRING-DATA.
+                20  NC-STR-DATA             POINTER VALUE NULL.
+                20  NC-STR-LENGTH           PIC 9999 COMP-5 VALUE 0.
+</pre>
+==NC-MISC==
+At the moment, this area only holds NC-CHAR, which is used for single character API calls.
+<pre>
+            10  NC-MISC. 20 NC-CHAR         PIC X(1).
+</pre>
+==NC-KEY-DATA==
+APIs that return keystroke data, fill in these this data area:
+<pre>
+            10  NC-KEY-DATA.
+                20  NC-KEY-CODE-FLAG        PIC X(1).
+                    88   IS-KEY-CODE        VALUE 'Y'.
+                20  NC-KEY-CODE             PIC 9999 COMP-5.
+                20  NC-KEY-CHAR             PIC X.
+</pre>
+When the API returns a keystroke, the 88 level item IS-KEY-CODE will be True when the keystroke is a special key (see COPY book COBCKEYS for their definitions). The value NC-KEY-CODE will have the key’s identification code.
+==NC-MOUSE-DATA==
+Mouse information can be found in the description of [[NC-MOUSE-DATA]].
+==NC-FIELD-WAIVE-INFO==
+This flag is used internally by CobCurses to control the issuing of help info for input fields. This flag is set to ‘Y’ to suppress the normal issuing of that help information.
+<pre>
+            10  NC-FIELD-WAIVE-INFO         PIC X VALUE 'N'.
+</pre>
+The application programmer should normally not have any reason to use this value.
+Otherwise, a normal character will be returned in NC-KEY-CHAR instead.
+==NC-FIELD==
+This is an area that is used by CobCurses to control the gathering of input from the user. Some of these fields are also used to display the same field without gathering input.
+
+Note: This area is defined in the global CobCurses area. Consequently, it is shared by all CobCurses subprograms (main program and subprograms).
+<pre>
+            10  NC-FIELD.
+                20  NC-FIELD-Y              PIC 9999 COMP-5 VALUE 1.
+                20  NC-FIELD-X              PIC 9999 COMP-5 VALUE 1.
+                20  NC-FIELD-LENGTH         PIC 9999 COMP-5 VALUE 0.
+                20  NC-FIELD-WINLEN         PIC 9999 COMP-5 VALUE 0.
+                20  NC-FIELD-BUFFER         POINTER VALUE NULL.
+                20  NC-FIELD-CLEAR          PIC X VALUE 'Y'.
+                20  NC-FIELD-UPPERCASE      PIC X VALUE 'Y'.
+                20  NC-FIELD-MASK           PIC X VALUE 'N'.
+                20  NC-FIELD-NOT-BLANK      PIC X VALUE 'N'.
+                20  NC-FIELD-RESTRICT       POINTER VALUE NULL.
+                20  NC-FIELD-SIGNED         PIC X VALUE 'N'.
+                20  NC-FIELD-DIGITS         PIC 9999 COMP-5 VALUE 0.
+                20  NC-FIELD-DECPLACES      PIC 9999 COMP-5 VALUE 0.
+                20  NC-FIELD-X-POS          PIC 9999 COMP-5 VALUE 0.
+                20  NC-FIELD-EXIT           PIC X VALUE ' '.
+                    88  NC-FIELD-EXIT-CR    VALUE '0'.
+                    88  NC-FIELD-EXIT-CD    VALUE '2'.
+                    88  NC-FIELD-EXIT-TAB   VALUE '3'.
+                    88  NC-FIELD-EXIT-CU    VALUE '1'.
+                    88  NC-FIELD-EXIT-BTAB  VALUE '4'.
+                    88  NC-FIELD-EXIT-ESC   VALUE '5'.
+                    88  NC-FIELD-EXIT-DOT   VALUE '.'.
+                    88  NC-FIELD-EXIT-SLASH VALUE '/'.
+                20  NC-FIELD-ACTION         PIC X VALUE ' '.
+                20  NC-FIELD-SEARCH         PIC 9999 COMP-5.
+                20  NC-FIELD-FB             PIC X VALUE ' '.
+                    88  NC-FIELD-FORWARD    VALUE 'F'.
+                    88  NC-FIELD-BACKWARD   VALUE 'B'.
+                20  NC-FIELD-CHG-FLAG       PIC X VALUE ' '.
+                    88  NC-FIELD-CHANGED    VALUE 'Y'.
+                20  NC-FIELD-MOUSE-FLAG     PIC X VALUE 'N'.
+                    88  NC-FIELD-MOUSE-EVENT VALUE 'Y'.
+                20  NC-FIELD-VERIFIED PIC X VALUE 'N'.
+                20  NC-FIELD-EDIT-TARGET    PIC X.
+
+</pre>
+These are a large number of fields that the application programmer normally doesn’t need to be concerned with. Use of these fields are usually only required when using some of the lower level CobCurses routines.
+
+The following areas define the cursor location of the input field:
+<pre>
+                20  NC-FIELD-Y               PIC 9999 COMP-5 VALUE 1.
+                20  NC-FIELD-X               PIC 9999 COMP-5 VALUE 1.
+</pre>
+The value of NC-FIELD-LENGTH defines the buffer length of the field. This may be larger than the “window size” of the field.
+<pre>
+                20  NC-FIELD-LENGTH          PIC 9999 COMP-5 VALUE 0.
+</pre>
+The value of NC-FIELD-WINLEN defines the window length of the field. This may be smaller than the field’s actual size (buffer length) of the field.
+<pre>
+                20  NC-FIELD-WINLEN          PIC 9999 COMP-5 VALUE 0.
+</pre>
+The value NC-FIELD-BUFFER is a pointer that points to the buffer area connected with this input/output operation.
+<pre>
+                20  NC-FIELD-BUFFER          POINTER VALUE NULL.
+</pre>
+When this value is set to ‘Y’ upon entry to an input field operation, this causes the buffer to be cleared to spaces before input is accepted.
+<pre>
+                20  NC-FIELD-CLEAR           PIC X VALUE 'Y'.
+</pre>
+When this value is set to ‘Y’, all characters will be mapped automatically to uppercase. Note: This does not alter the existing text that may already be in the buffer. This only causes keystrokes to be converted to uppercase.
+<pre>
+                20  NC-FIELD-UPPERCASE       PIC X VALUE 'Y'.
+</pre>
+When this option is set to ‘Y’, any non-blank will be displayed as an asterisk to hide the input data. All characters to the last non-blank character is “masked”. When the user hits return, the entire field is displayed with asterisks to hide the password’s actual length.
+<pre>
+                20  NC-FIELD-MASK            PIC X VALUE 'N'.
+</pre>
+When this option is ‘Y’, the field input return will not return a buffer that only contains blanks.
+<pre>
+                20  NC-FIELD-NOT-BLANK       PIC X VALUE 'N'.
+</pre>
+The value NC-FIELD-RESTRICT is a pointer, that when is non-null, indicates that the input is to be restricted to the character set that it points to. Note that no length is given in this string. A blank marks the end of a character set. If a blank is to be included in the character set, it must be given as the first character in the set.
+
+When NC-FIELD-RESTRICT is the value NULL, any displayable character is permitted.
+<pre>
+                20  NC-FIELD-RESTRICT        POINTER VALUE NULL.
+</pre>
+When NC-FIELD-SIGNED is set to ‘Y’, the input value is expected to be numeric. Values NC-FIELD-DIGITS + NC-FIELD-DECPLACES should add to a value greater than zero to make sense.
+<pre>
+                20  NC-FIELD-SIGNED          PIC X VALUE 'N'.
+</pre>
+When NC-FIELD-DIGITS is greater than zero, this implies that the input value is numeric, consisting of a maximum number of digits as specified.
+<pre>
+                20  NC-FIELD-DIGITS          PIC 9999 COMP-5 VALUE 0.
+</pre>
+When NC-FIELD-DECPLACES is greater than zero, this implies that the input value is numeric, and may contain up to the specified number of decimal places. If the input exceeds this limit, the user will have to correct his input and eliminate some decimal places.
+<pre>
+                20  NC-FIELD-DECPLACES       PIC 9999 COMP-5 VALUE 0.
+</pre>
+The value NC-FIELD-X-POS allows the calling program to specify the cursor offset in the input field upon entry. This value is updated when the input call returns. This value starts at 1 for the first column.
+<pre>
+                20 NC-FIELD-X-POS            PIC 9999 COMP-5 VALUE 0.
+</pre>
+The value NC-FIELD-EXIT indicates what caused the input operation to terminate (this has no meaning for any output calls). The application programmer, should never use the character values that these 88’s use. It is preferred that you use the 88 names, so that your code will be unaffected if these values change in a future revision of CobCurses.
+<pre>
+                20  NC-FIELD-EXIT            PIC X VALUE ' '.
+</pre>
+The following 88 means that the user pressed the Return (Enter) key.
+<pre>
+                    88  NC-FIELD-EXIT-CR     VALUE '0'.
+</pre>
+The following indicates that the user pressed the arrow down key (or ^N).
+<pre>
+                    88  NC-FIELD-EXIT-CD     VALUE '2'.
+</pre>
+The next 88 indicates that the user pressed the TAB key to exit the field.
+<pre>
+                    88  NC-FIELD-EXIT-TAB    VALUE '3'.
+</pre>
+The following indicates that an arrow-up key or ^P was used.
+<pre>
+                    88  NC-FIELD-EXIT-CU     VALUE '1'.
+</pre>
+The following indicates that the Back-TAB key was pressed to exit the field.
+<pre>
+                    88  NC-FIELD-EXIT-BTAB   VALUE '4'.
+</pre>
+The next 88 indicates that the user “escaped” from the field with the ESC (escape) key, or used ^G.
+<pre>
+                    88  NC-FIELD-EXIT-ESC    VALUE '5'.
+</pre>
+The following indicates that the user executed a DOT+Return exit.
+<pre>
+                    88  NC-FIELD-EXIT-DOT    VALUE '.'.
+</pre>
+The last 88 here shows that the user did a Slash+Return exit.
+<pre>
+                    88  NC-FIELD-EXIT-SLASH  VALUE '/'.
+</pre>
+If the input data looks like an action response, the following area will contain the action letter (this may not be populated in some situations, such as when it is known that a Y/N field or numeric value is being input). This is only useful to code that is responding to input in an “action field”.
+<pre>
+                20  NC-FIELD-ACTION          PIC X VALUE ' '.
+</pre>
+For screens that support more than one search mechanism, or for actions that need to name a field, the NC-FIELD-SEARCH returns the field number involved. For example, a user might specify “F13” to do an alternate search (Find) action, with the key field numbered 13. With release 0.95 and later, you should also consult flag NC-FIELD-EDIT-TARGET to see if this represents a valid editable field.
+<pre>
+                20  NC-FIELD-SEARCH          PIC 9999 COMP-5.
+</pre>
+The area NC-FIELD-FB is provided for those situations where the caller is only concerned about whether the user is moving forward or backwards through the input sequence. Avoid using the character codes and use the 88 names instead for future compatibility.
+<pre>
+                20  NC-FIELD-FB              PIC X VALUE ' '.
+                    88  NC-FIELD-FORWARD     VALUE 'F'.
+                    88  NC-FIELD-BACKWARD    VALUE 'B'.
+</pre>
+The NC-FIELD-CHG-FLAG is set to ‘Y’ if the returned input differs from the value that the buffer had upon entry. This is useful to applications needing to keep track of user provided changes. Use the 88 name for portability.
+<pre>
+                20  NC-FIELD-CHG-FLAG        PIC X VALUE ' '.
+                    88  NC-FIELD-CHANGED     VALUE 'Y'.
+</pre>
+The value NC-FIELD-MOUSE-FLAG is set to ‘Y’ when the field was exited due to a mouse event. The way that the field “get text” routine handles mouse events is to do an “escape exit” (ESC key or control-G), and then set the NC-FIELD-MOUSE-FLAG to the value ‘Y’. The NC-MOUSE-DATA area will also be populated with the mouse event data for the mouse event callback routine’s use.
+<pre>
+                20  NC-FIELD-MOUSE-FLAG      PIC X VALUE 'N'.
+                    88  NC-FIELD-MOUSE-EVENT VALUE 'Y'.
+</pre>
+The value NC-FIELD-VERIFIED is used by “verify procedures” connected with user input. When a verify procedure (an application paragraph) returns, if this value is not set to ‘Y’, the user remains in that input field.
+<pre>
+                20  NC-FIELD-VERIFIED        PIC X VALUE 'N'.
+</pre>
+The value of NC-FIELD-EDIT-TARGET is set to 'Y' if the field was configured as a field that may be edited from the Action field (i.e. you enter the number of the field in the action field in order to request an edit of that value). Upon return from the NC-GET-TEXT routine, this flag will be set to "N' if NC-FIELD-SEARCH value is out of range, or references a field that is not configured to be edited. If the field is in read-only mode, this also will cause the flag to be set to 'N'.
+<pre>
+                20  NC-FIELD-EDIT-TARGET    PIC X.
+</pre>
+==NC-COLOUR-PAIR==
+Some API functions work with colour pairs. They are communicated through the NC-COLOUR-PAIR area:
+<pre>
+                10  NC-COLOUR-PAIR.
+                    20  NC-PAIR-NUMBER       PIC 9999 COMP-5.
+                    20  NC-FOREGROUND-COLOUR PIC 9999 COMP-5.
+                10  NC-BACKGROUND-COLOUR     PIC 9999 COMP-5.
+</pre>
+The definitions of the colour names are found in the COPY book named COBCCOLOUR.
+==NC-TERMINAL-ATTRIBUTUTES==
+APIs that work with a terminal attribute, will make use of this area:
+<pre>
+                10  NC-TERMINAL-ATTRIUBTES.
+                    20  NC-ATTRIBUTE         PIC 9999999999 COMP-5.
+</pre>
+The attribute constants are found in the COPY book COBCATTR.
+==NC-BOX-DATA==
+API functions that need to specify box coordinates, will use this area:
+<pre>
+                10  NC-BOX-DATA.
+                    20  NC-BOX-TOP-LINE      PIC 9999 COMP-5.
+                    20  NC-BOX-LEFT-COLUMN   PIC 9999 COMP-5.
+                    20  NC-BOX-BOTTOM-LINE   PIC 9999 COMP-5.
+                    20  NC-BOX-BOTTOM-COLUMN PIC 9999 COMP-5.
+</pre>
