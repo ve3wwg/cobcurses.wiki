@@ -1,0 +1,9 @@
+=Paint Your Screen=
+In this step, you will type in background text that is to be displayed on your screen. This is text that simply labels the input fields and provides any other static information that you want there. Be sure to label each field with a field number that agrees with what you will use internally within the program.
+
+You can also use underlines or X's whereever the fields will be drawn. This helps you organize your screen knowing that they will be overwritten by the fields when they get drawn. Just keep in mind that any fields that start out hidden, will //not// overwrite that content.
+
+From the main Screen Designer action prompt, enter 'P' to go into the Screen Painter. The section about '[[Screen_Painter|The Screen Painter]]' will review how it works. In short, once in the screen painter, simply move the cursor to where you want to paint, and start typing. Pressing Enter (return) will end your painting session.
+
+----
+Return to [[The_Basics_of_Action_Mode_Screen|The Basics of an Action Mode Screen]]
