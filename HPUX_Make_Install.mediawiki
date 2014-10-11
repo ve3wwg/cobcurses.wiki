@@ -1,0 +1,21 @@
+=Installing GNU make on HPUX=
+This should be a trivial install for you.
+<pre>
+$ ./configure
+...
+$ make
+...
+$ make install
+...
+</pre>
+Once installed, you should be able to get it's version:
+<pre>
+$ make --version
+GNU Make 3.81
+Copyright (C) 2006  Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.
+There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE.
+
+This program built for hppa2.0w-hp-hpux11.11
+</pre>
