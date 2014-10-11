@@ -1,0 +1,31 @@
+=Installing flex for MinGW=
+
+----
+'''''NOTE:'''''
+
+If you didn't obtain your OpenCobol compiler source code from the CVS repository, you do not need the flex tool. If you got the source from a source package, the lexer has already been "generated"-- skip to the next step.
+
+----
+
+The home page for flex is [[http://flex.sourceforge.net/|found here]]. For MinGW versions, see also the [[http://www.mingw.org/MinGWiki/index.php/flex|MinGW site here]]. From this site, I was able to download a precompiled [[http://sourceforge.net/project/showfiles.php?group_id=23617|MinGW binary version of flex here]].
+# I downloaded [[http://downloads.sourceforge.net/gnuwin32/flex-2.5.4a-1-bin.zip?use_mirror=superb-east|flex-2.5.4a-1-bin.zip]] to my MSYS home directory.
+# Check its contents before unpacking to the root directory:
+<pre>
+$ ls -ltr
+total 5510
+-rw-r--r--    1 wgay     Administ   202802 Sep 12 11:05 flex-2.5.4a-1-bin.zip
+$ unzip -v flex-2.5.4a-1-bin.zip
+...
+</pre>
+* Once you've determined that it is safe, unzip it to the '''MinGW''' directory ('''''NOT the MSYS root directory'''''):
+<pre>
+$ cd /mingw/
+$ unzip ~/flex-2.5.4a-1-bin.zip
+</pre>
+* Once this is installed check it (do it!):
+<pre>
+$ flex --version
+</pre>
+If it hangs or aborts, then you probably unpacked it to the MSYS root directory instead of your /mingw directory. Flex needs to be installed in the /mingw directory.
+----
+Next: [[Install-MinGW-libgmp|libgmp install]]
