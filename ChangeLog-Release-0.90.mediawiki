@@ -1,0 +1,20 @@
+=Change Log - Release 0.90=
+This release was made available on February 7, 2007.
+==Changes==
+# Expanded copy book SCREEN-FD.cob to allow for a new option (READ-ONLY-OPTION).
+# SD002040.cob now supports on screen maintenance of a 33.Read-Only Field option.
+# BGGEN now supports the necessary field initialization to make the read-only fields automatically coloured the same as the title.
+# Corrected SD002030.cob so that the title line in the paint screen would be displayed correctly.
+# Numerous adjustments to cobcurses.c for portability were made. A number of the issues were related to Cobol parameter alignment issues. Type cleanup was also done in the interest of portability.
+# Bug fixes to NC_MSG(). Now properly fills out the entire status line if given a NULL pointer value.
+# Module genkeys.c now generates free format compatible comment lines. It also now uses PIC 9(18) COMP-5 for attribute values, to avoid value truncation at the picture clause level. Now also checks if a given platform exceeds PIC 9999 for colour or key code assignments.
+# Now explicitly compiles with -std=cobol2002, so that it will compile consistently on a given platform where the defaults may be different. 
+# Curses key definitions now stored in the data type PIC 9(18) COMP-5 for value safety.
+# Corrected some COMP-5 data type and size issues for greater portability.
+# Comment lines in generated or copybook definitions now use ">" in column 6 to allow compiling in programs using free format source code.
+# Bug fix in BGGEN. that was causing it to generated corrupted lines without a comment         character. This was causing the compiler to treat those lines as TITLE lines.
+# Internal CALLs were passing unaligned parameters to cobcurses.c. The cobcurses.c code has been corrected to remove any alignment issues for platforms that are alignment intolerant.
+# Makefile has been adjusted to use -x for the OpenCobol 0.33 compiler release. You can now         change a comment to have it revert to -fmain if necessary.
+# Preliminary mouse support has been added. A mouse click within the field being edited will move the cursor. When the cursor is in an action field, a mouse click can choose the         field to edit now. There are some bugs in the Field Maintenance Screen related to this.         Mouse events get sent to the new NC-MOUSE-EVENT callback.
+----
+Many thanks to Roger While for his invaluable assistance in pointing out the portability         issues.
