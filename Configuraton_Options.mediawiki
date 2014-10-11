@@ -1,0 +1,51 @@
+=CobCurses Configuration Options=
+//Notes://
+# this information does __not__ apply to native windows builds.
+# only options that are of special interest to CobCurses are covered here.
+==Configuration Command:==
+<pre>
+$ ./configure [OPTION]... [VAR=VALUE]...
+</pre>
+===Configuration Command Options:===
+==--help==
+This option gives you all of the option information available. It will cover additional options that are not described here.
+==--prefix=//pathname//==
+This option is useful if you want to test the installation without actually installing it in your standard locations. For example you might wish to use:
+<pre>
+$ ./configure --prefix=$HOME/local
+</pre>
+This will cause binaries to install to $HOME/local/bin, libraries to $HOME/local/lib, and C header files to $HOME/local/include and so on.
+==--enable-mouse==
+Normally the curses mouse support (if it exists) is disabled by default. If you would like to compile in support for it, in the libcobcurses shared library, you will need to supply this option. You can explicitly disable this option by using --enable-mouse=no.
+==--enable-atexit==
+The library libcobcurses normally performs a [[http://opengroup.org/onlinepubs/007908799/xcurses/endwin.html|endwin(3X)]] curses cleanup call, if the COBOL program neglects to do it when it exits or encounters an error. However, there are some situations (like program aborts) where this cleanup does not occur. You can have [[http://opengroup.org/onlinepubs/007908799/xsh/atexit.html|atexit(3)]] invoke a curses cleanup when this happens. Calling [[http://opengroup.org/onlinepubs/007908799/xcurses/endwin.html|endwin(3X)]] is important because this restores all of your terminal settings. If however, you encounter an aborted screen and your terminal settings are botched, you can usually get by with the following command typed in blind:
+<pre>
+$ stty sane
+</pre>
+Usually when this is required, you will have to use a linefeed instead of the enter (return) key. This can also be typed by using Control-J.
+===//Note://===
+The [[http://opengroup.org/onlinepubs/007908799/xcurses/endwin.html|endwin(3X)]] recovery has an inconvenient side-effect of usually clearing the error message(s) from the screen. This is inconvenient when you need to diagnose the problem. Another manifestation of this might be a screen that apparently terminates as soon as you get it started. To prevent this auto-recovery, set the following environment variable:
+<pre>
+$ COBCURSES_NORECOVERY=Y
+$ export COBCURSES_NORECOVERY
+</pre>
+Then restart the application. Now the program will abort and leave the error messages displayed. The environment variable COBCURSES_NORECOVRY can be used to override the default behaviour of the screen, without having to recompile it.
+==--enable-ncurses / --enable-curses / --enable-pdcurses==
+These options allow you to explicitly choose the curses support that you want to use. The configuration command favours ncurses if found, so you will need to use these options if it chooses a library you don't want to use.
+===//Note://===
+The curses library chosen __must__ match the curses lilbrary being used by Open-Cobol. This is because Open-Cobol's library will open a curses library prior to your application starting. This will force your application to use the library chosen by Open-Cobol. If you are at an installation that has Open-Cobol installed for you, you'll need to find out from the administrators how it was configured. A reasonable guess would be ncurses on GNUish platforms, and standard curses on others like HP (unless you know they have installed GNU's ncurses).
+===Configuration Command Variables:===
+===CC===
+This will specify the name of the C compiler command to use (this often defaults to gcc or cc)
+===CPP===
+===CPP===
+This variable specifies the name of the C preprocessor command. The default is normally acceptable.
+===CPPFLAGS===
+Use this variable to specify options to the C preprocessor. Normally -I options are added to indicate additional directories to search for include files (for example CPPFLAGS="-I/usr/local/include -I$HOME/local/include".
+===CFLAGS===
+Use this to specify any special options you need for your installations C compiler. Use CPPFLAGS for specifying directories for include files.
+===LDFLAGS===
+Use this variable to specify special linking options and library directories.
+
+==ABI=...==
+Some operating systems may require you to specify this under certain circumstances. For example, if you are configuring CobCurses under HPUX, and it is a PA-RISC 2.0 platform, you can choose between ABI=2.0N (narrow) or ABI=2.0W (wide). For HPUX, ABI=2.0W is assumed by default. The choice must agree with the way the Open-Cobol compiler was compiled and installed.
