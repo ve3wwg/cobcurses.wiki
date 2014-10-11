@@ -1,0 +1,15 @@
+=3270 Mode Forms and Operation=
+The 3270 mode that is supported by CobCurses in release 0.91 and later, represents a much simpler mode of operation. To get a screen up and running in 3270 mode, the steps are:
+# Define screen background (in Screen Designer) 
+# Define input fields (in Screen Designer)
+# Generate copy books
+# Within your application call upon NC-INIT-3270 (instead of NC-INIT).
+# Within your application optionally set NC-FIELD-NUMBER if you want input to start at a specific field (else it will default with highest top left field defined).
+# Optionally exempt certain PF keys (like PF12 for cancel).
+# Call NC-3270-STATE-MACHINE to allow the user to input.
+# Control returns to the calling program only after the user has pressed ENTER or a function key (PF key).
+If there are fields requiring validation (those marked as numeric, or Y/N etc.) they will be validated once the ENTER or PF key is pressed. If a particular field does not validate, the cursor is moved to that field for user input (and control is not returned to the caller). Once the user corrects all fields that require editing, then an ENTER or PF key will successfully return to the calling application.
+
+The one exception to the validation rule is when exemptions are registered for certain PF keys. For example, a mainframe like application may register PF12 as a “cancel” key. It would really annoy a user if he had to validate a form just to cancel out of a screen (presumably the form data will be discarded anyway).
+
+Also note that the 3270 mode of operation does not support the dot+return or slash+return exits from a field. These are unique to “action mode” operation.
