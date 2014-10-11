@@ -1,0 +1,23 @@
+=NC-CLEAR-FIELD=
+Use this paragraph when you want to clear the contents of an entire field to blanks. Note that this does not change the appearance of the field on the screen. This only clears the field’s input buffer. Use NC-DRAW-FIELD to update the appearance of the field on the screen.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-CLEAR-FIELD
+</pre>
+===Inputs===
+<pre>
+    01  NC-FIELD-DESCRIPTORS.
+        10  NC-FIELD-NUMBER             PIC 99 COMP-5.
+        10  NC-FDESC OCCURS 1 TO 80 TIMES.
+            ...
+            20  NC-FDESC-ADDRESS        POINTER.
+            20  NC-FDESC-LENGTH         PIC 9999 COMP-5.
+
+</pre>
+===Outputs===
+The field buffer area pointed to by NC-FDESC-ADDRESS(NC-FIELD-NUMBER), for a length of NC-FDESC-LENGTH(NC-FIELD-NUMBER) is cleared to blanks.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
