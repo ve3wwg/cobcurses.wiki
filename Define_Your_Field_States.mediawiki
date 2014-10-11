@@ -1,0 +1,5 @@
+=Define Your Field States=
+For an action mode screen (or simple input screen without an action field), you must define a series of states. This tells the CobCurses field state machine which fields to give the input focus to and which fields to go to next, depending on the type of field exit involved. You will use the "[[Defining_Field_Events|Field State Machine Definitions Screen]]" to do this. You can enter that screen from the main Screen Designer screen by using action "T" (sTate).
+
+----
+Return to [[The_Basics_of_Action_Mode_Screen|The Basics of an Action Mode Screen]]
