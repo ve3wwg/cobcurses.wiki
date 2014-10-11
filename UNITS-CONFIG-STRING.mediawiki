@@ -11,27 +11,27 @@ The first example represents 1,200 ohms of resistance, or 1.2E3 ohms. The user m
 
 While it is possible to write applications to accept these kinds of values, it represents a fair amount of difficult work that needs not be repeated for similar applications. For this reason, CobCurses provides some library facilities to deal with type of user input. This provides consistency and reliability in the way that user input is handled and output is formatted.
 
-API calls that accept "unit configuration strings", require that certain syntax rules be followed. First let's examine the //**syntax components**// of a CobCurses "**units configuration string**".
+API calls that accept "unit configuration strings", require that certain syntax rules be followed. First let's examine the '''''syntax components''''' of a CobCurses "'''units configuration string'''".
 ==Components==
 There are two main types of entries in the configuration string. They are:
-# Units //**option**// parameters
-# Unit //**specification**// parameters
+# Units '''''option''''' parameters
+# Unit '''''specification''''' parameters
 
-Unit **//option//** parameters always start with a hyphen. They may be specified in any case, for your programming convenience (-asis or -Asis or -ASIS etc.). The following is a list of currently accepted options:
+Unit '''''option''''' parameters always start with a hyphen. They may be specified in any case, for your programming convenience (-asis or -Asis or -ASIS etc.). The following is a list of currently accepted options:
 * -asis
 * -ucase
 * -lcase
 * -append=string
 
-These are documented in detail below. In addition to these options, the user is able to add unit //**specification**// parameters. For electronic resistance they might be defined as:
+These are documented in detail below. In addition to these options, the user is able to add unit '''''specification''''' parameters. For electronic resistance they might be defined as:
 * k=3
 * Meg=6
 
 The nature of these definitions are explained in more detail below. For now, just note the format of these specifications.
 ==The String Format==
-There are no strict rules for the sequence of options and specifications, but be aware that options are //**processed as they are encountered**// when processing the string from //**left to right**//. This will affect the state of the units processing as the "units configuration string" is being processed. For this reason, options are usually listed first and followed by the unit specification parameters (with -append being one exception).
+There are no strict rules for the sequence of options and specifications, but be aware that options are '''''processed as they are encountered''''' when processing the string from '''''left to right'''''. This will affect the state of the units processing as the "units configuration string" is being processed. For this reason, options are usually listed first and followed by the unit specification parameters (with -append being one exception).
 
-Each option or specification is //**separated by a comma (,)**// and the entire string must be **terminated by //at least one blank.//** If the blank is missing, this could result in your CALL causing a memory fault or some other abort.
+Each option or specification is '''''separated by a comma (,)''''' and the entire string must be '''''terminated by at least one blank.''''' If the blank is missing, this could result in your CALL causing a memory fault or some other abort.
 <pre>
 "<option> [ , <option> ]... [ , <unitspec> ]... [ , <option> ]... <blank(s)>"
 </pre>
@@ -48,13 +48,13 @@ In syntax-eese notation, the option format is as follows:
 </pre>
 Currently, there is only one option that accepts a value argument.
 ==Option -asis==
-This option simply states that //**no case conversions**// are to occur during the processing of units. This is the default, but it is recommended that you specify this, if this is what you intend (the case processing default may change at a future revision of CobCurses). This option goes into immediate effect upon being encountered in the left to right processing of the units specification string.
+This option simply states that '''''no case conversions''''' are to occur during the processing of units. This is the default, but it is recommended that you specify this, if this is what you intend (the case processing default may change at a future revision of CobCurses). This option goes into immediate effect upon being encountered in the left to right processing of the units specification string.
 ==Option -ucase==
-This option states that unit string segments are **//uppercased//** for processing. When a unit is formatted for output, the unit spec will be displayed in uppercase. For input processing, this makes the unit processing "caseless", since both unit name and the user's input is uppercased //for matching purposes//.
+This option states that unit string segments are '''''uppercased''''' for processing. When a unit is formatted for output, the unit spec will be displayed in uppercase. For input processing, this makes the unit processing "caseless", since both unit name and the user's input is uppercased '''for matching purposes'''.
 ==Option -lcase==
-Opposite to the -ucase option, this option states that the string segments are **//lowercased//** for processing. When a unit is formated for output, it will be shown in lowercase. When processing input, this makes processing "caseless" since unit specification and string segment are both lower cased prior to matching.
+Opposite to the -ucase option, this option states that the string segments are '''''lowercased''''' for processing. When a unit is formated for output, it will be shown in lowercase. When processing input, this makes processing "caseless" since unit specification and string segment are both lower cased prior to matching.
 ==Option -append=string==
-This is currently the only option that takes a string argument. The -append option is only used when formatting a units display string //**for output**//. After all other processing is performed, this option specifies the units name (given by //**string**//) to append to the numeric value. For example, when the option -append=ohms is in effect, and the input value is 1.2E+03 and there exists a k=3 unit specification, the output would be formatted as "1.2kohms" (the value "ohms" would be appended to the string "1.2k").
+This is currently the only option that takes a string argument. The -append option is only used when formatting a units display string '''''for output'''''. After all other processing is performed, this option specifies the units name (given by '''''string''''') to append to the numeric value. For example, when the option -append=ohms is in effect, and the input value is 1.2E+03 and there exists a k=3 unit specification, the output would be formatted as "1.2kohms" (the value "ohms" would be appended to the string "1.2k").
 
 The current case option will affect the appearance of the appended string. So if you want caseless input of units, but you want them shown in lowercase, you might use:
 <pre>
@@ -67,9 +67,9 @@ Unit specifications are:
 # user specified unit names of one or more characters
 # followed by an equals sign (=)
 # and a signed exponent value
-# and optional a colon (**:**)
+# and optional a colon (''':''')
 # the low exponent of the range
-# a slash character (**/**)
+# a slash character ('''/''')
 # the high exponent of the range
 In syntax-eese notation you might say that a unit specification has the following general format:
 <pre>
@@ -77,7 +77,7 @@ In syntax-eese notation you might say that a unit specification has the followin
 </pre>
 For example "k=3" means that the value is multiplied by "10E03". For capacitance, you might specify "u=-6" (uF (microfarads) = value * 10E-06).
 
-//**__In some cases, the order of placement is critical:__**// Capacitance is a good example. You could have any of the following types of user input:
+'''''In some cases, the order of placement is critical:''''' Capacitance is a good example. You could have any of the following types of user input:
 * 0.150E-6
 * 0.00015u
 * 0.00015 uF
@@ -95,20 +95,20 @@ where "uu" represents "micro-micro" farads, which is equivalent to pico-farads (
 </pre>
 In this way, the units matching engine will attempt to match the longer "uu" string before it settles on "u".
 
-You can have multiple overlapping units as we saw in the capacitance case. Just keep in mind that units //**processing occurs from left to right**// and //**ends with the first match**//. The remaining text is discarded. For example, in the text "0.150picoFarads" provided by the user, only the portion "0.150p" is examined and processed. The remainder of the input is discarded and ignored.
+You can have multiple overlapping units as we saw in the capacitance case. Just keep in mind that units '''''processing occurs from left to right''''' and '''''ends with the first match'''''. The remaining text is discarded. For example, in the text "0.150picoFarads" provided by the user, only the portion "0.150p" is examined and processed. The remainder of the input is discarded and ignored.
 
 ----
-__**Note:**__ In units processing, any extraneous text following the numeric value and any //matched units//, is silently discarded.
+'''Note:''' In units processing, any extraneous text following the numeric value and any '''matched units''', is silently discarded.
 ----
 ===Specifying Unit Ranges:===
-Some units are particularly troublesome. A good example of this is the electrical unit //**Farads**//, for electronic capacitance. While practical capacitance values can range from Farads to fractions of a picofarad, the most generally used unit is microfarads (uF).
+Some units are particularly troublesome. A good example of this is the electrical unit '''''Farads''''', for electronic capacitance. While practical capacitance values can range from Farads to fractions of a picofarad, the most generally used unit is microfarads (uF).
 
 If we were to use the simple units specification string as shown below:
 <pre>
 "-lcase,p=-12,uu=-12,u=-6,-asis,-append=F"
 </pre>
 Then the following input values (left) will format as shown on the right of this table:
-|| //**Input**// || //**Output**// || //**Comments**// ||
+|| '''''Input''''' || '''''Output''''' || '''''Comments''''' ||
 || 10000uf || 0.01F || Undesirable units ||
 || 345uf || 0.345E-3F || Undesirable units and format ||
 || 3.56uf || 3.56uF || OK ||
@@ -117,8 +117,8 @@ To allow a more flexible choice of formatted output, unit ranges can be added to
 <pre>
 "-lcase,p=-12,uu=-12,u=-6:-1/-9,-asis,-append=F"
 </pre>
-Here the u= unit has had the string "**:-1/-9**" added. The colon and the range that follows only applies to exponent selection during //**output formatting**// (the input unit exponent is still -6). The **-1** is the lowest exponent in the range to accept while the **-9** is the highest range in the exponent to accept for microfarads. Using this specification results in the following input/output formatting results:
-|| //**Input**// || //**Output**// || //**Comments**// ||
+Here the u= unit has had the string "''':-1/-9'''" added. The colon and the range that follows only applies to exponent selection during '''''output formatting''''' (the input unit exponent is still -6). The '''-1''' is the lowest exponent in the range to accept while the '''-9''' is the highest range in the exponent to accept for microfarads. Using this specification results in the following input/output formatting results:
+|| '''''Input''''' || '''''Output''''' || '''''Comments''''' ||
 || 10000uf || 10000uF || OK. This could be the value of a computer grade filter capacitor. ||
 || 345uf || 345uF || OK ||
 || 3.56uf || 3.56uF || OK ||
@@ -151,7 +151,7 @@ the formatted result would be "130uuF". If you would prefer to see "pF" instead,
 This way, the exponent of E-12 would be matched for "p", ahead of the "uu" entry with the same exponent.
 
 ----
-__**Note:**__ it is also important that the longest matches be specified first where there is overlap. For example, "u" and "uu" could both match, depending upon which is attempted first. Since "uu" should be understood when that is present in the input, it should be specified left of the "u" entry.
+'''Note:''' it is also important that the longest matches be specified first where there is overlap. For example, "u" and "uu" could both match, depending upon which is attempted first. Since "uu" should be understood when that is present in the input, it should be specified left of the "u" entry.
 ----
 
 As pointed out in the prior section, some units such as capacitance are better formatted using exponent ranges. Setting microfarads to:
