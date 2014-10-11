@@ -1,0 +1,15 @@
+=Change Log - Release 0.50=
+This release was made available on January 19, 2007.
+==Changes==
+# Added character set support. The Screen Designer now supports maintenance of character sets through the R action in the main screen. The field definition screen supports the specification and searching of the charset to be used for a field. Finally, BGGEN now generates the appropriate code for the field to use the specified character set.
+# Fixed a bug that was failing to clear the background when none existed.
+# Fixed a bug in BGGEN.cob, where it was dropping the first screen segment when a title line was specified.
+# The main screen now supports the "O"=other action, to expand upon the help displays for the many possible actions.
+# Read-only fields on the screen are displayed with blue background and white lettering, when colour is supported.
+# CobCurses support module cobcurses.c had two bug fixes:
+## Fixed to check the character set of the field's buffer before the exit takes place. Even though input is charset restricted, this is to avoid problems where the user can yank (paste) in text from somewhere else.
+## Fixed bug that prevented dot+return and slash+return exits from working. Now dot and slash are permitted in col 1 regardless of the charset used, but this is screened before the field exit takes place.
+# A number of the Screen Designer screen fields now take advantage of the restricted charset feature.
+# Programs template_main.cob and template_screen.cob have been provided. This provides a working demo and serves as the template for new screens.
+# Indexed file data/TEMPLATE.X has been added, with loadtm and unloadtm programs for user amusement.
+# At long last, the User_Guide.doc/pdf is now part of the project. It will provide the user with enough guidance to use the Screen Designer.
