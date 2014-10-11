@@ -1,0 +1,141 @@
+=Field Definition Options=
+Due to the large array of field options, the //input sequence// of this screen does not drag the user through all of the possible options. During input, you only visit fields 1 through 7. Defaults have been applied to the other field attributes if you did a __New__ action and made it all the way back to the action field for a __Save__ action. To change the defaults, the user can edit the option values by selecting the option by its field number (fields numbered 10 through 32).
+
+==10.Uppercase==
+[[image:Field_Opts_10-17.PNG align="right"]] When the value of this is set to Y, the input keystrokes are forced to uppercase for letters. This saves the data entry operator from having to fuss around with a caps lock, or to hold the shift key when uppercase is demanded by the application. Forcing uppercase is also a good idea in key fields that do not distinguish by case.
+
+Note however, this option only affects “input” from the keyboard. If lowercase data is placed into the field buffer from a database record, the field will be displayed as it was given.
+==11.Password==
+When the value in this option is set to Y, the input will be hidden in the display. The input buffer will contain the actual characters typed, but the display will show asterisks in their place on the screen. When the user presses Return or otherwise leaves the field, the entire field is filled with asterisks to hide the length of the password.
+==12.Not Blank==
+When this option is set to Y, the user will not be permitted to leave a blank value in the field. The exception to this rule is when one of the following field exits are taken:
+* Escape from field
+* Dot (.) + Return
+* Slash (/) + Return
+In each of these cases, the field’s input buffer is restored to its contents, as it was when the user entered the field. This may include a blank field. Any other exit from the field (such as Return or Tab) requires that the field not be all blanks.
+
+There is a special case when this option is applied to a numeric field (option fields 21 and 22). If this option is configured as Y and the field is blank, the user must enter at least one digit, even if it is a zero. When the option is configured as N, then a blank numeric field will automatically assume a value of zero (and will be displayed as such).
+
+==3.YN Field==
+When this option is set to Y, you indicate that this field only accepts a Y or N as a valid value. The only exception is the escape exits from the field, as outlined for option 12 above. For fields using this option, you should specify a buffer length of 1 character. Uppercase is implied in the user input (as in option 10 above).
+==14.Clear==
+Setting this option to Y causes the field’s input buffer to be blanked out every time the user “enters” the field for input. Setting this to N allows the user to edit the existing value in the field’s buffer without having to retype it.
+==15.Action==
+Setting this option to Y tells the screen designer that this is the screen’s “action field”. You should also make sure that option # 30 (Input Seq.) is set to N if the screen doesn’t do this for you. If you define more than one action field (not recommended), the screen generator will use the first field marked as such to specify the starting field for your screen.
+==16.Visible==
+Normally you want this set to Y as the default implies. Setting this to N will allow the field’s definition to be registered, but will cause it to remain hidden when the fields are being drawn. This is useful for screens that must hide and expose optional inputs.
+==17.Window==
+Specify this value when your field’s buffer is longer than the screen column width that you have to use. A value of zero causes the Screen Designer frame work to assume the same as the buffer length. Setting a value higher than zero, then otherwise specifies a shorter than buffer length input field.
+
+The input field is self-scrolling with the user’s field cursor. When the field is exited however, only the leftmost portion of the input is shown.
+==20.Signed==
+[[image:Field_Numeric_Options.PNG align="right"]] Specify Y in this field only when you must accept a signed numeric value from the input field. This allows either the + or – sign to be entered and returned by the field.
+==21.Digits==
+Specify the number of integer digits for fields that must accept a numeric value. When non-zero, this option specifies how many digits are in front of the decimal point (maximum).
+
+Numeric fields get special treatment, for user convenience. When the user enters a numeric field, redundant leading zeros and blanks are removed for ease of editing. Trailing redundant decimal zeros are also removed.
+
+Also review the option in field 12 (Not Blank) for further options related to a numeric field.
+==22.Decimals==
+Specify the number of digits that are allowed to follow the decimal point if the input field is numeric. If options 21 and 22 both add to zero, the field is not considered to be a numeric field (hence option 20 should have a value of N in this case).
+
+As mentioned in option 21, numeric fields get special editing treatment to ease the editing for the users. Redundant leading and trailing zeros are removed.
+
+Also review the option in field 12 (Not Blank) for further options related to a numeric field.
+==24.COMP-X==
+CobCurses Release 0.94 is able to support COMP-1 and COMP-2 data types, which allow very flexible input and output for scientific or engineering applications. Currently the only valid input values are:
+* 1 for COMP-1 data type
+* 2 for COMP-2 data type
+When a COMP-1 or COMP-2 data type is chosen, the field # 23 (Charset) actually becomes interpreted as a "units specification" instead (if present). With a units specification, the user is able to input something like "0.002uf" and have it interpreted as 0.002 microfarads.
+
+The units specification string is optional however, and still permits the use of scientific display notation with exponents, if necessary. For example you could enter "12.3E3" to specify 12300.
+==23.Charset/Units==
+It is usually best if an input field can edit the data as it is being typed. Sometimes coded values and names may only have certain acceptable characters. For example, a Cobol name must consist only of letters, digits, an underscore or a hyphen. This field lets you name a pre-existing character set to restrict user input to. If you need to define a new character set, then use action R from the main screen. Leaving this field blank means that there is no character set restriction involved.
+[[image:Field_Charset.PNG align="left"]]
+Be aware that this is a browseable field, when using the cursor down (and up) arrows.
+
+When field "24.COMP-X" has specified a "1" for COMP-1 or "2" for COMP-2 COBOL data type, this field is interpreted as a "units specirfication" string (optional-- leave as blank if you don't want to employ units). Unit specification strings follow a strict format. When specified correctly, they can allow convenient input and output of scientific or engineering values.
+==30.Input Sequence==
+This flag should be set Y on any field that participates in a New action (excluding the Action field that the cursor eventually returns to). This flag identifies fields that participate in the “Input Sequence”.
+
+This flag will be instrumental in helping to generate the field state array information automatically (this is not yet implemented). It is set to Y by default, and should be turned off for the action field.
+
+'''''3270 Mode''':__// //This flag is ignored for 3270 mode operation.//
+==31.Ignore Changes==
+[[image:Field_Prog_Options.PNG align="right"]] Every input field carries with it a flag that marks whether or not it has been changed in value. When an exit from a field occurs, the current value is compared with the original value it had when the user started to input/edit that field. When a change is detected, that fields flag is set to Y until it is reset by the application.
+
+Sometimes fields are used for display purposes only. For example, one screen field might be used to display a customer name when a valid customer number is entered in another field. Display fields of this sort do not need change tracking. Setting the option to Y makes it easier to determine if an input field has changed, because there will be no false changes registered by display only fields.
+==32.Verify Procedure==
+The CobCurses provides many common input-screening techniques, but cannot hope to anticipate an application developer’s every need. Part numbers may have special patterns that need to be enforced. Numeric data items may need to be range checked. Other fields may need indexed file lookups to check it for validity.
+
+'''''3270 Mode''':// //There is no “verify procedure” in 3270 mode. Custom validation is done by the calling application when the form returns. If there is a problem with the form data, the application can re-invoke the 3270 state machine to finish the user interaction.//
+These custom “filters” can be provided by the application developer in the form of a “verify procedure”. Fields that have this option set to Y will cause CobCurses to do a:
+<pre>
+    PERFORM NC-VERIFY-EVENT
+</pre>
+whenever a field exit has occurred. In the screen template example program “template_screen.cob”, this is coded at the end of the source module as follows:
+NC-VERIFY-EVENT.
+<pre>
+    PERFORM 7200-VERIFY-EVENT.
+</pre>
+This transfers the event to the paragraph 7200-VERIFY-EVENT instead. Within that paragraph, a field needing verification, can be tested for by field number, or by state number (there is a distinction):
+<pre>
+7200-VERIFY-EVENT.
+    IF NC-FIELD-NUMBER = FNO-PART-NUMBER
+        PERFORM 5500-PART-NO-VERIFY
+    END-IF
+    IF NC-FSEQ-STATE = FSEQ-FIND
+        PERFORM 5700-FIND-VERIFY
+    END-IF.
+</pre>
+The first IF causes the contents of the field FLD-PART-NUMBER to be verified whenever input is accepted from that field (by performing 5500-PART-NO-VERIFY). That is acceptable in some circumstances but sometimes the verification rules bend when the field is used as a search field for a Find action.
+
+When the verification is context sensitive, you can take into account the current state of the field state machine. The second IF statement allows you to test if the program is currently in a Find state. More of these details will be discussed when reviewing the provided example template source code.
+
+No matter how you arrive at your custom verification code, the code must eventually set the flag NC-FIELD-VERIFIED to the value ‘Y’ before it returns to have the value accepted. Leaving the value defaulting to ‘N’, will cause the user to stay in the input field until an acceptable value can pass your validation routine.
+
+Validated fields are somewhat problematic if coded incorrectly. Sometimes the your coee is correct, but the “verify procedure” flag was forgotten (check the field option 32). At other times, the option has been correctly set, but the IF statement in your 7200-VERIFY-EVENT paragraph was incorrectly coded.
+==33.Read-Only Field==
+Despite the fact that the option says “Read-Only” this option has more to do with the appearance of the field than its protection. A field that has this option set to ‘Y’ will be displayed in the same colour scheme as the title (blue background and white foreground), when colour is used. This helps to set information display fields apart from input fields.
+
+Since the application of this option implies that the field is not used for input from the user, other input options may be cleared and reset when setting the option to ‘Y’. For example, the character set name will be cleared and the “not blank” option will be reset to ‘N’.
+
+Also note that any designated “read-only” field will not be included in any “input sequence” generation (when that feature becomes available).
+
+'''''3270 Mode:''''' //Any field that is marked “read-only” will not allow input during a 3270 form input session. The user will not be able to move the cursor into a read-only field.//
+==34.Action-Edit Field==
+//Starting with Release 0.95//, you can specify that the field is "editable" (or not). The screen designer will set this flag to 'N' automatically if you enable options "'''15.Action'''" or "'''33.Read-Only Field'''", since neither the action field, nor a read-only field would be a candidate for an edit visit. When set to "N", this allows your screen code to know that this field is not to be visited as part of an edit operation from the Action field. This value and the read-only status of the field are consulted by NC-GET-TEXT before establishing the final value in '''NC-FIELD-EDIT-TARGET''' (copy book COBCURSG).
+
+Screens that load a record and then allow the user to edit certain fields, should consult the global flag '''NC-FIELD-EDIT-TARGET'''. However, this depends upon the option value of "34.Action-Edit Field", which must be correctly established.
+
+Most fields that have "'''30.Input Seq'''" set to 'Y' will be candidates. The exception to this rule is when the key fields cannot be edited because your screen code does not allow a key field change (this is currently true of all screen designer key fields). This is why "'''30.Input Seq'''" and "'''34.Action-Edit Field'''" options have been kept separate.
+
+Typical use of this flag is shown in the following example:
+<pre>
+   5900-ACTION-EDIT.
+        IF NOT DEFINED-RECORD THEN
+            MOVE "No current record to edit." TO NC-MSGBUF
+            PERFORM NC-PUT-ERROR-OVERRIDE
+        ELSE
+            IF NC-FIELD-EDIT-TARGET NOT = 'Y' THEN
+                MOVE "You cannot edit that field." TO NC-MSGBUF
+                PERFORM NC-PUT-ERROR-OVERRIDE
+            ELSE
+                MOVE FSEQ-EDIT TO NC-FSEQ-NEXT
+                MOVE NC-FIELD-SEARCH
+                    TO NC-FSEQ-FIELD-NO(NC-FSEQ-NEXT)
+            END-IF
+        END-IF.
+        EXIT.
+</pre>
+In this code, a PERFORM of the paragraph is made when the action field is blank, usually indicating a field number has been provided in NC-FIELD-SEARCH. The application defined 88 value DEFINED-RECORD is checked first, since there can be no editing if there is no record defined. Next the global flag NC-FIELD-EDIT-TARGET is checked. If this does not have the value 'Y', then one of the following conditions apply:
+* The NC-FIELD-SEARCH value given by the user is out of range
+* The field is in read-only status
+* The field was configured with "34.Action-Edit Field" = 'N'
+If none of the above applies, then the flag contains the value 'Y' to indicate to the application that the field is safe to visit as part of an edit operation.
+'''Notes:'''
+# The value FSEQ-EDIT is a user defined name in the state definitions for the screen. Normally this state number is chosen well above the last field number used, and represents an "edit field" state.
+# The value NC-FSEQ-FIELD-NO(X) contains the field that will be visited as part of that state. Here we plug in the field number that we wish to do editing in by copying NC-FIELD-SEARCH to that array element.
+
+----
+'''Next:''' [[Action_Mode_State_Machine|Action Field State Machine]]
