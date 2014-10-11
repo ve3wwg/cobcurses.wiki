@@ -1,0 +1,11 @@
+=Installing OpenCobol=
+
+The notes gathered here are simply that -- notes. These notes are designed as guidelines for building OpenCobol on your platform of choice. Obviously things change and it is possible that the notes that you are reading here are "behind the times". So trust any OpenCobol provided notes in preference to these.
+
+----
+
+==Installing Open-Cobol by Platform==
+* [[Installing-OC-on-HPUX|Installing Open-Cobol (64-bit) on HPUX UNIX]]
+* [[MinGW Open-Cobol Install| Installing Open-Cobol for MinGW (win32)]]
+
+----
