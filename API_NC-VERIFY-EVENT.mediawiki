@@ -1,0 +1,35 @@
+=NC-VERIFY-EVENT=
+In action mode programs, you define a paragraph with the name NC-VERIFY-EVENT. This paragraph will get called whenever a field exit has occurred, and the field is defined such that there should be a custom verify procedure applied to the field's input data.
+
+If no action is taken by the application in the callback, the user will be returned to the field that was exited (it did not verify and thus requires user editing/input).
+
+When the application wants to mark the field as “verified”, the following must be done by the callback code:
+<pre>
+        MOVE ‘Y’ TO NC-FIELD-VERIFIED
+</pre>
+Note that the callback does not dispatch according to field number. The application callback must differentiate fields by examining the value NC-FIELD-NUMBER in an IF or EVALUATE statement. That is your responsibility, for example:
+<pre>
+    NC-VERIFY-EVENT.
+        EVAULATE NC-FIELD-NUMBER
+        WHEN FNO-CUSTOMER-NO
+            …
+        WHEN FNO-PART-NO
+            …
+            MOVE ‘Y’ TO NC-FIELD-VERIFIED
+        END-EVALUATE.
+        EXIT.
+</pre>
+It is only necessary to handle events for fields that you have requested a verification callback for. Fields that are not declared as requiring verification, will not generate a verify callback event.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Callback===
+The callback is performed from the copy book [[COBCURSQ_Explained|COBCURSQ]] code, in the following fashion:
+<pre>
+        PERFORM NC-VERIFY-EVENT.
+</pre>
+===Notes===
+# No action causes a field to not be "verified".
+# Setting NC-FIELD-VERIFIED to "Y" marks the field as "verified".
+
+----
+Return to the   [[COBCURSQ_Explained|COBCURSQ API Index]].
