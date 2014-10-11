@@ -1,0 +1,25 @@
+==SCRNBG.X File==
+This file contains fragments of the screen background text.
+==Copy Book SCREEN-BG==
+<pre>
+            10  SCRBG-KEY.
+                20  SCRBG-NAME                  PIC X(16).
+                20  SCRBG-SEGMENT-NO            PIC 999.
+            10  SCRBG-LINE                      PIC 999.
+            10  SCRBG-COLUMN                    PIC 999.
+            10  SCRBG-LENGTH                    PIC 99.
+            10  SCRBG-SEGMENT                   PIC X(32).
+            10  SCRBG-ATTRIBUTE                 PIC 9(18) COMP.
+            10  SCRBG-COLOUR-PAIR               PIC 9999.
+            10  SCRBG-FILLER                    PIC X(16).
+</pre>
+==Field Descriptions==
+The key is SCRBG-NAME (screen name) and SCRBG-SEGMENT-NO (background segment number).
+
+SCRBG-LINE SCRBG-COLUMN are the starting line and column numbers for the text segment catalogued.
+
+SCRBG-SEGMENT contains up to 32 characters of background text. The active length of this segment is recorded in SCRBG-LENGTH, in characters.
+
+SCRBG-ATTRIBUTE is ignored as of version 0.92. This may be redesigned, since this currently assumes a specific curses implementation value, which is not portable.
+
+SCRBG-COLOUR-PAIR is the colour pair to use when displaying the text segment. This is currently being ignored.
