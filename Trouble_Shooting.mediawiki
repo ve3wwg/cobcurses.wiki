@@ -1,0 +1,65 @@
+=Trouble Shooting=
+If you are having difficulties with CobCurses, see if any of the following sections apply to your situation. There you might find the answer to your problem.
+==Command Not Found:==
+For example:
+<pre>
+$ sdesign
+-bash: sdesign: command not found
+</pre>
+===Possible Causes:===
+# Check that the CobCurses software is installed, or
+# Make sure that your PATH variable is exported and names the directory that includes your utility commands. If the CobCurses utilities where installed with a prefix of /usr/local, then make sure that /usr/local/bin is in your [[Environment_Variables|PATH]].
+==Nothing Happens==
+If for example, you start the Screen Designer, and it returns almost immediately to the command prompt, this indicates that an error has occurred, even though no error message has been shown. What has happened is that error recovery has been invoked to call the curses endwin(3X) routine so that the terminal (tty) settings can be restored. The side-effect of endwin(3X) is often the clearing of the screen.
+
+To prevent error recovery so that you can see the error message, do the following:
+<pre>
+$ COBCURSES_NORECOVERY=Y
+$ export COBCURSES_NORECOVERY
+</pre>
+Then repeat the offending command or program. Here is an example:
+<pre>
+$ sdesign
+libcob: File does not exist (STATUS=35) File : '/home/homer/cobcurses/data/SCREENS.X'
+</pre>
+In this example, you can see that the Screen Designer is unable to open an Indexed Sequential File.
+==I Can't See What I Type!!==
+If you have experienced a program failure, where automatic recovery was not invoked, then your terminal (tty) settings will not be restored. This may result in almost unusable tty settings. Most platforms do however, support the following command for this type of situation:
+<pre>
+$ stty sane
+</pre>
+However, entering that and pressing Return (enter) alone may not always work. Sometimes you may need to terminate the command with a linefeed (Control+J).
+<pre>
+$ stty sane <Control+J>
+</pre>
+If you are experiencing problems, repeat the command a few times until you succeed. This may be necessary because your backspace and line kill characters may be ineffective until you regain control and reset them. So type carefully, and repeat until you enter it successfully.
+==Missing Files==
+If the utility that you are using (for example sdesign) is unable to open its database files, then chances are you don't yet have any files created yet. Each user of CobCurses (by default) has his own personal set of files for designing screens. You can initialize your own database with the use of the [[init-cobcurses]] utility.
+<pre>
+$ init-cobcurses
+Initializing Indexed files in /home/homer/cobcurses/data :
+--
+Loading data content..
+LOADED 0008 RECORDS TO SCREENS.X
+LOADED 0115 RECORDS TO SCRNBG.X
+LOADED 0083 RECORDS TO SCRFDEF.X
+LOADED 0048 RECORDS TO SCRFSTA.X
+LOADED 0007 RECORDS TO SCRCHRSET.X
+LOADED 0005 RECORDS TO TEMPLATE.X
+--
+Files initialized successfully.
+</pre>
+==Cannot Find Module 'libcobcurses'==
+If you are experiencing problems with the shared library 'libcobcurses' not being found, then this indicates that you have an environmental issue. For example:
+<pre>
+$ sdesign
+libcob: Cannot find module 'libcobcurses'
+</pre>
+In this case, make sure that you have properly defined and exported the variable [[Environment_Variables|COB_LIBRARY_PATH]]. Look for the heading COB_LIBRARY_PATH in the section about the [[Environment_Variables|Environment Variables]].
+
+If however, you have verified that the environment is set correctly, and some of your programs work correctly, while one or more others do not, then you may have an API coding issue. The first CobCurses API routine must be one of the following:
+* [[API_NC-OPEN|NC-OPEN]]
+* [[API_NC-EDIT-PATHNAME|NC-EDIT-PATHNAME]]
+No other CobCurses API routine can be called until one of the above have been called first. The reason for this is that these routines also have the initial responsibility to make sure that the shared library libcobcurses is loaded into shared memory.
+
+Calling any other API prior to these will result in a missing library error. Locate the offending code and correct it.
