@@ -1,0 +1,17 @@
+=The Basics of an Action Mode Screen=
+In this section, we are going to discuss the basic requirements to building an action mode screen. When you first get started, you may want to skip the use of "restricted character set" field options. This functionality can be added to fields afterwards, when you have the basics working.
+==The Overall Procedure==
+# [[Define_Your_Screen|Define your screen "name".]]
+# [[Paint_Your_Screen|Paint your screen background]].
+# [[Define_Character_Sets|Optionally define any restricted character sets]]
+# [[Define_Your_Fields|Define your input and display fields]]
+# [[Define_Your_Action_Field|Define your action field]]
+# [[Define_Your_Field_States|Define your field states]]
+# [[Generate_Copy_Books|Generate your screen and field copy books]]
+# [[Your_Main_Program|The main program]]
+# [[The_Subprogram|The screen subprogram]]
+
+If you haven't already done so, it is a good idea to read/review the [[General_Documentation|User Guide]] document. The success of using CobCurses depends upon the proper application of certain design conventions. These are all described in the [[General_Documentation|User's Guide]].
+
+----
+Return to the [[Programmers_Guide|Programmer's Guide]]
