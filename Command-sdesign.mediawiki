@@ -1,0 +1,5 @@
+=The sdesign Command=
+This command launches the screen designer and takes no arguments.
+<pre>
+$ sdesign
+</pre>
