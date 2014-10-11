@@ -1,0 +1,9 @@
+=Define Restricted Character Sets=
+If you don't have any fields that require the use of a restricted character set, you can skip this step. An example of a field that might use a restricted character set is a T or F field (for True or False). You could name the character set "LOGICAL" and then define the character set as consisting of "TF" (or "FT").
+
+You can enter the Character Set Maintenance screen by entering action "R" in the main sdesign action field. To review how the screen operates, visit [[Character_Set_Maintenance|The Restricted Character Set Maintenance Screen]].
+
+You only need to define new character sets, if you don't have them on file yet. Screens can share the same character set definitions. For this reason, be very careful about deleting character sets, because at the present time, there is no dependency warnings about deleting sets that are in use.
+
+----
+Return to the [[The_Basics_of_Action_Mode_Screen|Basics of Action Mode Screens]]
