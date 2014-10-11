@@ -1,0 +1,40 @@
+=Install MinGW/MSYS bison=
+
+----
+'''''NOTE:'''''
+
+You only need this tool if you picked up your OpenCobol sources from the CVS repository. If you got the source package instead, skip this step.
+
+----
+
+Check the MinGW site for the latest MinGW version of bison. You may find that the regular GNU sources can be compiled and installed.
+* For these instructions, simply download [[http://downloads.sourceforge.net/mingw/bison-2.0-MSYS.tar.gz?use_mirror=superb-east|this binary tarball for bison]], into your MSYS home directory (where the MSYS icon opens up to). Visually inspect the contents before unpacking it to your root directory:
+<pre>
+$ ls -ltr
+total 150
+-rw-r--r--    1 wgay     Administ   306761 Sep 12 10:15 bison-2.0-MSYS.tar.gz
+$ tar tzvf bison-2.0-MSYS.tar.gz
+drwxr-xr-x BoydE/Administrators 0 2005-05-21 22:47:30 bin/
+-rwxr-xr-x BoydE/Administrators 227840 2005-05-21 22:47:30 bin/bison.exe
+-rwxr-xr-x BoydE/Administrators     39 2005-05-21 22:47:30 bin/yacc
+drwxr-xr-x BoydE/Administrators      0 2005-05-21 22:47:31 info/
+-rw-r--r-- BoydE/Administrators 320375 2005-05-21 22:47:30 info/bison.info
+-rw-r--r-- BoydE/Administrators    629 2005-05-21 22:47:31 info/dir
+...
+</pre>
+* Unpack the tarball to the root directory, and then bison is installed.
+<pre>
+$ cd /
+$ tar xzf ~/bison-2.0-MSYS.tar.gz
+</pre>
+* You can check that by performing the following:
+<pre>
+$ bison --version
+bison (GNU Bison) 2.0
+Written by Robert Corbett and Richard Stallman.
+Copyright (C) 2004 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+</pre>
+----
+Next: [[Installing-MinGW-flex|Install MinGW/MSYS flex]]
