@@ -1,0 +1,16 @@
+=The sdbackup Command=
+This is a simple utility to backup your indexed database. The backup program is simply invoked and creates a file named backup.txt in your current directory:
+<pre>
+$ sdbackup
+READ  000000009 SC RECORDS.
+READ  000000092 FD RECORDS.
+READ  000000128 BG RECORDS.
+READ  000000056 FS RECORDS.
+READ  000000008 CS RECORDS.
+WROTE 000000293 BACKUP RECORDS.
+
+$ ls -l
+total 936
+-rw-r--r--   1 snark Domain Users  36128 Jul 24 16:13 backup.txt
+</pre>
+The file backup.txt has all of the content in variable length text records. It is possible to carefully edit these records, though not normally recommended. This same file can be provided to the init-cobcurses command as input ([[Command init-cobcurses|init-cobcurses]] is a script that uses the program sdload).
