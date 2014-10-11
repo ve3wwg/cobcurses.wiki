@@ -1,0 +1,6 @@
+=Open-Cobol DISPLAY Statement=
+
+==DISPLAY on stderr==
+<pre>
+    DISPLAY ... ON STDERR.
+</pre>
