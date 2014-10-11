@@ -1,0 +1,217 @@
+=The COBCURSQ COPY Book=
+This COPY book is intended for programs performing screen I/O functions using CobCurses, either at the high level, or using the lower ncurses level API calls. This COPY book is to be included at the tail end of your PROCEDURE DIVISION, and the COPY book COBCURSL will be needed within your DATA DIVISION as well.
+
+The details of this are intended to be opaque because the supporting paragraphs are subject to change with each new release. For this reason, only the API paragraph names are listed below:
+<pre>
+     >* NC-INIT :
+        NC-INIT.
+            ...
+     >* NC-CLEAR :
+     >*     CLEAR SCREEN.
+        NC-CLEAR.
+            ...
+     >* NC-CLEAR-TO-END-LINE :
+     >*     CLEAR TO END OF LINE.
+        NC-CLEAR-TO-END-LINE.
+            ...
+     >* NC-CLEAR-TO-BOTTOM :
+     >*     CLEAR TO BOTTOM OF SCREEN.
+        NC-CLEAR-TO-BOTTOM.
+            ...
+     >* NC-COLOUR-PAIR :
+     >*     CREATE A COLOUR ATTRIBUTE VALUE FROM TWO
+     >*     CHOSEN COLOURS (FOREGROUND & BACKGROUND)
+        NC-INIT-COLOUR-PAIR.
+            ...
+     >* NC-SET-COLOUR :
+     >*     SET TO USE THE COLOUR PAIR SPECIFIED.
+        NC-SET-COLOUR.
+            ...
+     >* NC-SET-ATTRIBUTE :
+     >*     SET NCURSES TO DRAW WITH THE NEW ATTRIBUTE.
+        NC-SET-ATTRIBUTE.
+            ...
+     >* NC-SETATTR-* :
+     >*     CONVENIENCE ROUTINES FOR SETTING ATTRIBUTES
+        NC-SETATTR-NORMAL.
+            ...
+        NC-SETATTR-STANDOUT.
+            ...
+        NC-SETATTR-UNDERLINE.
+            ...
+        NC-SETATTR-REVERSE.
+            ...
+        NC-SETATTR-BLINK.
+            ...
+        NC-SETATTR-DIM.
+            ...
+        NC-SETATTR-BOLD.
+            ...
+     >* NC-MOVE :
+     >*     MOVE CURSOR.
+        NC-MOVE.
+            ...
+     >* NC-ADDCH :
+     >*     WRITE CHARACTER TO TERMINAL.
+        NC-ADDCH.
+            ...
+     >* NC-ADDSTR :
+     >*     WRITE TEXT TO TERMINAL.
+        NC-ADDSTR.
+            ...
+     >* NC-MVADDSTR :
+     >*     MOVE TO Y, X AND WRITE TEXT TO TERMINAL
+        NC-MVADDSTR.
+            ...
+     >* NC-GETCH :
+     >*     GET KEY CODE FROM TERMINAL.
+        NC-GETCH.
+            ...
+     >* NC-DRAW-BOX :
+     >*     DRAW A BOX ON THE SCREEN
+        NC-DRAW-BOX.
+            ...
+     >* NC-GET-TEXT :
+     >*     GET TEXT FROM A WINDOWED FIELD.
+        NC-GET-TEXT.
+            ...
+     >* NC-GET-TEXT-X :
+     >*     GET TEXT FROM A WINDOWED FIELD.
+        NC-GET-TEXT-X.
+            ...
+     >* NC-PUT-TEXT :
+     >*     PUT REFORMATED TEXT BACK TO A WINDOWED FIELD.
+        NC-PUT-TEXT.
+            ...
+     >* NC-REFRESH :
+     >*     WRITE ANY PENDING CHANGES OUT TO TERMINAL.
+        NC-REFRESH.
+            ...
+     >* NC-PUT-MESSAGE          - PUT AN INFO MESSAGE
+     >* NC-PUT-MESSAGE-CR       - PUT MSG AND WAIT FOR CR
+     >* NC-PUT-MESSAGE-OVERRIDE - AS ABOVE OVERRIDING NC-GET-TEXT
+     >* NC-PUT-ERROR            - PUT AN ERROR MESSAGE
+     >* NC-PUT-ERROR-CR         - PUT MSG AND WAIT FOR CR
+     >* NC-PUT-ERROR-OVERRIDE   - AS ABOVE OVERRIDING NC-GET-TEXT
+        NC-PUT-MESSAGE.
+            ...
+        NC-PUT-MESSAGE-CR.
+            ...
+        NC-PUT-MESSAGE-OVERRIDE.
+            ...
+        NC-PUT-ERROR.
+            ...
+        NC-PUT-ERROR-CR.
+            ...
+        NC-PUT-ERROR-OVERRIDE.
+            ...
+     >* NC-ERROR-MESSAGE-OVERRIDE :
+     >* NC-ERROR-MESSAGE :
+     >*     WRITE ERROR MESSAGE AT BOTTOM OF SCREEN
+        NC-ERROR-MESSAGE-OVERRIDE.
+            ...
+        NC-ERROR-MESSAGE.
+            ...
+     >* NC-INFO-MESSAGE-CR :
+     >*     WRITE INFO MESSAGE AT BOTTOM OF SCREEN
+     >*     AND THEN WAIT FOR ANY KEY.
+        NC-INFO-MESSAGE-CR.
+            ...
+     >* NC-FIELD-STATE-MACHINE :
+     >*     (FOR ACTION MODE USE ONLY)
+     >*     ASK FOR INPUT AT ALL OF THE DEFINED FIELD SEQUENCES
+     >*     UNTIL THE NEXT FIELD STATE BECOMES ZERO.
+        NC-FIELD-STATE-MACHINE.
+            ...
+     >* DRAW SCREEN :
+     >*     DRAW SCREEN BASED UPON THE NC-SCREEN-DEFINITION.
+        NC-DRAW-SCREEN.
+            ...
+     >* NC-CLEAR-FIELD :
+     >*     CLEAR A FIELD'S CONTENTS TO BLANKS
+        NC-CLEAR-FIELD.
+            ...
+     >* NC-CLEAR-FIELDS.
+     >*     CLEARS ALL FIELD BUFFERS DEFINED IN
+     >*     NC-FIELD-DESCRIPTORS.
+        NC-CLEAR-FIELDS.
+            ...
+     >* NC-COUNT-CHANGES :
+     >*     COUNT HOW MANY FIELDS HAVE CHANGED VALUES
+        NC-COUNT-CHANGES.
+            ...
+     >* NC-DRAW-FIELDS :
+     >*     DISPLAY ALL FIELD CONTENT ON THE SCREEN.
+        NC-DRAW-FIELDS.
+            ...
+     >* NC-UPDATE-TITLE :
+     >*     UPDATE TITLE LINE WITH NEW DATE/TIME INFO.
+        NC-UPDATE-TITLE.
+            ...
+     >* NC-SET-MOUSE-CLICK :
+     >*     SET THE MOUSE CLICK INTERVAL (MILLISECS)
+        NC-SET-MOUSE-CLICK.
+            ...
+     >* NC-FIND-MOUSE-FIELD :
+     >*     LOCATES THE FIELD NUMBER FROM THE MOUSE COORDINATES
+        NC-FIND-MOUSE-FIELD.
+            ...
+     >* NC-RESET-CHANGE :
+     >*     RESET CHANGED INDICATOR FOR FIELD.
+        NC-RESET-CHANGE.
+            ...
+     >* NC-RESET-CHANGES :
+     >*     RESET CHANGED INDICATOR FOR ALL FIELDS.
+        NC-RESET-CHANGES.
+            ...
+     >* NC-SET-MOUSE-MASK :
+     >*     SET THE MOUSE EVENTS YOU WISH TO SUPPORT.
+        NC-SET-MOUSE-MASK.
+            ...
+     >* NC-GET-MOUSE-EVENT
+     >*     GET MOUSE EVENT DATA
+        NC-GET-MOUSE-EVENT.
+            ...
+     >* NC-GET-TEXT-RAW :
+     >*     GET TEXT FROM A WINDOWED FIELD.
+        NC-GET-TEXT-RAW.
+            ...
+     >* NC-SELECT-FIELD :
+     >*     SELECT A FIELD FOR OPERATION (INTERNAL)
+        NC-SELECT-FIELD.
+            ...
+        NC-SELECT-FIELD-AND-OPTIONS.
+            ...
+     >* NC-PUT-TEXT-RAW :
+     >*     LIKE NC-PUT-TEXT, BUT WITHOUT ANY CONNECTION
+     >*     TO "DEFINED FIELDS".
+        NC-PUT-TEXT-RAW.
+            ...
+     >* NC-PUT-TEXT-RAW-NORMAL :
+     >*     LIKE NC-PUT-TEXT-RAW EXCEPT THAT IT FALLS BACK
+     >*     TO ATTRIBUTE A_NORMAL IF NO COLOUR PAIR.
+        NC-PUT-TEXT-RAW-NORMAL.
+            ...
+     >* NC-PAUSE :
+     >*     WAIT FOR THE USER TO HIT ANY KEY.
+        NC-PAUSE.
+            ...
+     >* NC-ERROR-MESSAGE-CR :
+     >*     WRITE ERROR MESSAGE AT BOTTOM OF SCREEN
+     >*     AND WAIT FOR ANY KEY.
+        NC-ERROR-MESSAGE-CR.
+            ...
+     >* NC-INFO-MESSAGE-OVERRIDE :
+     >* NC-INFO-MESSAGE :
+     >*     WRITE INFO MESSAGE AT BOTTOM OF SCREEN
+        NC-INFO-MESSAGE-OVERRIDE.
+            ...
+        NC-INFO-MESSAGE.
+            ...
+     >* NC-EDIT-PATHNAME :
+     >*     EDIT A PATHAME, SUBSITUTING ${...} WHERE FOUND,
+     >*     WITH THE VALUES OF ENVIRONMENT VARIABLES.
+        NC-EDIT-PATHNAME.
+            ...
+
+</pre>
