@@ -1,0 +1,37 @@
+=NC-INFO-MESSAGE-OVERRIDE=
+This routine is identical to [[API_NC-INFO-MESSAGE|NC-INFO-MESSAGE]] except that it //overrides// the first "//field help//" message when a field receives the input focus.
+
+Normally the caller only supplies values for NC-MSG-TEXT and NC-MSG-LENGTH, since the value for NC-INFO-MSG-PAIR is established at initialization.
+
+This routine should be avoided in applications, since it makes use of pointers.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-INFO-MESSAGE-OVERRIDE
+</pre>
+===Inputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-CONFIGURATION.
+            20  NC-INFO-MSG-PAIR        PIC 999 COMP-5 VALUE 0.
+        10  NC-INFO-MESSAGES.
+            20  NC-MSG-TEXT             POINTER VALUE NULL.
+            20  NC-MSG-LENGTH           PIC 9999 COMP-5 VALUE 0.
+</pre>
+==Outputs==
+<pre>
+   01  NC-COBCURSES.
+        10  NC-INFO-MESSAGES.
+            20  NC-MSG-PAUSE            PIC X VALUE 'N'.
+        10  NC-FIELD-WAIVE-INFO         PIC X VALUE 'N'.
+</pre>
+===RETURN-CODE:===
+* 0 = Call was successful.
+===Notes===
+# The value of NC-MSG-PAUSE will contain 'N' upon return.
+# The value of NC-FIELD-WAIVE-INFO will contain 'Y' upon return.
+# Applications should avoid using this routine. Use [[API_NC-PUT-MESSAGE-OVERRIDE|NC-PUT-MESSAGE-OVERRIDE]] instead.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
