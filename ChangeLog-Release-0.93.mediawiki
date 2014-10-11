@@ -1,0 +1,31 @@
+=Release 0.93 - July 27, 2007=
+==Requirements==
+# Release 0.93 will require Open-Cobol release on or after July 24, 2007 for Cygwin installs. The code generator opens /dev/null for files not being requested, which was a problem for Cygwin. The July 24 release of OC corrects for this.
+==Patches==
+# Patch 1 will be released to allow you to correct sdesign to cleanup related records to the main screen record, when the record is deleted. This correction was intended to be included in release 0.93, but was not corrected until 0.94. See the [[Applying-Patches|instructions on patching here]].
+==What's New==
+# Copy book [[NULLEVENTS]] to save the programmer from the hassle of declaring null event handlers when no handers are required.
+# Copy book [[BKU-RECD]] to support the new backup and recovery utilities.
+# New [[sdbackup]] utility program, that backs up all CobCurses indexed files into one backup.txt file.
+# New [[sdload]] utility program that loads backup information back into the indexed files (this is used by the wrapper script [[Command init-cobcurses|init-cobcurses]]).
+# API included by [[COBCURSX_Explained|COBCURSX]] added to allow processing of *.CSV files, or the parsing of command lines.
+# libcobcursx.sl/dll added to support COBCURSX functionality.
+# Copy book [[COBCRETC]] is now provided for the defined list of RETURN-CODE values.
+# [[Associative_Arrays|Associative Array]] functionality for COBOL programs.
+# The code generation code has moved to shared library libcobcurses_codegen.sl so that it can be invoked multiple ways. It gets called from the src/utils/bggen.cob routine (as before), in addition to the screen invoked generator in sdesign (using the 'G' action from the main screen invokes the [[Code Generation|Code Generator Screen]]).
+# Changed init-cobcurses so that it now uses sdload (and still the loadtm program). The older programs: loadxx and unloadxx have been removed.
+# API routine [[COBCURSES-INIT-PATHNAME]] was added. This will phase out use of [[API_NC-EDIT-PATHNAME|NC-EDIT-PATHNAME]].
+# The code generator and command sdgenerate both use the configured file names for the generated screen code.
+# API routine [[API_NC-DRAW-SCREEN|NC-DRAW-SCREEN]] now checks the screen requirements in terms of the minimum columns and lines required. If the minimum is not met, an error message is displayed and the [[COBCRETC|RETURN-CODE]] is set to [[COBCRETC|NC-RET-FAILED]]. Futhermore, [[API_NC-DRAW-SCREEN|NC-DRAW-SCREEN]] will revert to monochrome mode, if there are insufficient colour pairs for the screen to proceed in colour.
+# API routine [[API_NC-FINALIZE|NC-FINALIZE]] was added to restoring parameters that may have been temporarily changed for the present screen (like monochrome vs colour mode).
+=Fixes:=
+# Fixed the src/sdesign/Makefile.am file to use *-local as it should have been (was lcl_clean etc.)
+# Fixed HPUX ABI=2.0W configure script bug
+# Now includes tests 1 to 3 for CSV functionality.
+# Fixed make clean and make check to include the ./test subdir.
+# Routine [[API_NC-PUT-MESSAGE-CR|NC-PUT-MESSAGE-CR]] now correctly displays in "Info Message" colour scheme. Previously, it was displaying in "error colour scheme".
+# Fixed the Field Design and Maintenance screen so that the default of 'N' is provided for the field "33.Read-Only Field", when a new record is started.
+# Fixed the API call [[API_NC-RESET-CHANGES|NC-RESET-CHANGES]] (plural) so that it also reset the flag in NC-FIELD-CHG-FLAG. Often [[API_NC-RESET-CHANGES|NC-RESET-CHANGES]] would be used in a callback to cancel changes within a record, but then upon return from the callback the change event callback would occur because of the pending value still in NC-FIELD-CHG-FLAG. This would cause the change to be registered, eventually causing the "You have unsaved data" error messages in the application. Resetting this flag directly or within [[API_NC-RESET-CHANGES|NC-RESET-CHANGES]] prevents this from occurring.
+# Fixed a problem related to special exits like the dot or slash exit on a field that uses a verify procedure. When in a new form (for example), the data content of the field may be invalid (all blanks). However the user should still be able to escape or dot exit out of the field (this is a particularly bad problem for the first field in the form that might return to the action field). Now an exception is made for fields with verify procedures. The procedure is waived if a special exit is made from the field.
+
+----
