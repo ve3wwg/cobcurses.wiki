@@ -1,0 +1,92 @@
+=Migrating CobCurses Data from Release 0.93 to 0.94=
+If you have been using Release 0.93 of CobCurses, you will obviously want to migrate your database to the new release. The following is a guide to performing the migration.
+==Assumptions:==
+This procedure assumes that you have not customized CobCurses itself. If you have, that is OK, but you'll have to finesse the restoration of your customizations.
+
+Assuming that you've only used CobCurses to build new applications of your own, the following procedure should allow you to migrate to the new release, without losing your custom data.
+
+This procedure may not work on older releases prior to 0.93 (especially releases that did not include the '''sdbackup''' utility). The earlier database files are not likely compatible with the current release.
+==1. Backup Existing Data==
+Prior to compiling and installing the new CobCurses, make sure you obtain a backup of your current database. This is best performed by '''sdbackup''', since it will generate a file named '''backup.txt''', which should be loadable by release 0.94's '''sdload''' utility.
+
+If you have already compiled the new release, make sure you run the original release's '''sdbackup''' program. You may need to invoke it using the full pathname:
+<pre>
+$ /usr/local/bin/sdbackup
+READ  000000009 SC RECORDS.
+READ  000000096 FD RECORDS.
+READ  000000131 BG RECORDS.
+READ  000000056 FS RECORDS.
+READ  000000010 CS RECORDS.
+WROTE 000000302 BACKUP RECORDS.
+$ ls -l backup.txt
+-rw-r--r-- 1 snark Domain Users 38744 Sep 18 15:30 backup.txt
+
+</pre>
+Make sure that the file is created (and keep it around for later):
+<pre>
+$ ls -l backup.txt
+$ pg backup.txt
+</pre>
+If you're really cautious, it might be a good idea to also tar up the database itself for additional protection:
+<pre>
+$ cd ~
+$ tar czvf mycobcursesdb.tar.gz .cobcurses
+.cobcurses/
+.cobcurses/data/
+.cobcurses/data/SCRCHRSET.X
+.cobcurses/data/SCREENS.X
+.cobcurses/data/SCRFDEF.X
+.cobcurses/data/SCRFSTA.X
+.cobcurses/data/SCRNBG.X
+.cobcurses/data/TEMPLATE.X
+
+</pre>
+==2. Install the New Release==
+Compile and install the current release. As part of that installation, you will be required to initialize your database again using '''''init-cobc'''.// Go ahead and perform that, as if this were a new install.
+
+----
+'''Note:''' it is '''''critical''''' that your run the '''''correct''''' version of the database initialization program '''init-cobc'''.
+----
+
+==3. Restore Your Data==
+Restore your data, using the '''backup.txt''' file you created earlier. You must be in the directory where your backup.txt file exists (your record counts will differ from the ones shown here):
+<pre>
+$ sdload
+READ   000000302 BACKUP RECORDS.
+WROTE  000000009 SC RECORDS.
+WROTE  000000096 FD RECORDS.
+WROTE  000000131 BG RECORDS.
+WROTE  000000056 FS RECORDS.
+WROTE  000000010 CS RECORDS.
+ERRORS 000000000
+TOTAL  000000302 LOADED RECORDS.
+</pre>
+==4. Load Release 0.94 Data==
+Since the loading of your backup has undone some changes for the new release, you need to re-load some of the new release's CobCurses data. Normally this should have no effect on your custom screens (see Assumptions at the top of this page).
+
+To re-load and overlay the CobCurses data change to your CobCurses compile directory (subdirectory src).
+From there perform the following:
+<pre>
+$ cd ./bak
+$ ls
+Makefile  Makefile.am  Makefile.in  backup.bak  data_tm.bak
+$ ln -s backup.bak backup.txt
+$ sdload
+READ   000000302 BACKUP RECORDS.
+WROTE  000000009 SC RECORDS.
+WROTE  000000096 FD RECORDS.
+WROTE  000000131 BG RECORDS.
+WROTE  000000056 FS RECORDS.
+WROTE  000000010 CS RECORDS.
+ERRORS 000000000
+TOTAL  000000302 LOADED RECORDS.
+</pre>
+
+----
+'''MinGW Note:''' MinGW/MSYS does not support a symlink. Simply "'''cp backup.bak backup.txt'''" prior to invoking '''sdload'''.
+----
+
+==5. Verify==
+Using the newly installed '''sdesign''' screen utility, browse your screen definitions and spot check your field definitions. They should all be there.
+
+At this point, it is probably a good idea to use the '''Generate''' screen or the '''sdgenerate''' utility to recreate and recompile your screens. Nothing should be missing.
