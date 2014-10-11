@@ -1,0 +1,60 @@
+=NC-FIELD-STATE-MACHINE=
+The “action mode” application calls this routine to allow the user to enter inputs into the screen’s input fields. The fields that are visited by the application are controlled by the user defined “field states”. Prior to calling this routine, the initial state must be chosen by the application. When the screen designer is used to generate the code for the application, the initialization code will have initialized the appropriate state to use. If however, the same application needs to call NC-FIELD-STATE-MACHINE again, the initial state should be specified.
+
+Normally this routine only returns to the application when the user is done with the application (for example has chose “E” for “End/Exit” in the action field). All of the various application interaction is performed through callbacks. The callbacks are described in more detail under the heading Callbacks.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-FIELD-STATE-MACHINE
+</pre>
+===Inputs===
+<pre>
+    01  NC-FIELD-SEQUENCES.
+        10  NC-FSEQ-NEXT                PIC 9999 COMP-5 VALUE 0.
+        10  NC-FSEQUENCE OCCURS 1 TO 80 TIMES.
+            20  NC-FSEQ-FIELD-NO        PIC 9999 COMP-5.
+            20  NC-FSEQ-BCK-TO          PIC 9999 COMP-5.
+            20  NC-FSEQ-FWD-TO          PIC 9999 COMP-5.
+            20  NC-FSEQ-ESC-TO          PIC 9999 COMP-5.
+            20  NC-FSEQ-SLASH-TO        PIC 9999 COMP-5.
+</pre>
+* NC-FSEQ-NEXT
+===Outputs===
+<pre>
+    01  NC-FIELD-SEQUENCES.
+        10  NC-FSEQ-LAST                PIC 9999 COMP-5 VALUE 0.
+        10  NC-FSEQ-STATE               PIC 9999 COMP-5 VALUE 1.
+        10  NC-FSEQ-NEXT                PIC 9999 COMP-5 VALUE 0.
+</pre>
+# During a callback, NC-FSEQ-LAST contains the last state that the machine was in.
+# During a callback, NC-FSEQ-STATE contains the current state number.
+# During a callback, NC-FSEQ-NEXT contains the next state number. The callback can change this state number, to modify the next state of the machine.
+# Setting NC-FSEQ-NEXT to the value 9999 causes the state machine to exit (do __//not//__ use zero).
+# There are a number of other side-effects of executing the state machine, including the field buffers and field change states that are occurring.
+# Callbacks can be creating other side-effects during this call.
+==Callbacks==
+* NC-STATE-CHANGE-EVENT (Release 0.95 and later)
+* [[API_NC-VERIFY-EVENT|NC-VERIFY-EVENT]]
+* [[API_NC-CHANGE-EVENT|NC-CHANGE-EVENT]]
+* [[API_NC-FIELD-EVENT|NC-FIELD-EVENT]]
+* [[API_NC-MOUSE-EVENT|NC-MOUSE-EVENT]]
+See also the page [[Callbacks|CobCurses Callbacks]].
+==Variable NC-FSEQ-NEXT==
+The variable NC-FSEQ-NEXT allows the application to change the next state of the state machine. By default the next state is already determined by the state matrix that was defined by the Screen Designer. However, it is possible for the application in the NC-FIELD-EVENT callback, to redirect the state machine to another state by modifying this value.
+
+The value NC-FSEQ-STATE holds the current state, while NC-FSEQ-LAST holds the former state number. Based upon the state matrix and the field’s exit status, a new state is loaded into NC-FSEQ-NEXT before calling NC-FIELD-EVENT callback. The application may choose a different state by moving the value into the variable. For example, to return the control back to the action field, you might code:
+<pre>
+    MOVE FNO-ACTION TO NC-FSEQ-STATE.
+</pre>
+Another common requirement is to cause the state machine to exit back to the calling application, in order to end the application. This is done as follows:
+<pre>
+    MOVE 9999 TO NC-FSEQ-STATE.
+</pre>
+==Notes==
+# Do not invoke NC-FIELD-STATE-MACHINE in 3270 mode programs.
+# Use the value 9999 in NC-FSEQ-STATE to cause the state machine to terminate and return to the calling code.
+# You must write the screen background and field content to the screen prior to calling the state machine. See routines NC-DRAW-SCREEN and NC-DRAW-FIELDS for this purpose.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
