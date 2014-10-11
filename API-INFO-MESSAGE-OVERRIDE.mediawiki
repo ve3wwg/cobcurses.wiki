@@ -1,0 +1,22 @@
+=NC-INFO-MESSAGE-OVERRIDE=
+This routine displays a message on the status line in normal "field help" colours. The message replaces any prior message on the status line. See also [[API_NC-INFO-MESSAGE|NC-INFO-MESSAGE]] and [[API_NC-PUT-MESSAGE|NC-PUT-MESSAGE]].
+
+This routine should be avoided in applications, since it requires the use of pointers.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-INFO-MESSAGE-OVERRIDE
+</pre>
+===Inputs===
+* NC-MSG-TEXT
+* NC-MSG-LENGTH
+* NC-INFO-MSG-PAIR
+===RETURN-CODE:===
+* 0 = Call was successful.
+===Notes===
+# Avoid using this routine in applications because this routine uses pointers.
+# The application does not need to modify value NC-INFO-MSG-PAIR, since it is provided by CobCurses initialization.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
