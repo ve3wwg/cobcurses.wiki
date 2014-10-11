@@ -1,0 +1,13 @@
+=Installing ncurses(3X) on HPUX=
+The following configuration command was used:
+<pre>
+$ ./configure --prefix=$HOME/local  --without-cxx --without-ada CFLAGS="+DA2.0W" CPPFLAGS="+DA2.0W" ABI=2.0W
+</pre>
+This was followed by the usual make:
+<pre>
+$ make
+</pre>
+and install:
+<pre>
+$ make install
+</pre>
