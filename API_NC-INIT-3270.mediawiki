@@ -1,0 +1,31 @@
+=NC-INIT-3270=
+Like the routine [[API_NC-INIT|NC-INIT]], the purpose of this routine is to initialize all of the CobCurses arrays to default values. It also puts CobCurses into “3270 mode” (see also [[API_NC-INIT|NC-INIT]] for action mode). Normally application developers would not code the screen’s background screen segments, field definitions, state machine or restricted character sets for themselves (this is done by generated code out of the Screen Designer). But when custom entries are required, initialization of defaults makes it easier for the developer because the default values would not need to be specified.
+
+This paragraph should be the first thing that is called within a screen subprogram (assuming the main program has already opened the terminal with [[API_NC-OPEN|NC-OPEN]]). This [[API_NC-INIT|NC-INIT]] initialization must occur before the procedure division copy book code for initializing the definitions of your screen segments and fields etc. Some of the generated code depends upon these defaults established by [[API_NC-INIT|NC-INIT]].
+
+NC-INIT-3270 also initializes the entire array NC-FKEY-EXEMPT to the value ‘N’. To register PF12 to be exempt from field validation, you can code:
+<pre>
+    MOVE ‘Y’ TO NC-FKEY-EXEMPT(12).
+</pre>
+This indicates to CobCurses that when PF12 is pressed, the routine [[API_NC-3270-STATE-MACHINE|NC-3270-STATE-MACHINE]] is to return to the caller, even if some of the input fields do not validate successfully. This is useful for cancel function keys.
+==Copy Book==
+[[COBC3270_Explained| COBC3270]]
+===Call===
+<pre>
+    PERFORM NC-INIT-3270
+</pre>
+===Inputs===
+None.
+===Outputs===
+* NC-FIELD-MODE
+* NC-FIELD-NUMBER
+==Side Effects==
+* NC-SCREEN-DEFINITION
+* NC-FIELD-DESCRIPTORS
+* NC-FIELD-SEQUENCES
+* NC-RESTRICT-MAPS
+* NC-LOCALS-77
+* NC-FKEY-EXEMPTIONS
+
+----
+Return to the [[Programmers_Guide_Index|]][[COBC3270_Explained|COBC3270 API Index]].
