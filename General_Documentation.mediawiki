@@ -1,0 +1,22 @@
+=User Guide=
+This page is the start of the Wiki-based CobCurses package documentation (exclusive of installation).
+
+To browse the User Guide or to find out about commands, see the [[User_Guide_Index|User Guide Index]].
+
+For information about the commands and utilities provided, visit the bottom of the page of the [[Programmers_Guide|Programmer's Guide]], under the heading "Utility Programs".
+
+==Notes About this Documentation==
+There is a little bit of terminology used within this document that could lead to confusion. The terminology in question consists of:
+* //calling// a CobCurses API routine
+* //callbacks// within a CobCurses application program
+
+Since CobCurses is a //COBOL// package, Cobol language features must naturally be considered. All CobCurses API “calls” are made available to the programmer through Cobol //paragraph// names. These are defined by including the appropriate copy book at the end of your procedure division. Consequently, an application “call” to API routine NC-OPEN for example, is coded in Cobol as a PERFORM statement:
+<pre>
+            PERFORM NC-OPEN
+</pre>
+Within the CobCurses copy book, there can be found references to Cobol CALL statements, but these are internal to the package and should not be used by applications directly. So please note that there will be no distinction made between PERFORM or CALL verbs. It is assumed that the reader will know that the CobCurses paragraph names must be called by the use of the PERFORM verb.
+
+Similarly, “callbacks” in the traditional sense (as found in the C language) are non-existent within the CobCurses framework. What CobCurses //does// provide is more accurately described as a “PERFORM-back”. Some CobCurses paragraphs will PERFORM certain paragraph names like NC-FIELD-EVENT. These paragraphs are ones that the application developer defines in the application. The callback principle is still at work and therefore the term callback will be used in this document.
+----
+
+'''Next:''' [[CobCurses_Modes|CobCurses Modes of Operation]]
