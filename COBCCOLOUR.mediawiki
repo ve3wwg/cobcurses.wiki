@@ -1,0 +1,19 @@
+=The COBCCOLOUR Copy Book=
+This is an example generated copy book for a Cygwin install. Always consult your own generated copy book for the last word on its contents.
+
+'''''Warning:''''' For portability reasons, never use the numeric codes found in this copy book. Always specify the symbolic value for a particular colour. For example, your program should not specify the value 5 when it wants to specify the colour NC-COLOUR-MAGENTA (specify NC-COLOUR-MAGENTA instead).
+<pre>
+      *
+      * NCURSES COLOUR DEFINITIONS :
+      *
+        01  NC-COLOUR-DEFINITIONS.
+            10  NC-COLOUR-BLACK    PIC 9(4) COMP-5 VALUE 0.
+            10  NC-COLOUR-RED      PIC 9(4) COMP-5 VALUE 1.
+            10  NC-COLOUR-GREEN    PIC 9(4) COMP-5 VALUE 2.
+            10  NC-COLOUR-YELLOW   PIC 9(4) COMP-5 VALUE 3.
+            10  NC-COLOUR-BLUE     PIC 9(4) COMP-5 VALUE 4.
+            10  NC-COLOUR-MAGENTA  PIC 9(4) COMP-5 VALUE 5.
+            10  NC-COLOUR-CYAN     PIC 9(4) COMP-5 VALUE 6.
+            10  NC-COLOUR-WHITE    PIC 9(4) COMP-5 VALUE 7.
+      * END NCURSES COLOUR DEFINITONS.
+</pre>
