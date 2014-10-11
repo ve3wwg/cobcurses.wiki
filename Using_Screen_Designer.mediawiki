@@ -1,0 +1,22 @@
+=Using the Screen Designer=
+Starting the Screen Designer program (sdesign) causes it to present the user with the following main-level screen:
+[[image:Main_Screen.PNG]]
+The cursor starts off in the "Action" field. At the bottom of the screen you can see that there are the following "action" choices available:
+* S - for Save record
+* E - for Exit screen
+* N - for New record
+* D - for Delete record
+* C - for Cancel record/changes
+* F - for Find record
+* O - for other actions
+Entering “O” for other actions and pressing return just alters the bottom line of the screen to reveal more actions:
+[[image:Other_Actions.PNG]]
+The additional actions that are displayed are:
+* P - for Paint screen background
+* Q - for defining screen fields
+* T - for defining field states
+* R - for defining restricted character sets
+All of these actions are available from this screen at any time, whether they are shown on the “status” line of the screen or not. The only purpose of the “O” action is to display what the other options are.
+----
+
+**Next:** [[Finding_Screen_Records|Finding Screen Records]]
