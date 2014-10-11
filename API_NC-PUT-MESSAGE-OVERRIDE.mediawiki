@@ -1,0 +1,33 @@
+=NC-PUT-MESSAGE-OVERRIDE=
+This routine is used to put a message on the bottom line of the screen (the information line). This routine differs from [[API_NC-PUT-MESSAGE|NC-PUT-MESSAGE]] in that it overrides the field help information that is normally placed on the bottom line. This override only lasts for the first field focus event so that if a validation fails and focus returns to the same field, the original field help (or error message) will be shown instead.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-PUT-MESSAGE-OVERRIDE
+</pre>
+==Inputs==
+<pre>
+    01  NC-COBCURSES.
+        10  NC-CONFIGURATION.
+            20  NC-INFO-MSG-PAIR        PIC 999 COMP-5 VALUE 0.
+        10  NC-INFO-MESSAGES.
+            20  NC-MSGBUF               PIC X(300).
+</pre>
+===Outputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-FIELD-WAIVE-INFO         PIC X VALUE 'N'.
+        10  NC-INFO-MESSAGES.
+            20  NC-MSG-PAUSE            PIC X VALUE 'N'.
+</pre>
+# Upon return, value NC-MSG-PAUSE will be set to 'N'.
+# Value NC-FIELD-WAIVE-INFO is set to 'Y' upon return.
+===RETURN-CODE===
+* 0 = Call was successful.
+===Notes===
+# The application would not normally modify the value NC-INFO-MSG-PAIR, since CobCurses does initialize this to a reasonable value. However, it is one of the inputs used.
+# Subsequent field validation error messages will also replace your message.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
