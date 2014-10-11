@@ -1,0 +1,221 @@
+=The COBCKEYS Copy Book=
+This is an example copy book taken from a Cygwin install. Always consult your source copy for the last word on what keys are defined.
+
+'''''Warning:''''' Never ever use the numeric values found here or in your version of the copy book in your programs. Always use the symbolic names for a given key. The numeric values are platform specific, and change from one curses library implementation to another. For example, never code your program to look for the code 260 when it needs to test for the key code NC-KEY-LEFT.
+
+<pre>
+        01  NC-KEY-DEFINITIONS.
+      *         MINIMUM KEY VALUE
+            10  NC-KEY-MIN         PIC 9(4) COMP-5 VALUE 257.
+      *         BREAK KEY (UNRELIABLE)
+            10  NC-KEY-BREAK       PIC 9(4) COMP-5 VALUE 257.
+      *         SOFT (PARTIAL) RESET (UNRELIABLE)
+            10  NC-KEY-SRESET      PIC 9(4) COMP-5 VALUE 344.
+      *         RESET OR HARD RESET (UNRELIABLE)
+            10  NC-KEY-RESET       PIC 9(4) COMP-5 VALUE 345.
+      *         DOWN-ARROW KEY
+            10  NC-KEY-DOWN        PIC 9(4) COMP-5 VALUE 258.
+      *         UP-ARROW KEY
+            10  NC-KEY-UP          PIC 9(4) COMP-5 VALUE 259.
+      *         LEFT-ARROW KEY
+            10  NC-KEY-LEFT        PIC 9(4) COMP-5 VALUE 260.
+      *         RIGHT-ARROW KEY
+            10  NC-KEY-RIGHT       PIC 9(4) COMP-5 VALUE 261.
+      *         HOME KEY
+            10  NC-KEY-HOME        PIC 9(4) COMP-5 VALUE 262.
+      *         BACKSPACE KEY
+            10  NC-KEY-BACKSPACE   PIC 9(4) COMP-5 VALUE 263.
+      *         FUNCTION KEY 0
+            10  NC-KEY-F0          PIC 9(4) COMP-5 VALUE 264.
+      *         FUNCTION KEY 1
+            10  NC-KEY-F1          PIC 9(4) COMP-5 VALUE 265.
+      *         FUNCTION KEY 2
+            10  NC-KEY-F2          PIC 9(4) COMP-5 VALUE 266.
+      *         FUNCTION KEY 3
+            10  NC-KEY-F3          PIC 9(4) COMP-5 VALUE 267.
+      *         FUNCTION KEY 4
+            10  NC-KEY-F4          PIC 9(4) COMP-5 VALUE 268.
+      *         FUNCTION KEY 5
+            10  NC-KEY-F5          PIC 9(4) COMP-5 VALUE 269.
+      *         FUNCTION KEY 6
+            10  NC-KEY-F6          PIC 9(4) COMP-5 VALUE 270.
+      *         FUNCTION KEY 7
+            10  NC-KEY-F7          PIC 9(4) COMP-5 VALUE 271.
+      *         FUNCTION KEY 8
+            10  NC-KEY-F8          PIC 9(4) COMP-5 VALUE 272.
+      *         FUNCTION KEY 9
+            10  NC-KEY-F9          PIC 9(4) COMP-5 VALUE 273.
+      *         FUNCTION KEY 10
+            10  NC-KEY-F10         PIC 9(4) COMP-5 VALUE 274.
+      *         FUNCTION KEY 11
+            10  NC-KEY-F11         PIC 9(4) COMP-5 VALUE 275.
+      *         FUNCTION KEY 12
+            10  NC-KEY-F12         PIC 9(4) COMP-5 VALUE 276.
+      *         DELETE-LINE KEY
+            10  NC-KEY-DL          PIC 9(4) COMP-5 VALUE 328.
+      *         INSERT-LINE KEY
+            10  NC-KEY-IL          PIC 9(4) COMP-5 VALUE 329.
+      *         DELETE-CHARACTER KEY
+            10  NC-KEY-DC          PIC 9(4) COMP-5 VALUE 330.
+      *         INSERT-CHARACTER KEY
+            10  NC-KEY-IC          PIC 9(4) COMP-5 VALUE 331.
+      *         SENT BY RMIR OR SMIR IN INSERT MODE
+            10  NC-KEY-EIC         PIC 9(4) COMP-5 VALUE 332.
+      *         CLEAR-SCREEN OR ERASE KEY
+            10  NC-KEY-CLEAR       PIC 9(4) COMP-5 VALUE 333.
+      *         CLEAR-TO-END-OF-SCREEN KEY
+            10  NC-KEY-EOS         PIC 9(4) COMP-5 VALUE 334.
+      *         CLEAR-TO-END-OF-LINE KEY
+            10  NC-KEY-EOL         PIC 9(4) COMP-5 VALUE 335.
+      *         SCROLL-FORWARD KEY
+            10  NC-KEY-SF          PIC 9(4) COMP-5 VALUE 336.
+      *         SCROLL-BACKWARD KEY
+            10  NC-KEY-SR          PIC 9(4) COMP-5 VALUE 337.
+      *         NEXT-PAGE KEY
+            10  NC-KEY-NPAGE       PIC 9(4) COMP-5 VALUE 338.
+      *         PREVIOUS-PAGE KEY
+            10  NC-KEY-PPAGE       PIC 9(4) COMP-5 VALUE 339.
+      *         SET-TAB KEY
+            10  NC-KEY-STAB        PIC 9(4) COMP-5 VALUE 340.
+      *         CLEAR-TAB KEY
+            10  NC-KEY-CTAB        PIC 9(4) COMP-5 VALUE 341.
+      *         CLEAR-ALL-TABS KEY
+            10  NC-KEY-CATAB       PIC 9(4) COMP-5 VALUE 342.
+      *         ENTER/SEND KEY
+            10  NC-KEY-ENTER       PIC 9(4) COMP-5 VALUE 343.
+      *         PRINT KEY
+            10  NC-KEY-PRINT       PIC 9(4) COMP-5 VALUE 346.
+      *         LOWER-LEFT KEY (HOME DOWN)
+            10  NC-KEY-LL          PIC 9(4) COMP-5 VALUE 347.
+      *         UPPER LEFT OF KEYPAD
+            10  NC-KEY-A1          PIC 9(4) COMP-5 VALUE 348.
+      *         UPPER RIGHT OF KEYPAD
+            10  NC-KEY-A3          PIC 9(4) COMP-5 VALUE 349.
+      *         CENTER OF KEYPAD
+            10  NC-KEY-B2          PIC 9(4) COMP-5 VALUE 350.
+      *         LOWER LEFT OF KEYPAD
+            10  NC-KEY-C1          PIC 9(4) COMP-5 VALUE 351.
+      *         LOWER RIGHT OF KEYPAD
+            10  NC-KEY-C3          PIC 9(4) COMP-5 VALUE 352.
+      *         BACK-TAB KEY
+            10  NC-KEY-BTAB        PIC 9(4) COMP-5 VALUE 353.
+      *         BEGIN KEY
+            10  NC-KEY-BEG         PIC 9(4) COMP-5 VALUE 354.
+      *         CANCEL KEY
+            10  NC-KEY-CANCEL      PIC 9(4) COMP-5 VALUE 355.
+      *         CLOSE KEY
+            10  NC-KEY-CLOSE       PIC 9(4) COMP-5 VALUE 356.
+      *         COMMAND KEY
+            10  NC-KEY-COMMAND     PIC 9(4) COMP-5 VALUE 357.
+      *         COPY KEY
+            10  NC-KEY-COPY        PIC 9(4) COMP-5 VALUE 358.
+      *         CREATE KEY
+            10  NC-KEY-CREATE      PIC 9(4) COMP-5 VALUE 359.
+      *         END KEY
+            10  NC-KEY-END         PIC 9(4) COMP-5 VALUE 360.
+      *         EXIT KEY
+            10  NC-KEY-EXIT        PIC 9(4) COMP-5 VALUE 361.
+      *         FIND KEY
+            10  NC-KEY-FIND        PIC 9(4) COMP-5 VALUE 362.
+      *         HELP KEY
+            10  NC-KEY-HELP        PIC 9(4) COMP-5 VALUE 363.
+      *         MARK KEY
+            10  NC-KEY-MARK        PIC 9(4) COMP-5 VALUE 364.
+      *         MESSAGE KEY
+            10  NC-KEY-MESSAGE     PIC 9(4) COMP-5 VALUE 365.
+      *         MOVE KEY
+            10  NC-KEY-MOVE        PIC 9(4) COMP-5 VALUE 366.
+      *         NEXT KEY
+            10  NC-KEY-NEXT        PIC 9(4) COMP-5 VALUE 367.
+      *         OPEN KEY
+            10  NC-KEY-OPEN        PIC 9(4) COMP-5 VALUE 368.
+      *         OPTIONS KEY
+            10  NC-KEY-OPTIONS     PIC 9(4) COMP-5 VALUE 369.
+      *         PREVIOUS KEY
+            10  NC-KEY-PREVIOUS    PIC 9(4) COMP-5 VALUE 370.
+      *         REDO KEY
+            10  NC-KEY-REDO        PIC 9(4) COMP-5 VALUE 371.
+      *         REFERENCE KEY
+            10  NC-KEY-REFERENCE   PIC 9(4) COMP-5 VALUE 372.
+      *         REFRESH KEY
+            10  NC-KEY-REFRESH     PIC 9(4) COMP-5 VALUE 373.
+      *         REPLACE KEY
+            10  NC-KEY-REPLACE     PIC 9(4) COMP-5 VALUE 374.
+      *         RESTART KEY
+            10  NC-KEY-RESTART     PIC 9(4) COMP-5 VALUE 375.
+      *         RESUME KEY
+            10  NC-KEY-RESUME      PIC 9(4) COMP-5 VALUE 376.
+      *         SAVE KEY
+            10  NC-KEY-SAVE        PIC 9(4) COMP-5 VALUE 377.
+      *         SHIFTED BEGIN KEY
+            10  NC-KEY-SBEG        PIC 9(4) COMP-5 VALUE 378.
+      *         SHIFTED CANCEL KEY
+            10  NC-KEY-SCANCEL     PIC 9(4) COMP-5 VALUE 379.
+      *         SHIFTED COMMAND KEY
+            10  NC-KEY-SCOMMAND    PIC 9(4) COMP-5 VALUE 380.
+      *         SHIFTED COPY KEY
+            10  NC-KEY-SCOPY       PIC 9(4) COMP-5 VALUE 381.
+      *         SHIFTED CREATE KEY
+            10  NC-KEY-SCREATE     PIC 9(4) COMP-5 VALUE 382.
+      *         SHIFTED DELETE-CHARACTER KEY
+            10  NC-KEY-SDC         PIC 9(4) COMP-5 VALUE 383.
+      *         SHIFTED DELETE-LINE KEY
+            10  NC-KEY-SDL         PIC 9(4) COMP-5 VALUE 384.
+      *         SELECT KEY
+            10  NC-KEY-SELECT      PIC 9(4) COMP-5 VALUE 385.
+      *         SHIFTED END KEY
+            10  NC-KEY-SEND        PIC 9(4) COMP-5 VALUE 386.
+      *         SHIFTED CLEAR-TO-END-OF-LINE KEY
+            10  NC-KEY-SEOL        PIC 9(4) COMP-5 VALUE 387.
+      *         SHIFTED EXIT KEY
+            10  NC-KEY-SEXIT       PIC 9(4) COMP-5 VALUE 388.
+      *         SHIFTED FIND KEY
+            10  NC-KEY-SFIND       PIC 9(4) COMP-5 VALUE 389.
+      *         SHIFTED HELP KEY
+            10  NC-KEY-SHELP       PIC 9(4) COMP-5 VALUE 390.
+      *         SHIFTED HOME KEY
+            10  NC-KEY-SHOME       PIC 9(4) COMP-5 VALUE 391.
+      *         SHIFTED INSERT-CHARACTER KEY
+            10  NC-KEY-SIC         PIC 9(4) COMP-5 VALUE 392.
+      *         SHIFTED LEFT-ARROW KEY
+            10  NC-KEY-SLEFT       PIC 9(4) COMP-5 VALUE 393.
+      *         SHIFTED MESSAGE KEY
+            10  NC-KEY-SMESSAGE    PIC 9(4) COMP-5 VALUE 394.
+      *         SHIFTED MOVE KEY
+            10  NC-KEY-SMOVE       PIC 9(4) COMP-5 VALUE 395.
+      *         SHIFTED NEXT KEY
+            10  NC-KEY-SNEXT       PIC 9(4) COMP-5 VALUE 396.
+      *         SHIFTED OPTIONS KEY
+            10  NC-KEY-SOPTIONS    PIC 9(4) COMP-5 VALUE 397.
+      *         SHIFTED PREVIOUS KEY
+            10  NC-KEY-SPREVIOUS   PIC 9(4) COMP-5 VALUE 398.
+      *         SHIFTED PRINT KEY
+            10  NC-KEY-SPRINT      PIC 9(4) COMP-5 VALUE 399.
+      *         SHIFTED REDO KEY
+            10  NC-KEY-SREDO       PIC 9(4) COMP-5 VALUE 400.
+      *         SHIFTED REPLACE KEY
+            10  NC-KEY-SREPLACE    PIC 9(4) COMP-5 VALUE 401.
+      *         SHIFTED RIGHT-ARROW KEY
+            10  NC-KEY-SRIGHT      PIC 9(4) COMP-5 VALUE 402.
+      *         SHIFTED RESUME KEY
+            10  NC-KEY-SRSUME      PIC 9(4) COMP-5 VALUE 403.
+      *         SHIFTED SAVE KEY
+            10  NC-KEY-SSAVE       PIC 9(4) COMP-5 VALUE 404.
+      *         SHIFTED SUSPEND KEY
+            10  NC-KEY-SSUSPEND    PIC 9(4) COMP-5 VALUE 405.
+      *         SHIFTED UNDO KEY
+            10  NC-KEY-SUNDO       PIC 9(4) COMP-5 VALUE 406.
+      *         SUSPEND KEY
+            10  NC-KEY-SUSPEND     PIC 9(4) COMP-5 VALUE 407.
+      *         UNDO KEY
+            10  NC-KEY-UNDO        PIC 9(4) COMP-5 VALUE 408.
+      *         MOUSE EVENT HAS OCCURRED
+            10  NC-KEY-MOUSE       PIC 9(4) COMP-5 VALUE 409.
+      *         TERMINAL RESIZE EVENT
+            10  NC-KEY-RESIZE      PIC 9(4) COMP-5 VALUE 410.
+      *         WE WERE INTERRUPTED BY AN EVENT
+            10  NC-KEY-EVENT       PIC 9(4) COMP-5 VALUE 411.
+      *         MAXIMUM KEY VALUE
+            10  NC-KEY-MAX         PIC 9(4) COMP-5 VALUE 511.
+      * END NCURSES KEY DEFINITONS.
+</pre>
