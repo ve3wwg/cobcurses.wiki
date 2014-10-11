@@ -1,0 +1,20 @@
+=ITEMS.X Indexed File=
+This file is used to store the list of items associated with a given menu.
+'''Copy Book: ITEMSRECD'''
+<pre>
+    10  ITM-KEY.
+        15  ITM-MENU-NAME               PIC X(16).
+        15  ITM-NUMBER                  PIC 9999.
+    10  ITM-DATA.
+        15  ITM-ITEM-NAME               PIC X(8).
+        15  ITM-TEXT                    PIC X(64).
+        15  ITM-SELECTABLE              PIC X.
+        15  FILLER                      PIC X(31).
+</pre>
+The key consists of a menu name and an item number. There is nothing special about the ITM-NUMBER value except that it must range from 0000 to 9999. It must be unique, but otherwise only orders the items in the menu. It is suggested that menu items be defined by multiples of 10, allowing you to insert menu items later on.
+
+The value of ITM-ITEM-NAME is a character value that will be returned if that menu item is selected. //Note that for action fields, only 1 character is used for the action "key".//
+
+The value ITM-TEXT is what is the descriptive text for the menu item.
+
+The value ITM-SELECTABLE determines whether the menu item is initially greyed out or not. When set to 'Y' the item is selectable, and when 'N' the item is not (it is greyed out in this case).
