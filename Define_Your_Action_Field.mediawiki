@@ -1,0 +1,7 @@
+=Define Your Action Field=
+If your screen has an action field, you should designate one of your fields as an action field. It should accept alphanumeric information, and be at least two characters wide. There is a field option that designates it as an "action field".
+
+If your screen simply goes from one field to the next, until it reaches the end, then you do not need an action field. This is simply an "input screen" that has no special editing features.
+
+----
+Return to [[The_Basics_of_Action_Mode_Screen|The Basics of an Action Mode Screen]]
