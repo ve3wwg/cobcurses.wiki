@@ -1,0 +1,9 @@
+=Change Log - Release 0.91=
+This code was released on March 5, 2007. The main enhancement was the addition of 3270 mode.
+==Changes:==
+# Added a 3270 mode, where the user can visit any and all input fields, editing them as he wishes. The form exits only when ENTER or a PFkey has been pressed. Any fields requiring verification, will be verified at the form exit. The form however, will not exit until all the fields validate successfully.
+# Added COBCURSQ paragraphs NC-INIT-3270 and NC-3270-STATE-MACHINE, to support a pseudo 3270 mode screen. NC-3270-STATE-MACHINE supports a verify phase, when Enter or PFkey has been pressed. Control stays within the "machine" until all fields validate successfully.
+# Documented 3270 support in the manual. The manual is now complete.
+
+----
+Release 0.92
