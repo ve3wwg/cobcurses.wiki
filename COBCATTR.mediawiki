@@ -1,0 +1,46 @@
+=The COBCATTR Copy Book=
+This is an example generated copy book for a Cygwin install. Always consult your source copy of this copy book for the last word on what attributes are available. Note that not all terminals and terminal emulations support all attributes.
+
+'''''Warning:''''' For portability, never use the numeric codes found in this copy book within your application programs. These numeric values differ in different versions of the curses library (ncurses vs curses). These can also vary according to platform. For example, your program should never specify the numeric code 262144 when it wants to use the NC-ATTR-REVERSE attribute.
+
+<pre>
+      *
+      * NCURSES ATTRIBUTE DEFINITIONS :
+      *
+        01  NC-ATTRIBUTE-DEFINITIONS.
+            10  NC-ATTR-ATTRIBUTES PIC 9(18) COMP-5
+                              VALUE 4294967040.
+            10  NC-ATTR-NORMAL     PIC 9(18) COMP-5
+                              VALUE 0.
+            10  NC-ATTR-STANDOUT   PIC 9(18) COMP-5
+                              VALUE 65536.
+            10  NC-ATTR-UNDERLINE  PIC 9(18) COMP-5
+                              VALUE 131072.
+            10  NC-ATTR-REVERSE    PIC 9(18) COMP-5
+                              VALUE 262144.
+            10  NC-ATTR-BLINK      PIC 9(18) COMP-5
+                              VALUE 524288.
+            10  NC-ATTR-DIM        PIC 9(18) COMP-5
+                              VALUE 1048576.
+            10  NC-ATTR-BOLD       PIC 9(18) COMP-5
+                              VALUE 2097152.
+            10  NC-ATTR-ALTCHARSET PIC 9(18) COMP-5
+                              VALUE 4194304.
+            10  NC-ATTR-INVIS      PIC 9(18) COMP-5
+                              VALUE 8388608.
+            10  NC-ATTR-PROTECT    PIC 9(18) COMP-5
+                              VALUE 16777216.
+            10  NC-ATTR-HORIZONTAL PIC 9(18) COMP-5
+                              VALUE 33554432.
+            10  NC-ATTR-LEFT       PIC 9(18) COMP-5
+                              VALUE 67108864.
+            10  NC-ATTR-LOW        PIC 9(18) COMP-5
+                              VALUE 134217728.
+            10  NC-ATTR-RIGHT      PIC 9(18) COMP-5
+                              VALUE 268435456.
+            10  NC-ATTR-TOP        PIC 9(18) COMP-5
+                              VALUE 536870912.
+            10  NC-ATTR-VERTICAL   PIC 9(18) COMP-5
+                              VALUE 1073741824.
+      * END NCURSES ATTRIBUTE DEFINITONS.
+</pre>
