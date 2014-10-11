@@ -1,0 +1,92 @@
+=Install MSYS=
+While we have MinGW installed, including the MinGW version of the gcc compiler, the (DOS) console window is still not a friendly enough environment to do a '''./configure''' styled GNU build. This is where MSYS comes in. Again, the site for MSYS information and resources is found [[http://www.mingw.org/|here]].
+
+The choice of files to download and install are again found on [[http://sourceforge.net/project/showfiles.php?group_id=2435|sourceforge.net here]]. At the time that these instructions were written, I chose to download and [[http://sourceforge.net/project/showfiles.php?group_id=2435&package_id=24963|install "MSYS Minimal System (msys-1.0.10)]]. From there I chose to download [[http://downloads.sourceforge.net/mingw/MSYS-1.0.10.exe?use_mirror=easynews|MSYS-1.0.10.exe]] (but other choices do exist there). I'll assume here that you downloaded MSYS-1.0.10.exe (or similar) to your desktop.
+
+# Once downloaded, invoke the executable to open it up. This will open up a dialog box (titled "Setup") prompting you whether you want to continue to install "Minimal SYStem" or not. Click Yes.
+# The setup wizard starts, which then requires you to click "Next".
+# The "License Agreement" info is presented, which requires you to click "Yes" to continue.
+# An "Information" page is presented, requiring that you then click "Next".
+# You are then prompted to "Select Destination Directory". For these instructions, you will choose "'''C:\MinGW\MSYS1.0'''" (substitute your own choice as required). Then click "Next".
+# Then you are prompted "Select Components". At the present release, I was only given one choice of "Installation for i386 based CPUs (Works for all x86 based systems >= i386)". As a build environment, this is quite satisfactory (however, if later revisions provide you with choices better matching your hardware, you'll obviously get better performance with those choices). Make your selection and click "Next".
+# Then you are prompted for "Select Menu Start Folder" (the default is MinGW which is fine). Click "Next".
+# You are then prompted with a "Ready to Install" dialog. Click "Install".
+# After an initial flurry of activity, a CMD window will open and present a prompt:
+<pre>
+C:\MinGW\MSYS1.0\postinstall>PATH ..\bin;...
+
+C:\MinGW\MSYS1.0\postinstall>..\bin\sh.exe pi.sh
+
+This is a post install process that will try to normalize between
+your MinGW install if any as well as your previous MSYS installs
+if any.  I don't have any traps as aborts will not hurt anything.
+Do you wish to continue with the post install? [yn ] y
+</pre>
+Enter "Y" and return, to allow the install process to set up your MSYS
+environment.
+<pre>
+Do you have MinGW installed? [yn ] y
+</pre>
+Answer "y".
+
+The script may ask you where your MinGW environment is installed. Type in '''c:/MinGW'''
+
+Alternatively, the script may respond with:
+<pre>
+When you install MinGW I suggest you install it to C:/mingw
+(replace C: with the drive of your choice).  Then create an
+/etc/fstab file with a line that has a value similar to:
+C:/mingw /mingw
+Press ENTER to continue
+</pre>
+Press ENTER.
+<pre>
+Do you have MinGW installed? [yn ] y
+</pre>
+Answer "y".
+
+The script may ask you where your MinGW environment is installed. Type in '''c:/MinGW'''
+
+Alternatively, the script may respond with:
+<pre>
+When you install MinGW I suggest you install it to C:/mingw
+(replace C: with the drive of your choice).  Then create an
+/etc/fstab file with a line that has a value similar to:
+C:/mingw /mingw
+Press ENTER to continue
+</pre>
+Press ENTER.
+<pre>
+        Normalizing your MSYS environment.
+
+You have script /bin/awk
+You have script /bin/cmd
+You have script /bin/echo
+You have script /bin/egrep
+You have script /bin/ex
+You have script /bin/fgrep
+You have script /bin/printf
+You have script /bin/pwd
+You have script /bin/rvi
+You have script /bin/rview
+You have script /bin/rvim
+You have script /bin/vi
+You have script /bin/view
+
+MinGW-1.1 has a version of make.exe within it's bin/ directory.
+Please be sure to rename this file to mingw32-make.exe once youve
+    echo installed MinGW-1.1 because it\s very deficient in function.
+Press ENTER to continue.
+</pre>
+Press ENTER. Press enter again at the "pause".
+# A final dialog page "Setup - 'Minimal SYStem'" is presented. Uncheck the options "Welcome to MSYS" and "README" if you like, and click on "Finish". If you leave them checked, you'll have MS-Word open two different document windows, which can be closed after reading.
+
+At this point, if you were to browse around your file system, you should
+find that MSYS has been installed to C:\MinGW\MSYS1.0.
+<pre>
+ Directory of C:\MinGW\MSYS1.0
+[.]         [..]        [bin]       [doc]       [etc]       [home]      m.ico
+[mingw]     msys.bat    msys.ico    [uninstall]
+</pre>
+----
+Next: [[Install-MSYS-Icons|Manual MSYS Setup and Icon Creation]]
