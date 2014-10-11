@@ -1,0 +1,34 @@
+==Command Line Access==
+<pre>
+ACCEPT <varname>
+   FROM COMMAND-LINE
+</pre>
+Or in command line parts:
+<pre>
+ACCEPT <integerfield>
+    FROM ARGUMENT-NUMBER.
+</pre>
+Where //<integerfield>// is an integer eg. PIC 9(4). This provides you with the number of paramaters found on the command line (argc in main()).
+<pre>
+ACCEPT <myparam>
+    FROM ARGUMENT-VALUE.
+</pre>
+This gets the nth argument. By repeating this accept, you get successive arguments. eg.
+<pre>
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. prog.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 Y             PIC X(8).
+       01 Z             PIC 9(4).
+       PROCEDURE DIVISION.
+           ACCEPT Z FROM ARGUMENT-NUMBER.
+           DISPLAY "(" Z ")".
+           ACCEPT Y FROM ARGUMENT-VALUE.
+           DISPLAY "(" Y ")".
+           ACCEPT Y FROM ARGUMENT-VALUE.
+           DISPLAY "(" Y ")".
+           ACCEPT Y FROM ARGUMENT-VALUE.
+           DISPLAY "(" Y ")".
+           STOP RUN.
+</pre>
