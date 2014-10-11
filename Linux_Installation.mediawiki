@@ -1,0 +1,16 @@
+=Linux Installation of CobCurses=
+
+The install procedure should be almost identical with the [[Cygwin_Installation|Cygwin Install process]], with the following exceptions:
+* Linux does not use .exe executable suffixes
+* Linux uses .so shared library suffixes instead of .dll
+* Minor differences in the configuration script output
+
+The procedure is otherwise identical. Review the examples given [[Cygwin_Installation|here for the Cygwin install process]].
+
+==After Installing on Linux==
+Some Linux systems may require that you run the administrator command ldconfig (as root). This can be repeated as often as is necessary (for re-installs).
+
+Also make sure that the directory that libcobcurses.sl is installed into, is one of the directories that is normally searched. Many Linux distributions include /usr/local/lib by default. Otherwise, you may need to edit /etc/ld.so.conf to suit, and rerun ldconfig.
+
+==Environment Variables==
+Be sure to check out the [[Environment_Variables|environment variables that affects the operation of CobCurses]].
