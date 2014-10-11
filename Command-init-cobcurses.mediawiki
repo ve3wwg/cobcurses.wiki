@@ -1,0 +1,120 @@
+=The init-cobcurses/init-cobc Command=
+This command is used to initialize or restore your personal CobCurses database files. For release 0.94 and later, the command is named '''init-cobc''', as that program replaces the original script.
+
+This command should be executed immediately after installing the CobCurses package. The first time user of CobCurses will also need to do this.
+
+This includes the following files:
+* SCREENS.X
+* SCRNBG.X
+* SCRFDEF.X
+* SCRFSTA.X
+* SCRCHRSET.X
+* TEMPLATE.X
+
+The TEMPLATE.X file is optional, and contains data for the demo template program. If the backup file for it is missing, it is not loaded.
+==Directory for Data Files==
+Unless you altered the configuration script, the default directory for your CobCurses database is under the subdirectory '''$HOME/.cobcurses/data'''. Altering the value of environment variables can also move the database to new locations. See the page on [[Environment_Variables|Environment Variables]], specifically COBCURSES_TOPDIR and COBCURSES_DATADIR.
+==Input Files==
+The input file should be of the same format as provided by the CobCurses [[Command sdbackup|sdbackup]] utility. These files are text files and its content can be carefully edited in a text editor, if necessary (though not recommended). There is a limited amount of checking performed when the record is loaded.
+==See Also==
+CobCurses [[init-cobcurses|database initialization]].
+==Command Usage==
+<pre>
+init-cobc[urses] [{ -f | -i }] [-v] [-d dir] [-y] [-h] [-t file] files..
+where:
+        -i        Inquire about deleting existing data (default)
+        -f        Force: don't query about deleting existing data
+        -v        Verbose: produce verbose information messages
+        -d dir    Use dir as the directory for the Indexed data files
+                  instead of the default directory:
+                  '$HOME/cobcurses/data'
+         -t file  Use this file instead of the default template load file.
+         -h       This help info.
+
+        files..   Zero or more files created by the sdbackup utility.
+</pre>
+'''Notes'''
+# when no file names are provided, the default builtin CobCurses file is used to restore your database.
+# The -e option was dropped as of revision 0.94 and later.
+# The -t option is supported by the init-cobc command (revision 0.94 and later).
+==Example 1==
+This example shows how a new user of CobCurses would initialize the database to its default content.
+<pre>
+$ init-cobcurses
+Initializing Indexed files in /home/snark/cobcurses/data :
+--
+LOADED 0005 RECORDS TO TEMPLATE.X
+Loading from file: /usr/local/share/cobcurses/bak/backup.bak
+READ   000000293 BACKUP RECORDS.
+WROTE  000000009 SC RECORDS.
+WROTE  000000092 FD RECORDS.
+WROTE  000000128 BG RECORDS.
+WROTE  000000056 FS RECORDS.
+WROTE  000000008 CS RECORDS.
+ERRORS 000000000
+TOTAL  000000293 LOADED RECORDS.
+--
+Files initialized successfully.
+
+$
+</pre>
+==Example 2==
+This example shows how to initialize an empty database for yourself:
+<pre>
+$ init-cobcurses -e
+Initializing Indexed files in /home/snark/cobcurses/data :
+--
+LOADED 0000 RECORDS TO TEMPLATE.X
+
+Loading from file: /dev/null
+READ   000000000 BACKUP RECORDS.
+WROTE  000000000 SC RECORDS.
+WROTE  000000000 FD RECORDS.
+WROTE  000000000 BG RECORDS.
+WROTE  000000000 FS RECORDS.
+WROTE  000000000 CS RECORDS.
+ERRORS 000000000
+TOTAL  000000000 LOADED RECORDS.
+--
+Files initialized successfully.
+
+$
+</pre>
+==Example 3==
+This example shows a re-initialization of your own database:
+<pre>
+$ init-cobcurses
+Initializing Indexed files in /home/snark/cobcurses/data :
+--
+===================================================
+
+The data directory is /home/snark/cobcurses/data
+
+Are you sure that you want to clobber the cobcurses
+indexed database and reload it? (y/n/skip)?
+y
+Removing existing files..
+File: SCREENS.X removed.
+File: SCRNBG.X removed.
+File: SCRFDEF.X removed.
+File: SCRFSTA.X removed.
+File: SCRCHRSET.X removed.
+File: TEMPLATE.X removed.
+
+LOADED 0005 RECORDS TO TEMPLATE.X
+
+Loading from file: /usr/local/share/cobcurses/bak/backup.bak
+READ   000000293 BACKUP RECORDS.
+WROTE  000000009 SC RECORDS.
+WROTE  000000092 FD RECORDS.
+WROTE  000000128 BG RECORDS.
+WROTE  000000056 FS RECORDS.
+WROTE  000000008 CS RECORDS.
+ERRORS 000000000
+TOTAL  000000293 LOADED RECORDS.
+--
+Files initialized successfully.
+
+$
+</pre>
+----
