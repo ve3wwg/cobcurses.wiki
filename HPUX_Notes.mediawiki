@@ -1,0 +1,124 @@
+=HPUX CobCurses Installation Notes:=
+
+The entire [[Configuraton_Options|set of configuration options are described here]]. The following is information that is specific to installing on the HPUX UNIX platform.
+
+CobCurses obviously requires the use of the Open-Cobol compiler. If you have not installed it yet, then you need to do that first. Visit the information at the bottom of this page if you want some additional help on installing the compiler on HPUX. This information will be especially helpful to those wishing to install a 64-bit version of the compiler.
+==LPATH Variable==
+It seems that the '''./configure''' script may choke when the LPATH variable has been set. This upsets some cc compile tests when defined for an incompatible ABI. To avoid this problem, in your install session, do:
+<pre>
+$ unset LPATH
+</pre>
+After running the configuration script, you may need to re-establish the correct LPATH variable for your compile. For ABI=2.0W, you will want:
+<pre>
+$ export LPATH=/usr/lib/pa20_64
+</pre>
+==Configure Bug for HPUX when ABI=2.0W (Release 0.92):==
+If the configure script picks the incorrect architecture, then you received a package with a script error (this may be fixed for those who downloaded it later). You can correct it by modifying the ./configure script as follows (near line 3244):
+<pre>
+                                case x"$ABI" in
+                                x | 2.0W | x2.0w )
+                                        hp_arch="+DA2.0W";;
+                                2.0N | 2.0n | * )
+                                        # ABI=2.0N
+                                        hp_arch="+DA2.0N";;
+                                esac;;
+</pre>
+Change that code to read (prefix each case with an 'x'):
+<pre>
+                                case x"$ABI" in
+                                x | x2.0W | x2.0w )
+                                        hp_arch="+DA2.0W";;
+                                x2.0N | x2.0n | * )
+                                        # ABI=2.0N
+                                        hp_arch="+DA2.0N";;
+                                esac;;
+</pre>
+== ==
+==Choice of Curses on HPUX-11:==
+
+There are two primary choices for curses on HP (HPUX-11 is assumed here):
+# HP's own curses library
+# The [[http://www.gnu.org/software/ncurses/|GNU ncurses library]] (recommended)
+
+If you are using an installation where Open-Cobol has been compiled and installed for you, then you must find out from the administrator which curses library it was compiled to use. A good guess would be HP's own curses library, unless you know that they have also installed ncurses (perhaps to /usr/local).
+
+It is very important that CobCurses and Open-Cobol use the same curses libraries.
+==HP Architectures:==
+The CobCurses configure script will attempt to automatically determine the correct system architecture to build. For non-PA-RISC2.0 architectures, you will not need to be concerned about this, as the compile options should be automatic.
+
+However, for PA-RISC2.0 you have the choice of 2.0N (narrow) or 2.0W (wide) (architectures +DA2.0N or +DA2.0W respectively). CobCurses will default to +DA2.0W for PA-RISC2.0 systems. You can force the configuration to choose one or the other, by supplying the ABI= parameter. See the examples below.
+
+Note that the architecture chosen must agree with the architecture that your cobc (Open-Cobol) compiler is using, or else CobCurses will fail to build correctly. See the notes below about how to determine which architecture your Open-Cobol compiler was built with.
+==Determining Your Architecture==
+See the notes [[HP_Architectures|HP Architectures]] for a quick way to check what your HP hardware will support.
+===Specifying +DA2.0N (Narrow) Architecture:===
+<pre>
+$ ./configure --prefix=/usr/local ABI=2.0N        # Choose narrow
+...
+</pre>
+===Specifying +DA2.0W (Wide) Architecture:===
+<pre>
+$ ./configure --prefix=/usr/local ABI=2.0W        # Choose wide architecture
+...
+</pre>
+===Determining the Open-Cobol Compiler's Architecture:===
+Since it is important that CobCurses be configured to use the same architecture as the compiler, you need to find out what the compiler is using (especially if someone else has installed it for you). This can easily be done as follows:
+<pre>
+$ type cobc
+cobc is /usr/local/bin/cobc
+$ file /usr/local/bin/cobc
+/usr/local/bin/cobc:     ELF-64 executable object file - PA-RISC 2.0 (LP64)
+$
+</pre>
+In the above, you see that this is a PA-RISC 2.0 executable. In brackets it says LP64, which means +DA2.0W (wide). If it was ILP32 in brackets, then this tells you that it was +DA2.0N (narrow). If it is not a PA-RISC 2.0 build, then you should not have to worry about specifying the architecture type to CobCurses. This will be determined automatically.
+
+==Installing CobCurses using HP's Curses Library:==
+The entire procedure can be briefly summarized as shown below. Unfortunately, HP seems to require that you also export and define the variable LPATH, in order to correctly link the shared library libcobcurses. For +DA2.0W architecture builds, you will need:
+<pre>
+$ export LPATH=/usr/lib/pa20_64
+</pre>
+There is also an HP library directory /usr/lib/pa20_32 for +DA2.0N builds.
+<pre>
+$ ./configure --prefix=$HOME/local --enable-curses ABI=2.0W
+ ...
+$ export LPATH=/usr/lib/pa20_64     # For 2.0W builds
+$ make
+...
+$ make install
+...
+$ init-cobcurses
+...
+$ cd ./test
+$ make
+$ ./testcurses
+$ ./templ
+</pre>
+The important distinction here is the --enable-curses option. This is assumed by default, but specifying it avoids having warnings issued about it at the end.
+
+For information about the init-cobcurses step, [[init-cobcurses|visit this link]].
+==Installing CobCurses using ncurses :==
+Here I have ncurses installed in $HOME/local. Your situation may vary:
+<pre>
+$ ./configure --prefix=$HOME/local --enable-ncurses ABI=2.0W \
+     CFLAGS="-I$HOME/local/include" LDFLAGS="-L$HOME/local/lib"
+...
+$ make
+...
+$ make install
+...
+$ init-cobcurses
+...
+$ cd ./test
+$ make
+$ ./testcurses
+$ ./templ
+</pre>
+The only difference in this build from the earlier example, is the specification of the --enable-ncurses option.
+==Environment Variables==
+Be sure to check out the [[Environment_Variables|Environment variables that affect the operation of CobCurses]].
+
+----
+==Installing Open-Cobol on HPUX :==
+If you are also installing Open-Cobol, [[Installing-OC-on-HPUX|these notes here might be of some assistance]]. Open-Cobol has quite a number of pre-requisites.
+
+The notes presented will focus on building Open-Cobol and dependencies for the PA-RISC 2.0 wide (64-bit) architecture (+DA2.0W). All other HP architectures appear to be relatively straight forward to configure, build and install for.
