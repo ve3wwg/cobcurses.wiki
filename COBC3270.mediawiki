@@ -1,0 +1,42 @@
+=The COBC3270 COPY Book=
+This copy book is used by screen programs that want to enjoy the simpler operation of 3270 mode. This COPY book should be included at the tail end of your PROCEDURE DIVISION, after COPY book COBCURSQ.
+
+The API provided by the paragraphs in this COPY book are intended to be opaque because they are subject to change. For this reason, only the paragraph names that support the 3270 mode API are shown:
+<pre>
+     >* NC-INIT-3270 :
+     >*     INITIALIZE STORAGE FOR NCURSES BINDING
+     >*     FOR 3270 MODE.
+        NC-INIT-3270.
+            ...
+     >* NC-3270-STATE-MACHINE :
+     >*     (FOR 3270 MODE USE ONLY)
+     >*     ASK FOR INPUT FROM ANY/ALL FIELDS, UNTIL THE
+     >*     USER PRESSES "ENTER" OR A PF KEY.
+        NC-3270-STATE-MACHINE.
+            ...
+     >* NC-3270-VERIFY-FIELD :
+        NC-3270-VERIFY-FIELD.
+            ...
+     >*
+     >*     NULL CALLBACKS, NOT USED IN 3270 MODE
+     >*
+        NC-VERIFY-EVENT.
+            EXIT.
+
+        NC-CHANGE-EVENT.
+            EXIT.
+
+        NC-FIELD-EVENT.
+            EXIT.
+
+        NC-MOUSE-EVENT.
+            EXIT.
+</pre>
+From the above listing, you can see that the only new API provided is the following:
+* NC-INIT-3270
+* NC-3270-STATE-MACHINE
+* NC-3270-VERIFY-FIELD
+
+Additionally, it can be seen that this COPY book nulls out all of the unnecessary callbacks that are used only by "//action mode//" screens. This saves you from having to provide null action routines that will not be invoked in 3270 mode.
+==Where==
+This copy book should be included at the tail end of your PROCEDURE DIVISION.
