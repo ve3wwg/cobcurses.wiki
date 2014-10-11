@@ -1,0 +1,20 @@
+=NC-MOUSE-EVENT=
+This is a paragraph that you declare to catch mouse events. The mouse event information is located
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Callback===
+The COBCURSQ copy book code will invoke your callback as follows:
+<pre>
+        PERFORM NC-MOUSE-EVENT
+</pre>
+===Inputs===
+See the information about [[NC-MOUSE-MASKS]].
+===Outputs===
+See the information about [[NC-MOUSE-DATA]].
+===RETURN-CODE:===
+* 0 = Call was successful.
+===Notes===
+# Note
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
