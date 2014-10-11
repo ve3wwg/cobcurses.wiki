@@ -1,0 +1,12 @@
+=CobCurses Modes=
+
+The version of the CobCurses software that you have supports two fundamental modes of operation:
+
+# Action mode
+# 3270 mode
+
+Unless otherwise stated in this documentation, the documentation applies to “action mode”. This is the most sophisticated mode supported, and permits a more user interactive experience. For example, action mode permits you to design an application that can browse records (the Screen Designer does this with the cursor up and down keys).
+
+If you are looking for a simpler screen model, where the screen presents a form like the 3270 terminal on a mainframe, you can choose to use the 3270 mode instead. In this mode, CobCurses puts the screen background and input fields up on the screen, and then your application calls NC-3270-STATE-MACHINE in order to perform all the form I/O. The routine returns only after the user presses ENTER or a PF key. Where fields require validation, the control only returns if the form is completely validated or the PF key has an exemption (like a PF12 for cancel).
+----
+'''Next: [[Screen_Design|Screen Design]]'''
