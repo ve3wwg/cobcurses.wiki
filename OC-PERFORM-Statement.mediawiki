@@ -1,0 +1,7 @@
+=PERFORM Statement=
+
+
+==Exiting a PERFORM Loop==
+<pre>
+        EXIT PERFORM
+</pre>
