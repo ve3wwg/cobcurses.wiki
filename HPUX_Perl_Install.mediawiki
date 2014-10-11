@@ -1,0 +1,23 @@
+=Installing Perl on HPUX=
+
+The installation of HPUX I was using already had Perl installed:
+<pre>
+$ perl --version
+
+This is perl, v5.8.3 built for PA-RISC1.1-thread-multi
+(with 8 registered patches, see perl -V for more detail)
+
+Copyright 1987-2003, Larry Wall
+
+Binary build 809 provided by ActiveState Corp. http://www.ActiveState.com
+ActiveState is a division of Sophos.
+Built May 17 2005 18:12:56
+
+Perl may be copied only under the terms of either the Artistic License or the
+GNU General Public License, which may be found in the Perl 5 source kit.
+
+Complete documentation for Perl, including FAQ lists, should be found on
+this system using `man perl' or `perldoc perl'.  If you have access to the
+Internet, point your browser at http://www.perl.com/, the Perl Home Page.
+</pre>
+Installing this package can be quite time consuming. If you have Perl installed, try using it if possible.
