@@ -1,0 +1,13 @@
+=(MF) Extensions for Keyboard Input/Display Output=
+==Standard Input==
+<pre>
+    SELECT FILE-IN
+        ASSIGN KEYBOARD
+        ORGANIZATION LINE SEQUENTIAL.
+</pre>
+==Standard Output==
+<pre>
+    SELECT FILE-OUT
+        ASSIGN DISPLAY
+        ORGANIZATION LINE SEQUENTIAL.
+</pre>
