@@ -1,0 +1,71 @@
+=Environment Variables=
+This section will cover the environment variables that influence the operation of your CobCurses installation. The text below, will use /usr/local as the "prefix" that was assumed or specified in the ./configure command. For example, this information will assume you used:
+<pre>
+$ ./configure --prefix=/usr/local
+</pre>
+==PATH==
+This is the standard UNIX variable used for searching for commands. Assuming that your install prefix was /usr/local, then be sure that /usr/local/bin is included in your path:
+<pre>
+$ PATH="/usr/local/bin:$PATH"
+$ export PATH
+</pre>
+==COB_LIBRARY_PATH==
+This is a Open-Cobol variable that determines where shared libraries and Cobol modules are searched. Be sure to have this variable defined and exported for use with CobCurses. The following example assumes that your install prefix was /usr/local:
+<pre>
+$ COB_LIBRARY_PATH="/usr/local/lib:$COB_LIBRARY_PATH"
+$ export COB_LIBRARY_PATH
+</pre>
+==COBCURSES_TOPDIR==
+This CobCurses specific variable defines the top-level directory for personal files associated with CobCurses. The default assumed if this variable is not defined is:
+<pre>
+$ COBCURSES_TOPDIR="${HOME}/.cobcurses"
+</pre>
+To specify a different top-level directory, be sure to define and export the variable. The example shows how you can change the directory's name to .indexed-files.d :
+<pre>
+$ COBCURSES_TOPDIR="${HOME}/.indexed-files.d
+$ export COBCURSES_TOPDIR
+</pre>
+==COBCURSES_DATADIR==
+This CobCurses specific variable determines where your Cobol Indexed Sequential files are accessed by the CobCurses set of commands. If the variable is undefined, the following default is assumed:
+<pre>
+$ COBCURSES_DATADIR="${COBCURSES_TOPDIR}/data"
+</pre>
+To change this, you can define COBCURSES_DATADIR to direct it to where you want it to be. For example:
+<pre>
+$ COBCURSES_DATADIR="${COBCURSES_TOPDIR}/mydata"
+$ export COBCURSES_DATADIR
+</pre>
+Information related to the data files themselves, can be found by [[CobCurses Indexed Files|visiting this link]].
+==COBCURSES_NORECOVERY==
+CobCurses normally "recovers" if your CobCurses program fails to cleanup correctly. When your program is about to exit, and is finished with screen processing, it is expected that it will do:
+<pre>
+            PERFORM NC-CLOSE.
+</pre>
+If however, the program omits this step, it is still important that the curses API call endwin(3X) gets invoked to restore your tty settings. In the same way that Cobol will insure that your files are closed, the CobCurses shared library (or dll) will insure that this is done for you (except for aborts).
+
+The CobCurses program can prevent this, by setting the value, prior to initializing CobCurses with NC-OPEN or NC-EDIT-PATHNAME.
+<pre>
+            MOVE 'Y' TO NC-NO-RECOVERY.
+</pre>
+One of the problems is that sometimes an error happens within your application that crashes it. When CobCurses automatically invokes endwin(3X), the screen is either logically switched or is cleared, eliminating the error message text that you need to see.
+
+Setting the environment variable COBCURSES_NORECOVERY to the value 'Y' will prevent this automatic cleanup, and allow you to see the error message (after re-invoking your program):
+<pre>
+$ COBCURSES_NORECOVERY=Y
+$ export COBCURSES_NORECOVERY
+</pre>
+==COBCURSES_TRACE==
+Setting this variable to a pathname to use as a log file, allows CobCurses to write trace information to this file. CobCurses will create the file each time a program is run with this environment variable set (if you have several programs running, you will need to give them unique file names). The following causes CobCurses to trace information to the file trace.txt:
+<pre>
+$ COBCURSES_TRACE="trace.txt"
+$ export COBCURSES_TRACE
+
+</pre>
+The trace facility was introduced with release 0.95.
+==COBCURSES_TRACE_LEVEL==
+By default, only messages that log at level 5 and higher are written to the trace file. Internal and more detailed trace messages use lower level numbers (0 is the lowest level, and highest level of detail). The following shows how to set the trace level to get all possible trace messages:
+<pre>
+$ COBCURSES_TRACE_LEVEL=0
+$ export COBCURSES_TRACE_LEVEL
+</pre>
+The trace facility was introduced with release 0.95.
