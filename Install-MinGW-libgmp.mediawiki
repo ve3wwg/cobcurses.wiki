@@ -1,0 +1,44 @@
+=Installing libgmp for MinGW=
+You may want to review the latest news and releases at the [[http://gmplib.org/|GMP website here]].
+
+* For this install I downloaded [[ftp://ftp.gnu.org/gnu/gmp/gmp-4.2.2.tar.bz2|gmp-4.2.2.tar.bz2]] to the MSYS home directory.
+* Unzip it if necessary:
+<pre>
+$ ls -ltr
+total 854
+-rw-r--r--    1 wgay     Administ  1747068 Sep 12 10:28 gmp-4.2.2.tar.bz2
+
+$ bunzip2 gmp-4.2.2.tar.bz2
+</pre>
+* Make sure its not going to clobber anything when you untar it:
+<pre>
+$ tar tvf gmp-4.2.2.tar | head
+drwxrwxrwx tege/wheel        0 2007-09-11 10:04:55 gmp-4.2.2
+drwxrwxrwx tege/wheel        0 2007-09-11 10:04:55 gmp-4.2.2/demos
+drwxrwxrwx tege/wheel        0 2007-09-11 10:04:55 gmp-4.2.2/demos/calc
+-rw-rw-r-- tege/tege      2109 2007-08-30 14:31:40 gmp-4.2.2/demos/calc/README
+-rw-rw-r-- tege/tege      1303 2007-08-30 14:31:40 gmp-4.2.2/demos/calc/Makefile
+...
+</pre>
+* Once it has been determined safe to untar, then do so. Change to the unpacked directory.
+<pre>
+$ tar xf gmp-4.2.2.tar
+$ cd gmp-4.2.2
+
+</pre>
+* Run '''./configure''' (be certain to specify the --prefix option!). We also must explicitly state that we want a DLL, since this will be necessary with Open-Cobol.
+<pre>
+$ ./configure --prefix=/mingw --enable-shared --disable-static
+</pre>
+* Run '''make'''. You should get no surprises from the build here.
+* Run '''make install''' to install the results into the /mingw directories.
+* As the install messages will indicate, it is extremely well advised to also run "'''make check'''" to make sure that the libraries work as expected.
+* Make certain the DLL was installed (without a DLL, Open-Cobol programs will not be successful).
+<pre>
+$ ls /mingw/bin/*.dll
+...
+/mingw/bin/libgmp-3.dll
+</pre>
+
+----
+Next: [[Install-MinGW-pdcurses|Install PDCurses]]
