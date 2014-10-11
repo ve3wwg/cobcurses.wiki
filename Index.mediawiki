@@ -1,0 +1,73 @@
+=Welcome To CobCurses=
+
+CobCurses is a package for use with the [[http://sourceforge.net/projects/open-cobol/|Open-Cobol compiler]]. This provides the COBOL programmer the ability to program screens in Open-Cobol, without SCREENS SECTION support. Since the screen I/O operations depend heavily on a curses package (see [[http://www.wrkgrp.com/support/Curses.html|a curses primer here]]), it must be compiled with a supported curses library.
+
+If you haven't installed OpenCobol yet, there are some notes about how to compile and install it at the [[Installing-Open-Cobol|"Install OpenCobol"]] page. Did you also know that OpenCobol can be installed with Berkeley DB support for win32? This is also documented there (under MinGW). Your end-user only needs 5 additional DLLs to be installed with your win32 OpenCobol application.
+----
+==Migrating From Older Releases==
+Be sure to visit the notes about "[[Migrating-Data-To-0.94|Migrating to Release 0.94]]", if you have CobCurses data that you wish to migrate into the current release.
+
+----
+==Supported Curses Libraries==
+# Standard system curses (Unix platforms, such as HP)
+# [[http://www.gnu.org/software/ncurses/|Ncurses]] (GNU, Linux, UNIX and Cygwin)
+# [[http://sourceforge.net/projects/pdcurses|PDCurses]] (for MinGW ports)
+
+----
+==Package Prerequisites:==
+
+# Open-Cobol support (version 0.33.0+ and must support the compiler -b option)
+# Curses library (see above)
+# Indexed Sequential File support from the Cobol compiler (Berkeley Database Library or equivalent)
+# GNU make
+# The usual POSIX tools (like sed and a Bourne-like shell)
+
+----
+==Migrating Data to Release 0.94==
+//to be finished...//
+
+----
+==CobCurses Package and Installation==
+
+The configuration scripts and tools used to build CobCurses will usually fail if there are embedded blanks within the pathnames or directories specified. Use install directories without blanks in their names.
+
+__//**Note:**//__ //If there are patches available, it is advisable to download them and apply them. The patches must be applied __prior__ to configuration and compiling. If you have already done a build, then perform a __make clean__, and then apply the patches. Information about [[Applying-Patches|applying patches can be found here]].//
+
+The general procedure is thus:
+# cd ./src
+# ./configure [--options] [variables=values]
+# make
+# make install
+# init-cobcurses
+# cd ./test
+# make
+# ./testcurses (and/or invoke other optional test programs)
+
+Release 0.93 and later, you can also do:
+* make check
+
+If you have applied customizations, and wish to rebuild use (in the src directory):
+# make clean
+# make
+
+It is also possible to remove the current package by doing:
+# make uninstall
+==Configuration Options:==
+The complete list of configuration options, is listed here: [[Configuraton_Options|CobCurses Configuration Options]]
+
+----
+
+==Platform Specific Installation Notes:==
+
+Some UNIX platforms present special challenges. Follow the link [[Platform_Notes|Installation Notes by Platform]] for more information about installing on your platform.
+
+----
+==Installing Open-Cobol==
+
+If you haven't installed Open-Cobol on your platform yet, there are some notes about it here:
+* [[Installing-OC-on-HPUX|Installing Open-Cobol (64-bit) on HPUX UNIX]]
+* [[MinGW Open-Cobol Install| Installing Open-Cobol in MinGW]]
+
+----
+==Other Documentation==
+Information about Curses, and its API can be found here: [[http://www.unix.org/version3/xcurses_contents.html|X/Open Curses Documentation]]
