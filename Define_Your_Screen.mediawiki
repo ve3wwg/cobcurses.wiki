@@ -1,0 +1,11 @@
+=Define Your Screen=
+The first thing you need to do is arrive at a name for your screen. This will be used in the Screen Designer to catalog your screen, its background, fields and state definitions.
+
+Define your screen by invoking the command:
+<pre>
+$ sdesign
+</pre>
+and enter the screen's name and other information, and type S to save in the action field. This establishes your header record for the screen data. Visit "[[Using_Screen_Designer|Using the Screen Designer]]" to refresh your memory of its operation.
+
+----
+Return to the [[The_Basics_of_Action_Mode_Screen|Basics of an Action Mode Screen]]
