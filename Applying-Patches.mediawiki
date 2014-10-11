@@ -1,0 +1,40 @@
+=Applying Patches to CobCurses Sources=
+Sometimes it is convenient to release small corrections to a release as a patch file. When this happens, you need to apply the patch prior to configuration and compiling.
+==Patching After a Build==
+If you have already performed a configuration and/or compile, perform a __make clean__ as shown below, first. This should be done after you have changed to the src subdirectory within the project sources.
+<pre>
+$ make clean
+</pre>
+==Patching the Sources==
+Unless documented otherwise, patches for CobCurses will always occur at the top level source directory, which is named '''src'''. So make sure you start at the correct subdirectory level:
+<pre>
+$ cd cobcurses-0.93
+$ cd ./src
+</pre>
+To save bandwidth, your patch file may be compressed with gzip. If it is, the file name will have a .gz suffix on it. If this is the case, you will need to uncompress it:
+<pre>
+$ gunzip cobcurses_patch-0.93-p1.gz
+</pre>
+This will create an uncompressed patch file named cobcurses_patch-0.93-p1. The 0.93 represents the release number that the patch applies to (which must match your source code release), and the p1 indicates that this is patch 1 for that release.
+
+When more than one patch is involved, they should be applied in sequence. Sometimes it will be possible to skip a patch (if documented as such), but generally you should obtain all patches up and including the patch level you intend to apply.
+
+Next you will apply your patch file to the sources that are present. This is done in the following way:
+<pre>
+$ patch -p0 <cobcurses_patch-0.93-p1
+</pre>
+If the patch is successful, you should see messages similar to the following:
+<pre>
+$ patch -p0 <cobcurses_patch-0.93-p1
+patching file sdesign/sd002000.cob
+patching file sdesign/sd002010.cob
+patching file sdesign/sd002020.cob
+patching file sdesign/sd002030.cob
+patching file sdesign/sd002033.cob
+patching file sdesign/sd002035.cob
+patching file sdesign/sd002040.cob
+patching file sdesign/sd002050.cob
+patching file sdesign/sd002060.cob
+patching file sdesign/sd002070.cob
+</pre>
+Note that it is critical that you supply the '''-p0''' option to the patch command for this to succeed.
