@@ -1,0 +1,164 @@
+=Installing libtool on HPUX-11 for Open-Cobol=
+
+----
+'''Note:''' Installing libtool is unnecessary for HPUX, unless you are building OpenCobol from CVS sources and wish to make extensive changes, affecting the way that the shared libraries are built.
+----
+
+The libtool install had one surprise. It turned out unnecessary, but I used the CC=cc to make certain that the HP compiler would be chosen. This may be important to you, if you have gcc available:
+<pre>
+$ ./configure --prefix=$HOME/local CC=cc
+...
+</pre>
+The make was normal, though there were a few C compiler warnings:
+<pre>
+$ make
+...
+</pre>
+I ran a make check, which revealed one surprise:
+<pre>
+$ make check
+Making check in .
+make[1]: Entering directory `/home/proghome/wgay/work/feb12/libtool-1.5.22'
+make[1]: Nothing to be done for `check-am'.
+make[1]: Leaving directory `/home/proghome/wgay/work/feb12/libtool-1.5.22'
+Making check in libltdl
+make[1]: Entering directory `/home/proghome/wgay/work/feb12/libtool-1.5.22/libltdl'
+make[1]: Nothing to be done for `check'.
+make[1]: Leaving directory `/home/proghome/wgay/work/feb12/libtool-1.5.22/libltdl'
+Making check in doc
+make[1]: Entering directory `/home/proghome/wgay/work/feb12/libtool-1.5.22/doc'
+make[1]: Nothing to be done for `check'.
+make[1]: Leaving directory `/home/proghome/wgay/work/feb12/libtool-1.5.22/doc'
+Making check in tests
+make[1]: Entering directory `/home/proghome/wgay/work/feb12/libtool-1.5.22/tests'
+make  check-TESTS
+make[2]: Entering directory `/home/proghome/wgay/work/feb12/libtool-1.5.22/tests'
+PASS: cdemo-static.test
+PASS: cdemo-make.test
+PASS: cdemo-exec.test
+PASS: demo-static.test
+PASS: demo-make.test
+PASS: demo-exec.test
+PASS: demo-inst.test
+PASS: demo-unst.test
+PASS: depdemo-static.test
+PASS: depdemo-make.test
+PASS: depdemo-exec.test
+PASS: depdemo-inst.test
+PASS: depdemo-unst.test
+PASS: mdemo-static.test
+PASS: mdemo-make.test
+PASS: mdemo-exec.test
+PASS: mdemo-inst.test
+PASS: mdemo-unst.test
+PASS: cdemo-conf.test
+PASS: cdemo-make.test
+PASS: cdemo-exec.test
+PASS: demo-conf.test
+PASS: demo-make.test
+PASS: demo-exec.test
+PASS: demo-inst.test
+PASS: demo-unst.test
+PASS: deplibs.test
+PASS: depdemo-conf.test
+PASS: depdemo-make.test
+PASS: depdemo-exec.test
+PASS: depdemo-inst.test
+PASS: depdemo-unst.test
+PASS: mdemo-conf.test
+PASS: mdemo-make.test
+PASS: mdemo-exec.test
+PASS: mdemo-exec.test
+PASS: mdemo-inst.test
+PASS: mdemo-unst.test
+PASS: dryrun.test
+SKIP: demo-nofast.test
+SKIP: demo-make.test
+SKIP: demo-exec.test
+SKIP: demo-inst.test
+SKIP: demo-unst.test
+PASS: demo-pic.test
+PASS: demo-make.test
+PASS: demo-exec.test
+SKIP: demo-nopic.test
+PASS: demo-make.test
+PASS: demo-exec.test
+SKIP: depdemo-nofast.test
+SKIP: depdemo-make.test
+SKIP: depdemo-exec.test
+SKIP: depdemo-inst.test
+SKIP: depdemo-unst.test
+PASS: cdemo-shared.test
+PASS: cdemo-make.test
+PASS: cdemo-exec.test
+PASS: demo-shared.test
+PASS: demo-make.test
+PASS: demo-exec.test
+PASS: demo-inst.test
+PASS: hardcode.test
+PASS: build-relink.test
+PASS: noinst-link.test
+PASS: demo-unst.test
+PASS: depdemo-shared.test
+PASS: depdemo-make.test
+PASS: depdemo-exec.test
+PASS: depdemo-inst.test
+PASS: build-relink2.test
+PASS: depdemo-unst.test
+PASS: mdemo-shared.test
+PASS: mdemo-make.test
+PASS: mdemo-exec.test
+PASS: mdemo-inst.test
+PASS: mdemo-unst.test
+PASS: assign.test
+PASS: link.test
+PASS: link-2.test
+PASS: nomode.test
+PASS: quote.test
+PASS: sh.test
+PASS: suffix.test
+PASS: pdemo-conf.test
+PASS: pdemo-make.test
+PASS: pdemo-exec.test
+PASS: pdemo-exec.test
+PASS: pdemo-inst.test
+PASS: mdemo-conf.test
+PASS: mdemo-make.test
+PASS: mdemo2-conf.test
+PASS: mdemo2-make.test
+PASS: mdemo2-exec.test
+PASS: duplicate_members.test
+FAIL: link-order.test
+====================================
+1 of 83 tests failed
+(11 tests were not run)
+Please report to bug-libtool@gnu.org
+====================================
+make[2]: '''* [check-TESTS] Error 1
+make[2]: Leaving directory `/home/proghome/wgay/work/feb12/libtool-1.5.22/tests'
+make[1]: '''* [check-am] Error 2
+make[1]: Leaving directory `/home/proghome/wgay/work/feb12/libtool-1.5.22/tests'
+make: '''* [check-recursive] Error 1
+</pre>
+It seems that the "link-order.test" fails here. I chose to punt and ignore that error, and installed it anyway:
+<pre>
+$ make install
+...snip...
+----------------------------------------------------------------------
+Libraries have been installed in:
+   /home/proghome/wgay/local/lib
+
+If you ever happen to want to link against installed libraries
+in a given directory, LIBDIR, you must either use libtool, and
+specify the full pathname of the library, or use the `-LLIBDIR'
+flag during linking and do at least one of the following:
+   - add LIBDIR to the `SHLIB_PATH' environment variable
+     during execution
+   - use the `-Wl,+b -Wl,LIBDIR' linker flag
+
+See any operating system documentation about shared libraries for
+more information, such as the ld(1) and ld.so(8) manual pages.
+----------------------------------------------------------------------
+...snip...
+
+</pre>
