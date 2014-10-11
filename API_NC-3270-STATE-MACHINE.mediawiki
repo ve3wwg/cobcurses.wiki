@@ -1,0 +1,36 @@
+=NC-3270-STATE-MACHINE=
+This is the routine used for 3270 mode programs, to solicit input from the user. This routine expects that the screen background and the field contents have already been drawn.
+
+Unlike the action mode equivalent [[API_NC-FIELD-STATE-MACHINE|NC-FIELD-STATE-MACHINE]], your application may end up invoking NC-3270-STATE-MACHINE several times. This routine allows the user to tab (or cursor) to different fields, inputting/editing as he pleases. In fact, some editing rules are deferred to the termination of the field. This continues until the user “terminates the form”.
+
+Form termination is done when the user presses ENTER or presses a function key (PF key). When termination occurs, any further field validation is then performed, and if all fields pass, control returns to the calling application. If a field fails validation, the cursor moves to that field and the user is expected to correct it. The exception to this rule is when certain PF keys have been made exempt from validation so that they can act as a cancel form key.
+
+Since an application may go back into the form many times, it is important for the application in this case, to establish the field number that should be used as a starting point. Modify the value in NC-FIELD-NUMBER to choose the starting field.
+
+Upon return from NC-3270-STATE-MACHINE, the calling application should first determine whether termination was by ENTER or by PF key (use one of the 88 level items NC-FIELD-EXIT-CR or NC-FIELD-EXIT-FKEY for the purpose). If it has been determined to be a PF key, then the value NC-FIELD-FKEY-NO will contain the number of the key (for example, 12 indicates PF12 was pressed).
+
+To register a key as //exempt from form validation//, set the exemption flag for the key. The following shows how to establish PF12 as a cancel key:
+<pre>
+    MOVE ‘Y’ TO NC-FKEY-EXEMPT(12).
+</pre>
+Note that the value NC-FIELD-NUMBER will indicate the field to give the initial input focus to.
+==Copy Book==
+[[COBC3270_Explained|COBC3270]]
+===Call===
+<pre>
+    PERFORM NC-3270-STATE-MACHINE
+</pre>
+===Inputs===
+* NC-FIELD-NUMBER
+* NC-FIELD-DESCRIPTORS
+* NC-RESTRICT-MAPS
+* NC-FKEY-EXEMPTIONS
+===Outputs===
+Field variables as defined by NC-FIELD-DESCRIPTORS.
+==Side Effects==
+* NC-LOCALS-77.
+==Notes==
+# Make certain that the chosen field starting field of the form is not read-only, and is visible.
+
+----
+Return to the [[COBC3270_Explained|COBC3270 API Index]].
