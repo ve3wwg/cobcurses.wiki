@@ -1,0 +1,17 @@
+=The COBCURSP COPY Book=
+This COPY book should be included in the tail end of your program in the PROCEDURE DIVISION. It defines support paragraphs that implement a subset of the CobCurses API. It will also require other COPY books like COBCURSG in the DATA DIVISION.
+
+The support that is provided in this COPY book is simply the ability to open the terminal for screen I/O, and to close (shutdown) that support. Essentially, this amounts to calling initscr(3X) and endwin(3X) in the curses library, in addition to other CobCurses housekeeping.
+
+The specifics of this COPY book are intended to be opaque because the actual implementation is subject to change. Only the paragraph names that define API are listed here. Refer to the actual API documentation for the specifics of the paragraph call.
+<pre>
+     >* NC-OPEN :
+     >*     OPEN TERMINAL I/O
+        NC-OPEN.
+            ...
+
+     >* NC-CLOSE :
+     >*     CLOSE TERMINAL I/O
+        NC-CLOSE.
+            ...
+</pre>
