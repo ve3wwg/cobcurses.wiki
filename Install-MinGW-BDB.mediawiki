@@ -1,0 +1,34 @@
+=Installing Berkeley DB for MinGW=
+At the time of this documentation, the Open-Cobol package only supports up to version 4.5, so that is what will be documented here. The [[http://www.oracle.com/technology/software/products/berkeley-db/db/index.html|Oracle site]] has information and download resources.
+
+# I chose to download [[http://www.oracle.com/technology/software/products/berkeley-db/htdocs/popup/db/4.5.20/db-nctargz.html|Berkeley 4.5.20-NC.tar.gz (without encryption)]]. Expect a bigger "build fight" if you choose encryption, since you will probably have other project dependencies.
+# Inspect the downloaded package:
+<pre>
+$ ls -ltr
+total 4511
+-rw-r--r--    1 wgay     Administ  9238130 Sep 12 12:08 db-4.5.20.NC.tar.gz
+
+$ tar tzvf db-4.5.20.NC.tar.gz | head -5
+drwxrwxr-x 100/100           0 2006-09-20 16:30:09 db-4.5.20.NC
+-r--r--r-- 100/100        5676 2006-09-07 17:31:55 db-4.5.20.NC/LICENSE
+-r--r--r-- 100/100         224 2006-09-20 16:07:12 db-4.5.20.NC/README
+drwxrwxr-x 100/100           0 2006-09-20 16:22:21 db-4.5.20.NC/btree
+-r--r--r-- 100/100       61841 2006-08-24 10:56:10 db-4.5.20.NC/btree/bt_compact.
+</pre>
+* Unpack it and change to its build_unix subdirectory (ignore the warnings about symlinks).
+<pre>
+$ tar zxf db-4.5.20.NC.tar.gz
+(lots of warnings about symlinks -- ignore)
+
+$ cd db-4.5.20.NC/build_unix/
+</pre>
+* Configure for MinGW build. Note that we must tell it that it is for MinGW, that we want the compatibility library (for Open-Cobol), and the -lwsock32 eliminates an error that develops without it.
+<pre>
+$ ../dist/configure --enable-mingw --prefix=/mingw --enable-compat185 LIBCSO_LIBS=-lwsock32
+</pre>
+* Compile the project with '''make'''.
+* If all goes well, do a "'''make install'''".
+* Inspect your '''/mingw/bin''' directory. You should be able to find your BDB DLL file there: '''libdb-4.5.dll'''
+
+----
+Next: [[Install-MinGW-Open-Cobol|Installing MinGW Open-Cobol]]
