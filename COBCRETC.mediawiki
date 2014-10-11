@@ -1,0 +1,50 @@
+=Copy Book COBCRETC=
+This is an optional copy book that provides symbolic names for each of the different RETURN-CODES that CobCurses is capable of returning. While there is no plan to change any of the return codes, you should refer to these symbolic names to avoid having to upgrade your programs in a future release, should any of the codes change.
+==NC-RET-OK==
+This is the "successful" status code. It indicates that the operation succeeded.
+<pre>
+     10  NC-RET-OK               PIC S9(9) VALUE 0.
+</pre>
+==NC-RET-FAILED==
+Opposite to NC-RET-OK, this code is a general failure indicator.
+<pre>
+     10  NC-RET-FAILED           PIC S9(9) VALUE 1.
+</pre>
+==NC-RET-OPEN==
+This code indicates that there was an attempt (that failed) to open something that was already opened, or close something that was already closed. An example of this is if you were to try to call upon [[API_NC-OPEN|NC-OPEN]] to open CobCurses (and curses) after it had already been successfully called, or called [[API_NC-CLOSE|NC-CLOSE]] when CobCurses was already closed.
+<pre>
+     10  NC-RET-OPEN             PIC S9(9) VALUE 2.
+</pre>
+==NC-RET-NSUPPORT==
+This return code indicates that you requested an operation or feature that is not available. This can happen for example, when you ask for mouse support and it is either not compiled into CobCurses, or the underlying curses library does not support a mouse.
+<pre>
+     10  NC-RET-NSUPPORT         PIC S9(9) VALUE 3.
+</pre>
+==NC-RET-TRUNCATED==
+When there is a receiving buffer of a fixed size, there can be partially returned data. The buffer up to its maximum length has been filled, but this code lets the caller know that some additional data was unable to fit, and was not returned.
+<pre>
+     10  NC-RET-TRUNCATED        PIC S9(9) VALUE 4.
+</pre>
+==NC-RET-NOTFOUND==
+A reference to something or a lookup was performed, but the item was not found (not known).
+<pre>
+     10  NC-RET-NOTFOUND         PIC S9(9) VALUE 5.
+</pre>
+==NC-RET-BADPARM==
+This indicates that the program has passed one or more bad arguments. Reasons for this failure include null POINTER values where a valid address is required, an invalid or insufficient length, or invalid values were provided.
+<pre>
+     10  NC-RET-BADPARM          PIC S9(9) VALUE 6.
+</pre>
+==NC-RET-END==
+This return code indicates that you have reached the "end", and that no data was returned. This happens for example, when you are iterating through associative array values.
+<pre>
+     10  NC-RET-END              PIC S9(9) VALUE 7.
+</pre>
+==NC-RET-RESOURCE==
+This return code indicates that the operation should have succeeded, but couldn't because it has exhausted some resource. An example of this is when you try to add too many associative array items and you reach a software implementation limit. Other limitations may occur due to memory or other operating system limitations.
+<pre>
+     10  NC-RET-RESOURCE         PIC S9(9) VALUE 8.
+</pre>
+
+----
+Return to the [[Programmers_Guide|Programmer's Guide]]
