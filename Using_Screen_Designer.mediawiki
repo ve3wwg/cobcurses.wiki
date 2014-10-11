@@ -19,4 +19,4 @@ The additional actions that are displayed are:
 All of these actions are available from this screen at any time, whether they are shown on the “status” line of the screen or not. The only purpose of the “O” action is to display what the other options are.
 ----
 
-**Next:** [[Finding_Screen_Records|Finding Screen Records]]
+'''Next:''' [[Finding_Screen_Records|Finding Screen Records]]
