@@ -1,0 +1,7 @@
+=Special CALLs=
+There are some special CALLs supported by Open-Cobol, that may be of interest to the programmer.
+==CALL "SYSTEM"==
+Be careful not to interact with standard output/error. It is usually a better practice to launch a script, that then carefully redirects standard output/error as appropriate.
+<pre>
+    CALL "SYSTEM" USING "COMMAND-OR-SCRIPT-NAME"
+</pre>
