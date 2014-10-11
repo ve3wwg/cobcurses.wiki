@@ -1,7 +1,7 @@
 =Initializing Your CobCurses Database=
 CobCurses makes use of a number of Indexed Sequential files to store its definitions of screens, fields and other screen components. This was temporarily done during the "make" step, but now it will be necessary to initialize and create these files for your own personal use. This is done by using the provided CobCurses init-cobcurses command:
 
-<ul>'''Note:'''</u> The original command name was init-cobcurses. But this has changed to '''init-cobc''' in a more recent release, and so this example display is somewhat out of date.
+<ul>'''Note:'''</ul> The original command name was init-cobcurses. But this has changed to '''init-cobc''' in a more recent release, and so this example display is somewhat out of date.
 <pre>
 $ init-cobc
 Initializing Indexed files in /home/snark/cobcurses/data :
@@ -21,7 +21,7 @@ TOTAL  000000293 LOADED RECORDS.
 Files initialized successfully.
 
 </pre>
-If you already have an existing set of CobCurses Indexed files, you will be prompted if you want to proceed or not. //Be aware, that answering "y" to proceed, involves deleting the existing files before they are recreated and loaded.//
+If you already have an existing set of CobCurses Indexed files, you will be prompted if you want to proceed or not. ''Be aware, that answering "y" to proceed, involves deleting the existing files before they are recreated and loaded.''
 
 Here you can see that files are created and initialized under your $HOME/cobcurses/data subdirectory.
 
@@ -42,5 +42,5 @@ total 140
 -rw------- 1 snark Domain Users  2048 Jun 15 09:51 TEMPLATE.X
 </pre>
 
-===**IMPORTANT NOTE**===
-If you have been using CobCurses previously and have saved data from a prior install, it is important that you save this data before proceeding with this initialization. Initialization will cause the existing data to be **//LOST//**//!!!//
+===<ul>'''IMPORTANT NOTE'''</ul>===
+If you have been using CobCurses previously and have saved data from a prior install, it is important that you save this data before proceeding with this initialization. Initialization will cause the existing data to be ''''LOST''''!!!
