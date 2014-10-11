@@ -1,0 +1,15 @@
+=MENUS.X Indexed File=
+This indexed file maintains the collection of defined menus within the CobCurses design framework.
+'''Copy Book: MENURECD'''
+<pre>
+    10  MNU-KEY.
+        15  MNU-MENU-NAME               PIC X(16).
+    10  MNU-DATA.
+        15  MNU-TITLE                   PIC X(64).
+        15  MNU-TOP-LEFT-LINE-NO        PIC 999.
+        15  MNU-TOP-LEFT-COLUMN-NO      PIC 999.
+        15  FILLER                      PIC X(32).
+</pre>
+The MNU-MENU-NAME is a 8-character COBOL name used to identify the menu.
+MNU-TITLE is the optional menu title, and may be left blank if no title is required.
+The fields MNU-TOP-LEFT-* define the top left coordinate of the menu window. This is coordinate is used as a '''''hint''''', since these coordinates will be adjusted if the menu extends beyond the bottom or right of the screen.
