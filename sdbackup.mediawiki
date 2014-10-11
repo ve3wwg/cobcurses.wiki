@@ -1,0 +1,19 @@
+=The sdbackup Utility=
+This (post rev 0.92) utility allows you to unload all of your CobCurses data from its indexed sequential database to a text file. This will allow you to take a backup and store it for recovery purposes (reload with the [[sdload]] utility program).
+
+Since the backup file is a text file, it can be carefully edited and reloaded using the [[sdload]] utility.
+
+The file layout for the text file is given in the [[BKU-RECD]] copy book.
+
+When the program is run, it simply creates a file named backup.txt in the current directory, and saves the entire database to it. Here is an example run (your counts may vary):
+[[code]]
+$ sdbackup
+READ  000000007 SC RECORDS.
+READ  000000082 FD RECORDS.
+READ  000000114 BG RECORDS.
+READ  000000046 FS RECORDS.
+READ  000000007 CS RECORDS.
+WROTE 000000256 BACKUP RECORDS.
+
+$
+[[code]]
