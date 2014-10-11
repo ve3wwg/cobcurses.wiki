@@ -1,0 +1,49 @@
+=Your Screen Main Program=
+The main program for an action mode screen or a 3270 mode screen is the same. The main requirement of the main program from a CobCurses point of view is simply to open CobCurses and initalize its global data areas. From there, it is only necessary to use the COBOL CALL statement to invoke one or more screens on a modular basis.
+
+So essentially this is a trivial program. It must however, include a few basic CobCurses framework copy books, and open the [[http://www.opengroup.org/onlinepubs/007908799/cursesix.html|curses(3X)]] library and get things going. Your program may also have to open files, though this can be deferred until the screen program is CALLed, depending upon the design of your application.
+
+==Opening Files==
+Main programs and subprograms usually need to open files. If you want to take advantage of [[API_NC-EDIT-PATHNAME|NC-EDIT-PATHNAME]], you can have your files location based upon environment variables. See the link [[Opening_Files|Opening Files]] for more information.
+
+==Opening and Closing Curses==
+The CobCurses framework is built on top of the curses(3X) framework that it was compiled with. But before you can open CobCurses, you need to define in your main program, some WORKING-STORAGE SECTION items. The most important of these are the "Global Areas" that CobCurses makes use of. These are defined in copy book [[COBCURSG_Explained|COBCURSG]] (think of "G" for Global):
+<pre>
+        DATA DIVISION.
+        WORKING-STORAGE SECTION.
+            COPY COBCURSG.
+</pre>
+Once this is declared, then in your PROCEDURE DIVISION you can do:
+<pre>
+        PERFORM NC-OPEN.
+</pre>
+This causes a number of things to occur in the background at this point. Open-Cobol's runtime library must search for the shared library 'libcobcurses' and load it. Then that library will invoke curses(3X) by calling [[http://www.opengroup.org/onlinepubs/007908799/xcurses/initscr.html|initscr(3X)]] to start the terminal I/O. This will cause the screen to clear and behind the scenes, some of your tty settings will be changed. A number of other setup tasks are performed by the CobCurses software for your screen programs. If your COBOL program fails after [[API_NC-OPEN|NC-OPEN]] has been performed, and error recovery is disabled, your tty settings will remain "messed up". Use a "stty sane" to get them into a sane state.
+
+Once curses has been opened by [[API_NC-OPEN|NC-OPEN]], your screen programs may use all of the CobCurses facilities to do their thing. However, once the program is ready to exit, the [[API_NC-CLOSE|NC-CLOSE]] routine must be called:
+<pre>
+        PERFORM NC-CLOSE.
+</pre>
+==CALLing Screen Programs==
+Once your main program has taken care of initializing CobCurses (and thus curses(3X)), you can now CALL other COBOL modules to perform the screen I/Os as required (3270 or action mode screen modules). However, for those screens to work correctly, then will need access to the global areas declared in the copy book COBCURSG. To give them that access, call the screen COBOL module as follows:
+<pre>
+        CALL "MYSCREEN" USING NC-COBCURSES.
+</pre>
+The item NC-COBCURSES is the 01 top-level name for all of the globals that a screen subprogram might need access to. You can of course, pass other parameters as your application needs dictate.
+==CALLed Screen Program Linkage==
+The COBOL module that is called, will need to receive the CobCurses global areas by defining the globals in the LINKAGE SECTION:
+<pre>
+        LINKAGE SECTION.
+            COPY COBCURSG.
+        PROCEDURE DIVISION USING NC-COBCURSES.
+</pre>
+This conveniently declares the CobCurses global items to the subprogram, and allows the subprogram to access the passed main program's area. This allows main and subprogram to use the same CobCurses global areas. //This is essential for proper operation.// Any other screen modules must also use this same global area.
+
+==Copy Book COBCURSP==
+At the tail end of your main program, you must include the copy book [[COBCURSP_Explained|COBCURSP]]. This is necessary to define the paragraphs necessary (like [[API_NC-OPEN|NC-OPEN]]) to interface with the CobCurses shared library.
+<pre>
+        COPY COBCURSP.
+</pre>
+Main programs that expect to CALL 3270 mode screens do //__**not**__// need to include any 3270 mode specific copy books.
+
+----
+Return to [[The_Basics_of_Action_Mode_Screen|The Basics of an Action Mode Screen]]
