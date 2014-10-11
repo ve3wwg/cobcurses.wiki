@@ -1,0 +1,47 @@
+=Install MinGW=
+Information about the MinGW project can be found [[http://www.mingw.org/|here]]. The first thing you're going to need to do is to download and install it. The downloadable files for MinGW and MSYS, can be found on the [[http://sourceforge.net/project/showfiles.php?group_id=2435|sourceforge.net here]].
+
+I recommend the Automated MinGW Installer [[http://downloads.sourceforge.net/mingw/MinGW-5.1.3.exe?use_mirror=easynews|found here]].
+
+Download and run the executable to install it (or if downloading a zipped package, extract it the directory C:\MinGW, or some other suitable location).
+# Assuming that you downloaded the automated installer, run it, and click "Next".
+# Then select the "Download and install" radio button, and click "Next" (this is the default)
+# Click on "I agree"
+# Then choose a "candidate" (I chose "current").
+# Then click "Next" again.
+# This brings you to the "Choose Components" page. For Open Cobol and CobCurses, you only need to have "MinGW Base tools" installed. So leave a check mark beside that and uncheck all others, if there are any others selected.
+# For "Choose Install Location", we will assume "C:\MinGW" in these instructions (I believe this is the default). Your choice may be different, but it is probably wise to avoid deep directories and avoid names with blanks in them (for the benefit of MSYS builds).
+# It then prompts for "Choose Start Menu Folder" (default is MinGW which is fine). Click "Install".
+# At this point, the installer will download several packages (you'll need to be connected to the Internet for this), and install them into your target directory.
+# At the conclusion, if all went well, it will report "Install Complete". Click "Next".
+# Once again, it reports "Install Complete". Click "Finish"., and the install dialog closes.
+# Once you've done that install, C:\MinGW is populated with the following subdirectories and files:
+<pre>
+C:\MinGW>dir /w
+ Directory of C:\MinGW
+[.]               [..]              [bin]             COPYING           COPYING.LIB
+[doc]             [include]         [info]            installed.ini     [lib]
+[libexec]         [man]             MinGW-5.1.3.exe   MinGW.url         [mingw32]
+uninst.exe
+</pre>
+Don't sweat about removing unnecessary files at this point, since all that can be done when the
+
+runtime environment is created later on.
+
+Under the '''bin''' subdirectory file you will find the critical DLL '''mingwm10.dll''' and the necessary support for the MinGW based gcc compiler:
+<pre>
+ Directory of C:\MinGW\bin
+[.]                 [..]                addr2line.exe       ar.exe
+as.exe              c++filt.exe         cpp.exe             dlltool.exe
+dllwrap.exe         gcc.exe             gccbug              gcov.exe
+gprof.exe           ld.exe              mingw32-gcc-3.4.2   mingw32-gcc.exe
+mingwm10.dll        nm.exe              objcopy.exe         objdump.exe
+ranlib.exe          readelf.exe         size.exe            strings.exe
+strip.exe           windres.exe
+</pre>
+The other tools may be necessary for your project "builds", so leave them alone for now.
+
+At the top level, you will also find your '''include''' and '''lib''' directories. The subdirectory tree '''mingw32''' is for the gcc compiler support.
+
+----
+Next: [[Install-MSYS|Install MSYS]]
