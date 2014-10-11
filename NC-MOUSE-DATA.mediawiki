@@ -1,0 +1,31 @@
+=NC-MOUSE-DATA=
+Mouse data is returned in the NC-MOUSE-DATA structure:
+<pre>
+            10  NC-MOUSE-DATA.
+                20  NC-MOUSE-ID             PIC 9999 COMP-5.
+                20  NC-MOUSE-X              PIC 9999 COMP-5.
+                20  NC-MOUSE-Y              PIC 9999 COMP-5.
+                20  NC-MOUSE-Z              PIC 9999 COMP-5.
+                20  NC-BUTTON-1.
+                    25  NC-B1-PRESSED-FLG   PIC X.
+                        88  NC-B1-PRESSED   VALUE 'Y'.
+                    25  NC-B1-RELEASED-FLG  PIC X.
+                        88  NC-B1-RELEASED  VALUE 'Y'.
+                    25  NC-B1-CLICKED-FLG   PIC X.
+                        88  NC-B1-CLICKED   VALUE 'Y'.
+                    25  NC-B1-D-CLICKED-FLG PIC X.
+                        88  NC-B1-D-CLICKED VALUE 'Y'.
+                    25  NC-B1-T-CLICKED-FLG PIC X.
+                        88 NC-B1-T-CLICKED  VALUE 'Y'.
+                20  NC-BUTTON-2.
+                    …
+                20 NC-BUTTON-3.
+                    …
+</pre>
+The value of NC-MOUSE-ID is the “identifier” that ncurses uses to identify the source of the mouse event. Each mouse will have its own unique identifier value to allow the application to keep track of them (if necessary).
+
+The values NC-MOUSE-X, NC-MOUSE-Y and NC-MOUSE-Z provide the coordinates of the mouse event. These are 1-based coordinates as used in CobCurses generally.
+
+The values of NC-BUTTON-1, NC-BUTTON-2 and NC-BUTTON-3 describe the button event for buttons one, two and three respectively. The screen designer usually only pays attention to event the NC-B1-CLICKED event, but custom applications may wish to take advantage of the other button events.
+==NC-MOUSE-MASKS==
+See related information about mouse event masks at [[NC-MOUSE-MASKS]].
