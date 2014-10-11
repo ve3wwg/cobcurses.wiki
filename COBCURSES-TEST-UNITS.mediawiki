@@ -1,0 +1,33 @@
+=COBCURSES-TEST-UNITS=
+This routine is provided mainly for the support of an '''sdesign''' utility support routine, and thus may be subject to change in future revisions of CobCurses. However, it is documented here, in case your application has an requirement for this type of functionality.
+
+The purpose of this routine is simply to syntax check a "units specification string". If there is an error in the string, an error message and 1-based error offset is returned. Otherwise, the count of options and unit specifications parsed is returned.
+
+==Calling Requirements==
+The input text that contains the "[[UNITS-CONFIG-STRING|unit specification]]" (IN-UNITS-SPECIFICATION-STRING), must contain at least one blank character to mark the end of the specification.
+<pre>
+    01  IN-UNITS-SPECIFICATION-STRING       PIC X(80).
+    01  OUT-COUNT-OPTIONS                   PIC 99.
+    01  OUT-COUNT-UNITS                     PIC 99.
+    01  OUT-ERROR-OFFSET                    PIC 99.
+    01  OUT-ERROR-MSG-BUF                   PIC X(80).
+    01  IN-ERROR-MSG-BUFLEN                 PIC 99.
+...
+    MOVE LENGTH OF OUT-ERROR-MSG-BUF
+        TO IN-ERROR-MSG-BUFLEN.
+    CALL "COBCURSES-TEST-UNITS" USING
+        COBCURSES-TEST-UNITS,
+        OUT-COUNT-OPTIONS,
+        OUT-COUNT-UNITS,
+        OUT-ERROR-OFFSET,
+        OUT-ERROR-MSG-BUF,
+        IN-ERROR-MSG-BUFLEN.
+    IF RETURN-CODE = NC-RET-OK THEN
+        DISPLAY OUT-COUNT-OPTIONS, "options, "
+            OUT-COUNT-UNITS, " unit specifications ",
+            "parsed OK."
+    ELSE
+        DISPLAY "ERROR: ", OUT-ERROR-MSG-BUF
+        DISPLAY "  near column ", OUT-ERROR-OFFSET
+    END-IF.
+</pre>
