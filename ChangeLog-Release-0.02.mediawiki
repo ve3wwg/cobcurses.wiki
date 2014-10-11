@@ -1,0 +1,6 @@
+==Change Log - Release 0.02==
+This release was made available January 6, 2007.
+==Changes==
+This version introduces a Field State Maintenance screen. The program BGGEN generates field state array initialization as well. Module SD001050.cob now makes use of the generated code.
+----
+Release 0.02
