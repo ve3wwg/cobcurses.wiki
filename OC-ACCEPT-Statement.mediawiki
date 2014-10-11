@@ -1,0 +1,16 @@
+=ACCEPT Statement=
+==Dates==
+<pre>
+       01 X             PIC X(8).
+
+       ACCEPT X FROM DATE.
+</pre>
+<pre>
+       ACCEPT X FROM DATE YYYYMMDD.
+</pre>
+<pre>
+       ACCEPT X FROM DAY.
+</pre>
+<pre>
+       ACCEPT X FROM DAY YYYYDDD.
+</pre>
