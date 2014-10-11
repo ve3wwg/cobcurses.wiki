@@ -1,0 +1,5 @@
+=Environment Variables in Open-Cobol=
+<pre>
+    ACCEPT <varname>
+        FROM ENVIRONMENT "environment_varname".
+</pre>
