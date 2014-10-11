@@ -1,0 +1,5 @@
+=Why CobCurses?=
+
+The prime motivation was that the necessary support for screens is not yet available in the Open-Cobol project. However, even had there been support for the SCREEN SECTION, there are probably still good reasons to favour a rapid design alternative with an appropriate toolset.
+
+So while CobCurses does provide some linkage to low-level curses(3X) routines, the focus of this project is to work at a higher level, using screen and field concepts.
