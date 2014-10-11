@@ -1,0 +1,13 @@
+=CALL "SYSTEM"=
+It is possible to issue command from cobol by using:
+<pre>
+    01  WS-MY-CMD             PIC X(40)
+        VALUE "ls -lR".
+...
+    CALL "SYSTEM" USING WS-MY-CMD.
+
+    CALL "SYSTEM" USING "touch some_file_name".
+</pre>
+The "SYSTEM" call removes trailing blanks before appending the C language null byte that the system() call demands.
+
+Note also that the name is //__not__// "system" (in lowercase).
