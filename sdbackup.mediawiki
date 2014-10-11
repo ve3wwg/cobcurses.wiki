@@ -6,7 +6,7 @@ Since the backup file is a text file, it can be carefully edited and reloaded us
 The file layout for the text file is given in the [[BKU-RECD]] copy book.
 
 When the program is run, it simply creates a file named backup.txt in the current directory, and saves the entire database to it. Here is an example run (your counts may vary):
-<code>
+<nowiki>
 $ sdbackup
 READ  000000007 SC RECORDS.
 READ  000000082 FD RECORDS.
@@ -16,4 +16,4 @@ READ  000000007 CS RECORDS.
 WROTE 000000256 BACKUP RECORDS.
 
 $
-</code>
+</nowiki>
