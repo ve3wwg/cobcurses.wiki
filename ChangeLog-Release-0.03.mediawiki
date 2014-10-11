@@ -1,0 +1,22 @@
+=Change Log - Release 0.03=
+This release was made on January 7, 2007 and consisted of API changes.
+==Changes==
+* 1. Added a set of API calls to make the application coding friendlier for status line messages. Added the series [[API_NC-PUT-ERROR|NC-PUT-ERROR-*]], [[API_NC-PUT-MESSAGE|NC-PUT-MESSAGE-*]] so that calls like:
+<pre>
+        MOVE "My message" to NC-MSGBUF
+        PERFORM NC-PUT-MESSAGE
+</pre>
+can be performed without messing around with pointers and lengths etc. [copybk/COBCURSQ.cob]
+* 2. The 2nd change (major) was that the field state machine
+now makes three different callbacks, replacing NC-VERIFY:
+## NC-FIELD-EVENT
+## NC-VERIFY-EVENT
+## NC-CHANGE-EVENT
+The NC-FIELD-EVENT callback is always called after the user exits a field edit operation. This can be used to perform state sensitive operations.
+
+The NC-VERIFY-EVENT is only called when fields have their VERIFY=Y flag set. Previously, event handlers had to fake the flag, which created confusion and added to debugging. Fields not requiring validation can now be handled in NC-FIELD-EVENT.
+
+The NC-CHANGE-EVENT was added to simplify the synchronizing of related fields. Now when your customer number changes in one field, you can use this event to update the Customer Name display-only field.
+
+----
+Release 0.03
