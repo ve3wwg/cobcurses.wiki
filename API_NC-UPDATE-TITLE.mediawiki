@@ -1,0 +1,40 @@
+=NC-UPDATE-TITLE=
+This routine is called internally to update the title line. This is important when the date and/or time is included on the title line. The application designer may also call this routine at key points, but this is normally unnecessary.
+
+If the value NC-SCREEN-TITLEX <= 0, then the routine simply returns.  Otherwise, the values for the title, are taken from NC-BG-SCREEN(NC-SCREEN-TITLEX), updating the date and time if the corresponding title flags are set to 'Y'.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-UPDATE-TITLE
+</pre>
+===Inputs===
+<pre>
+    01  NC-SCREEN-DEFINITION.
+        10  NC-SCREEN-DATE              PIC 9(8) COMP-5.
+        10  NC-SCREEN-TIME              PIC 9(8) COMP-5.
+        10  NC-SCREEN-TITLEX            PIC 9999 COMP-5.
+        10  NC-BG-SCREEN OCCURS 80 TIMES.
+            20  NC-BG-TEXT              POINTER.
+            20  NC-BG-LENGTH            PIC 9999 COMP-5.
+            20  NC-BG-Y                 PIC 9999 COMP-5.
+            20  NC-BG-X                 PIC 9999 COMP-5.
+            20  NC-BG-COLOUR-PAIR       PIC 9999 COMP-5.
+            20  NC-BG-BOLD              PIC X.
+            20  NC-BG-UNDERLINE         PIC X.
+            20  NC-BG-REVERSE           PIC X.
+            20  NC-BG-TITLE.
+                30  NC-BG-TITLE-FLAG    PIC X.
+                30  NC-BG-DATE          PIC X.
+                30  NC-BG-TIME          PIC X.
+</pre>
+===Outputs===
+<pre>
+    01  NC-SCREEN-DEFINITION.
+        10  NC-SCREEN-DATE              PIC 9(8) COMP-5.
+        10  NC-SCREEN-TIME              PIC 9(8) COMP-5.
+</pre>
+# The values NC-SCREEN-DATE and NC-SCREEN-TIME are only updated if the title entry has the flags set to 'Y' for date and time respectively.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
