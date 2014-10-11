@@ -1,0 +1,39 @@
+=Opening Files=
+The CobCurses utility programs that are installed, like '''sdesign''' (Screen Designer) needed a way to open a set of database files, that were private to each user of the toolset. The utilities could have been designed to insist upon the current directory for its files, but that is not the best choice for file safety. With this in mind, the API routine [[API_NC-EDIT-PATHNAME|NC-EDIT-PATHNAME]] was provided as part of the CobCurses API set.
+
+Using that routine, each CobCurses module looks for a given file, say SOMEFILE.X, based upon the following file name convention:
+<pre>
+    01  SOME-FILE-NAME             PIC X(256)
+        VALUE "${COBCURSES_DATADIR}/SOMEFILE.X".
+</pre>
+Then in the initialization code of the program (main or otherwise), the following is done prior to opening the file:
+<pre>
+        MOVE SOME-FILE-NAME TO NC-PATHNAME.
+        PERFORM NC-EDIT-PATHNAME.
+        MOVE NC-PATHNAME TO SOME-FILE-NAME.
+</pre>
+In the INPUT-OUTPUT SECTION, we then define the file something like this:
+<pre>
+    SELECT SOME-FILE
+        ASSIGN TO SOME-FILE-NAME
+        ORGANIZATION IS INDEXED
+        ACCESS IS RANDOM
+        RECORD KEY IS ...
+</pre>
+Now when the file is opened with:
+<pre>
+        OPEN OUTPUT SOME-FILE.
+</pre>
+The file is located according to the value of the environment variable [[Environment_Variables|COBCURSES_DATADIR]]. It should be noted however that the variables COBCURSES_DATADIR and COBCURSES_TOPDIR are special in that CobCurses has defaults for these values, even if these are not defined in your environment. The defaults are documented in the section [[Environment_Variables|Environment Variables]].
+==Your File Opens==
+The above information was provided so that you could take advantage of this technique with your own CobCurses programs. For example, you might choose to define an application environment variable named INVOICES_DB="/${REGION}/invoicing", where REGION="prod" for production, REGION="test" for testing etc. Then you could define your file name in the program for the CUSTOMERS.X file as:
+<pre>
+    01  CUST-FILE-NAME             PIC X(256)
+        VALUE "${INVOICES_DB}/CUSTOMERS.X".
+</pre>
+or
+<pre>
+    01  CUST-FILE-NAME             PIC X(256)
+        VALUE "/${REGION}/invoicing/CUSTOMERS.X".
+</pre>
+depending upon your own preferences. The later is probably more descriptive to the reader of your program.
