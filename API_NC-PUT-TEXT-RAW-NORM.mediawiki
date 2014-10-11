@@ -1,0 +1,18 @@
+=NC-PUT-TEXT-RAW-NORMAL=
+This routine is very similar to [[API_NC-PUT-TEXT-RAW|NC-PUT-TEXT-RAW]], except that it will fall back to using the attribute A_NORMAL if there is no colour capability in the terminal. See [[API_NC-PUT-TEXT-RAW|NC-PUT-TEXT-RAW]], for more details.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-PUT-TEXT-RAW-NORMAL
+</pre>
+==Inputs==
+<pre>
+    01  NC-COBCURSES.
+        10  NC-CONFIGURATION.
+            20  NC-EDIT-PAIR            PIC 999 COMP-5 VALUE 0.
+</pre>
+See [[API_NC-PUT-TEXT-RAW|NC-PUT-TEXT-RAW]] for the other inputs and outputs.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
