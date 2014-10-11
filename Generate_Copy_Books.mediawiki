@@ -1,0 +1,228 @@
+=Generating Your Copy Books=
+Once you have your screen defined, its background entered by the Screen Painter, the fields defined, their states defined and their optional restricted character sets defined and saved, it then becomes possible to generate COBOL code that can be inserted into your code.
+
+Code is generated with the use of the sdgenerate command:
+<pre>
+$ sdgenerate -h
+Usage:  sdgenerate [-d destdir] [-i imagedir] [-D datadir] screens..
+where
+        -d subdir       Specifies the destination for the generated
+                        copy books. Defaults to current directory.
+        -i imagedir     Specifies the destination for the generated
+                        screen image text file. Default is current
+                        directory.
+        -D datadir      Use this as the data directory for the
+                        screens database
+        screens         One or more screen names (as they exist
+                        on file).
+        -h              Requests this info, at the exclusion of the
+                        other options and arguments.
+</pre>
+Normally it is only necessary to specify the screen name, as in the following example:
+<pre>
+$ sdgenerate TEMPLATE
+ENTER SCREEN NAME TO PROCESS:
+ TEMPLATE         : Screen for the Example Template Program
+  SCREEN SEGMENTS : 005
+FIELD DEFINITIONS : 004
+     FIELD STATES : 006
+
+</pre>
+This results in the generation of three files:
+# TEMPLATE-WS.cbl
+# TEMPLATE-PD.cbl
+# TEMPLATE.scr
+The first (TEMPLATE-WS.cbl) is generated code that should be included in your DATA DIVISION, and usually in the WORKING-STORAGE section. The second (TEMPLATE-PD.cbl) is code that should be included at the tail end of your PROCEDURE DIVISION. The final file is a backup copy of your screen background text. This file can be retained for backup purposes or simply discarded. Command options -d and -i option controls where the generated code and screen images go, respectively. Option -D allows you to specify a non-default directory for your CobCurses indexed database files (for example, another user's database).
+==TEMPLATE-WS.cbl==
+This gives you a sneak peak at what the generated code might look like (this is subject to change):
+<pre>
+       01  SCREEN-TEXT.
+            10  SCR-0001                        PIC X(24)
+                VALUE "Template Screen Example ".
+            10  SCR-0002                        PIC X(23)
+                VALUE "Template Screen Example".
+            10  SCR-0003                        PIC X(12)
+                VALUE "1.Key Field:".
+            10  SCR-0004                        PIC X(13)
+                VALUE "2.Data Field:".
+            10  SCR-0005                        PIC X(19)
+                VALUE "3.Descriptive Data:".
+            10  SCR-0006                        PIC X(11)
+                VALUE "Action: ___".
+            10  INF-KEY                             .
+                20  FILLER                      PIC X(30)
+                    VALUE "Enter the key for this record.".
+            10  INF-DATA                            .
+                20  FILLER                      PIC X(31)
+                    VALUE "Enter the data for this record.".
+            10  INF-DESC                            .
+                20  FILLER                      PIC X(38)
+                    VALUE "Enter any descriptive comments for thi".
+                20  FILLER                      PIC X(09)
+                    VALUE "s record.".
+            10  INF-ACTION                          .
+                20  FILLER                      PIC X(38)
+                    VALUE "S=save E=end N=new D=delete F=find C=c".
+                20  FILLER                      PIC X(18)
+                    VALUE "ancel or # to edit".
+        01  FIELD-NUMBERS.
+            10  FNO-KEY                             PIC 999 COMP
+                                                    VALUE   1.
+            10  FNO-DATA                            PIC 999 COMP
+                                                    VALUE   2.
+            10  FNO-DESC                            PIC 999 COMP
+                                                    VALUE   3.
+            10  FNO-ACTION                          PIC 999 COMP
+                                                    VALUE  10.
+        01  FLD-BUFFERS.
+            10  FLD-KEY                             PIC X(0008).
+            10  FLD-DATA                            PIC X(0032).
+            10  FLD-DESC                            PIC X(0040).
+            10  FLD-ACTION                          PIC X(0003).
+
+        77  FSEQ-EDIT                     PIC 999 COMP VALUE 011.
+        77  FSEQ-FIND                     PIC 999 COMP VALUE 012.
+</pre>
+==TEMPLATE-PD.cbl==
+This is an example of what the PROCEDURE DIVISION generated code looks like:
+<pre>
+     >*     TITLE SEGMENT # 01
+            MOVE ADDRESS OF SCR-0001 TO NC-BG-TEXT(01)
+            MOVE LENGTH OF SCR-0001 TO NC-BG-LENGTH(01)
+            MOVE 1 TO NC-BG-Y(01), NC-BG-X(01)
+            MOVE 1 TO NC-BG-COLOUR-PAIR(01)
+            MOVE 'Y' TO NC-BG-UNDERLINE(01), NC-BG-BOLD(01),
+                NC-BG-REVERSE(01)
+            MOVE 'Y' TO NC-BG-TITLE-FLAG(01), NC-BG-DATE(01),
+                NC-BG-TIME(01)
+     >*     TITLE SEGMENT # 02
+            MOVE ADDRESS OF SCR-0002 TO NC-BG-TEXT(02)
+            MOVE LENGTH OF SCR-0002 TO NC-BG-LENGTH(02)
+            MOVE 1 TO NC-BG-Y(02), NC-BG-X(02)
+            MOVE 1 TO NC-BG-COLOUR-PAIR(02)
+            MOVE 'Y' TO NC-BG-UNDERLINE(02), NC-BG-BOLD(02),
+                NC-BG-REVERSE(02)
+            MOVE 'Y' TO NC-BG-TITLE-FLAG(02), NC-BG-DATE(02),
+                NC-BG-TIME(02)
+     >*     SCREEN SEGMENT # 03
+            MOVE ADDRESS OF SCR-0003 TO NC-BG-TEXT(03)
+            MOVE LENGTH OF SCR-0003 TO NC-BG-LENGTH(03)
+            MOVE 006 TO NC-BG-Y(03)
+            MOVE 009 TO NC-BG-X(03)
+...
+     >*     SCREEN SEGMENT # 06
+            MOVE ADDRESS OF SCR-0006 TO NC-BG-TEXT(06)
+            MOVE LENGTH OF SCR-0006 TO NC-BG-LENGTH(06)
+            MOVE 015 TO NC-BG-Y(06)
+            MOVE 014 TO NC-BG-X(06)
+
+            MOVE 06 TO NC-SCREEN-COUNT
+     >*
+     >*     FIELD DEFINITIONS :
+     >*
+     >*
+     >*     FIELD # 001  -  FLD-KEY
+     >*     Key data
+     >*
+            STRING "0123456789-_ABCDEFGHIJKLMNOPQRSTUVWXYZ  ",
+                "                                        "
+                INTO NC-RESTRICT-CHARSET(01)
+            MOVE 0006 TO NC-FDESC-LINE        (001)
+            MOVE 0022 TO NC-FDESC-COLUMN      (001)
+            SET NC-FDESC-ADDRESS     (001)
+                TO ADDRESS OF FLD-KEY
+            MOVE 0008 TO NC-FDESC-LENGTH      (001)
+            MOVE 0000 TO NC-FDESC-WINLENGTH   (001)
+            MOVE 'N' TO NC-FDESC-CLEAR       (001)
+            MOVE 'Y' TO NC-FDESC-UPPERCASE   (001)
+            MOVE 'N' TO NC-FDESC-MASK        (001)
+            MOVE 'N' TO NC-FDESC-NOT-BLANK   (001)
+            MOVE 'N' TO NC-FDESC-YN          (001)
+            MOVE 01 TO NC-FDESC-RESTRICT(001)
+            MOVE 'N' TO NC-FDESC-SIGNED      (001)
+            MOVE 0000 TO NC-FDESC-DIGITS      (001)
+            MOVE 0000 TO NC-FDESC-DECPLACES   (001)
+            MOVE 'N' TO NC-FDESC-VERIFY      (001)
+            MOVE 'Y' TO NC-FDESC-VISIBLE     (001)
+            MOVE 'N' TO NC-FDESC-IGNORE-CHGS (001)
+            SET NC-FDESC-INFO        (001)
+                TO ADDRESS OF INF-KEY
+            MOVE 0030 TO NC-FDESC-INFOLEN     (001)
+...
+     >*
+     >*     FIELD # 010  -  FLD-ACTION
+     >*     Action field for this screen
+     >*
+            STRING "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789    ",
+                "                                        "
+                INTO NC-RESTRICT-CHARSET(02)
+            MOVE 0015 TO NC-FDESC-LINE        (010)
+            MOVE 0022 TO NC-FDESC-COLUMN      (010)
+            SET NC-FDESC-ADDRESS     (010)
+                TO ADDRESS OF FLD-ACTION
+            MOVE 0003 TO NC-FDESC-LENGTH      (010)
+            MOVE 0000 TO NC-FDESC-WINLENGTH   (010)
+            MOVE 'N' TO NC-FDESC-CLEAR       (010)
+            MOVE 'Y' TO NC-FDESC-UPPERCASE   (010)
+            MOVE 'N' TO NC-FDESC-MASK        (010)
+            MOVE 'N' TO NC-FDESC-NOT-BLANK   (010)
+            MOVE 'N' TO NC-FDESC-YN          (010)
+            MOVE 02 TO NC-FDESC-RESTRICT(010)
+            MOVE 'N' TO NC-FDESC-SIGNED      (010)
+            MOVE 0000 TO NC-FDESC-DIGITS      (010)
+            MOVE 0000 TO NC-FDESC-DECPLACES   (010)
+            MOVE 'N' TO NC-FDESC-VERIFY      (010)
+            MOVE 'Y' TO NC-FDESC-VISIBLE     (010)
+            MOVE 'N' TO NC-FDESC-IGNORE-CHGS (010)
+            SET NC-FDESC-INFO        (010)
+                TO ADDRESS OF INF-ACTION
+            MOVE 0056 TO NC-FDESC-INFOLEN     (010)
+     >*
+     >*     STATE TABLE DEFINITION :
+     >*
+     >*     STATE # 001 :   1.KEY
+            MOVE 001 TO NC-FSEQ-FIELD-NO(001)
+            MOVE 002 TO NC-FSEQ-FWD-TO(001)
+            MOVE 010 TO NC-FSEQ-BCK-TO(001)
+            MOVE 010 TO NC-FSEQ-ESC-TO(001)
+            MOVE 001 TO NC-FSEQ-SLASH-TO(001)
+     >*     STATE # 002 :   2.DATA
+            MOVE 002 TO NC-FSEQ-FIELD-NO(002)
+            MOVE 003 TO NC-FSEQ-FWD-TO(002)
+            MOVE 001 TO NC-FSEQ-BCK-TO(002)
+            MOVE 010 TO NC-FSEQ-ESC-TO(002)
+            MOVE 002 TO NC-FSEQ-SLASH-TO(002)
+     >*     STATE # 003 :   3.DESC
+            MOVE 003 TO NC-FSEQ-FIELD-NO(003)
+            MOVE 010 TO NC-FSEQ-FWD-TO(003)
+            MOVE 002 TO NC-FSEQ-BCK-TO(003)
+            MOVE 010 TO NC-FSEQ-ESC-TO(003)
+            MOVE 003 TO NC-FSEQ-SLASH-TO(003)
+     >*     STATE # 010 :  10.ACTION
+            MOVE 010 TO NC-FSEQ-FIELD-NO(010)
+            MOVE 010 TO NC-FSEQ-FWD-TO(010)
+            MOVE 010 TO NC-FSEQ-BCK-TO(010)
+            MOVE 010 TO NC-FSEQ-ESC-TO(010)
+            MOVE 010 TO NC-FSEQ-SLASH-TO(010)
+     >*     STATE # 011 :   0.
+     >*     STATE # 011 :   0.
+            MOVE 000 TO NC-FSEQ-FIELD-NO(011)
+            MOVE 010 TO NC-FSEQ-FWD-TO(011)
+            MOVE 010 TO NC-FSEQ-BCK-TO(011)
+            MOVE 010 TO NC-FSEQ-ESC-TO(011)
+            MOVE 010 TO NC-FSEQ-SLASH-TO(011)
+     >*     STATE # 012 :   1.KEY
+            MOVE 001 TO NC-FSEQ-FIELD-NO(012)
+            MOVE 010 TO NC-FSEQ-FWD-TO(012)
+            MOVE 010 TO NC-FSEQ-BCK-TO(012)
+            MOVE 010 TO NC-FSEQ-ESC-TO(012)
+            MOVE 010 TO NC-FSEQ-SLASH-TO(012)
+     >*
+     >*     STARTING STATE :
+     >*
+            MOVE 010 TO NC-FSEQ-STATE
+</pre>
+Aren't you glad you didn't have to write that code yourself?
+
+----
+Return to [[The_Basics_of_Action_Mode_Screen|The Basics of an Action Mode Screen]]
