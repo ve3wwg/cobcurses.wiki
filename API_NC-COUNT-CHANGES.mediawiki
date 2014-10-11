@@ -1,0 +1,28 @@
+=NC-COUNT-CHANGES=
+This routine counts all fields that have the changed flag set to ‘Y’. It is better for applications to use the change event callback, than to rely on the total count. The problem with this call is that it includes all fields, such as the action field, which may be unimportant for tracking changes in a record.
+
+The count is returned in NC-FIELD-CHANGES.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-COUNT-CHANGES
+</pre>
+===Inputs===
+<pre>
+    01  NC-FIELD-DESCRIPTORS.
+        ...
+        10  NC-FDESC OCCURS 1 TO 80 TIMES.
+            ...
+            20  NC-FDESC-CHG-FLAG       PIC X.
+                88  NC-FDESC-CHANGED    VALUE 'Y'.
+</pre>
+===Outputs===
+<pre>
+    01  NC-LOCALS-77.
+        ...
+        10  NC-FIELD-CHANGES            PIC 9999 COMP-5.
+</pre>
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
