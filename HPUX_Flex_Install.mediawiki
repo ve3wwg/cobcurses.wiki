@@ -1,0 +1,17 @@
+=Installing Flex on HPUX-11=
+
+----
+'''Note:''' Flex is not required unless you are building Open-Cobol from CVS source code. Otherwise, the source package that you have, already has the lexer generated into C code for you.
+----
+
+This install proceeds quickly without any problems:
+<pre>
+$ ./configure --prefix=$HOME/local
+...
+$ make
+...
+$ make install
+...
+$ flex --version
+flex version 2.5.4
+</pre>
