@@ -1,0 +1,14 @@
+=Platform Specific Notes=
+
+# CobCurses requires the support of the Open-Cobol compiler. So the first prerequisite that you will have for CobCurses will be a successful install of Open-Cobol on your platform of choice.
+# The second choice that you will be concerned with is your choice of Curses libraries. For Cygwin, Linux and GNUish POSIX platforms, you will probably want to use ncurses. For other systems such as HP, you have a choice between installing and using GNU's ncurses or using HP's native curses libraries.
+# Native Windows builds will be completely different from POSIX platform builds and is not supported at the moment. When supported, it will likely require the use of [[http://sourceforge.net/projects/pdcurses|PDCurses]].
+
+==Standard Configuration Options:==
+The standard configuration options are [[Configuraton_Options|described here]]. The platform specific notes are found below.
+==CobCurses Data Migration:==
+Be sure to review the notes about [[Migrating-Data-To-0.94|migrating your data]], if you have data created by a prior release.
+==Platform Specific Notes:==
+* [[Cygwin_Installation|Installing on Cygwin]] (POSIX environment on Windows)
+* [[Linux_Installation|Installing on Linux Systems]]
+* [[HPUX_Notes|Installing on HPUX UNIX Systems]]
