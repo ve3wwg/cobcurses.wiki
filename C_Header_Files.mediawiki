@@ -1,0 +1,8 @@
+==C Header Files==
+There are currently two C header files installed:
+# ${prefix}/include/cobcurses/cobcurses.h
+# ${prefix}/include/cobcurses/config.h
+
+There are __'''''no'''''__ documented C APIs at this point in time. However, these header files are provided "as is" without any expressed or implied warrantee.
+
+Any definitions of macros or function APIs are subject to change in future revisions of CobCurses. Use them as a last resort.
