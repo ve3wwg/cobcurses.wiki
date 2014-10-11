@@ -110,9 +110,10 @@ If we were to use the simple units specification string as shown below:
 Then the following input values (left) will format as shown on the right of this table:
 
 {| class="wikitable"
-|- Input 
-| Output 
-| Comments
+|- 
+! Input 
+! Output 
+! Comments
 |- 10000uf 
 | 0.01F 
 | Undesirable units
