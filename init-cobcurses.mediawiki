@@ -43,4 +43,4 @@ total 140
 </pre>
 
 ===<ul>'''IMPORTANT NOTE'''</ul>===
-If you have been using CobCurses previously and have saved data from a prior install, it is important that you save this data before proceeding with this initialization. Initialization will cause the existing data to be ''''LOST''''!!!
+If you have been using CobCurses previously and have saved data from a prior install, it is important that you save this data before proceeding with this initialization. Initialization will cause the existing data to be '''''LOST'''''!!!
