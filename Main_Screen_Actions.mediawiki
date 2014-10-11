@@ -1,0 +1,37 @@
+=Main Screen Actions=
+Some of the actions only apply to the current record (screen), and some actions are independent. The following actions all require a valid current record (screen) to be used:
+* S - for Save record
+* D - for Delete record
+* P - for Paint screen background
+* Q - for defining screen fields
+* T - for defining field states
+* G - for generating code
+Save does what it sounds like. It updates the current screen record with any changes that have been made (this may also imply updates to related screen files like the screen background file). In other contexts, like after a new screen has been entered, the Save action adds a new screen record to the file.
+Delete also does what it implies. It deletes the current screen record and any associated data (like screen background data).
+The Paint, Q=fields, and sTate actions open new screens to allow you to define or edit other aspects of the currently displayed screen. They will be discussed later in this document. The Generate screen allows you to interactively generate code files for the currently selected screen.
+Some actions may be entered at any time, and with or without a current screen record showing. These independent actions are:
+* O - for other actions
+* R - for restricted character sets
+* C - for Cancel record/changes
+As indicated earlier, the Other action simply changes the status line with more helpful information.
+
+The Restricted charset action opens a new screen to allow you to create/find/edit character sets that may be used in input fields.
+The Cancel action clears the screen of any data and change flags. Each screen tracks whether there are unsaved changes to prevent accidental data loss. The Cancel action is used to clear all data and status flags.
+
+The remaining actions are context insensitive, but may require the use of the Cancel action before they are used, when there are unsaved changes:
+* E - for Exit screen
+* N - for New record
+* F - for Find record
+Each of the above actions may potentially discard unsaved data. So if you have unsaved data, you will be warned about it and prompted to Save or Clear the screen first.
+Exit is the action to use to close the current screen. If you close the main screen (this one), the entire Screen Designer application exits. If you are in one of its subscreens, then you will be returned to a prior screen.
+
+New is used when you want to create a new record to be saved. This action will clear the input form and start you with the “Input Sequence”. Screen Designer will start you with field #1 and have you enter mandatory inputs in succeeding fields until the cursor returns to the Action field. You can press return with each input or use the Tab key.
+
+When entering input, you sometimes need to back up and correct a prior entry. To do this, enter ‘.’ in the first position of the field and follow that immediately with the Return key. Some fields respond to the ‘/’ character to provide defaults, to indicate a NULL value or to allow some other special function. Screen Designer does not currently take advantage of this feature.
+
+When the input sequence ends by returning the cursor to the Action field, the user then has the choice of saving that record with Save or abandoning that input with Cancel. Before or after the record is saved the user can make corrections to various fields by entering the number of the field in that action field. This moves the cursor to the indicated field, allowing a further edit of that value.
+
+Find is used when you want to select a new record for the given screen. In the main screen, you are selecting screen records. This action takes you to the primary key field (Screen Name) allowing a full or partial key entry to be entered. Pressing Return causes a best effort lookup to be attempted and the cursor returns to the Action field. Alternatively, using the cursor down (or up to go backwards), allows you to browse records one at a time. To browse at a particular staring point, enter a starting key value (partial keys are often enough), and then cursor down to the record of interest. Pressing Return ends this “browse mode”.
+----
+
+'''Next:''' [[Main_Screen_Fields|Main Screen Fields]]
