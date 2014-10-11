@@ -1,0 +1,33 @@
+=The Screen Painter=
+The screen painter is used for three different functions within the Screen Designer utility:
+# Designs the screen background text.
+# Points to the start of an input field
+# Points to the end of an input field
+In this section, we will be primarily concerned with the designing of the screen background text.
+
+Entering the action Paint in the main screen, causes the screen painter screen to open. The first time the user uses this action the following explanatory screen is shown:
+[[image:Start_Paint_Mode.PNG align="left"]]
+
+Essentially this information just guides the user about how to exit the “paint mode” and to move with cursor keys. It also provides guidance when the terminal cursor keys don’t work (some dumb terminals may be cursor key challenged). Press Return to continue into “paint mode”.
+
+==Paint Mode==
+The following is an existing screen background registered for the TEMPLATE screen:
+[[image:Paint_TEMPLATE.PNG align="left"]]
+
+The status line reminds you that pressing Enter (return) at any point will leave the paint mode screen. To move up or down a line, press a cursor key or use the emacs styled control keys indicated previously.
+
+The HOME key (or Control-A) will move the cursor to the left edge of the screen. The END key (or Control-E) will move the cursor to the other extreme at the right. Pressing END (or Control-E) twice will cause the cursor to move to the last non-blank position + 1 on the current line for your convenience.
+
+To add screen background, just type it in where the cursor appears. If you press Return by accident, you can re-enter paint mode by entering action “P” and return.
+
+The line showing “(STATUS LINE)” marks where the status line is based upon the minimum number of lines needed that you specified in the screen record. You will not be able to edit lines at that point or lower.
+
+The number of columns is not indicated (yet), but you should be aware that any text placed at a column outside of your specified minimum may be lost or not shown in the generated screen. So keep that in mind when drawing your background.
+
+You will notice that underlines are sometimes used on parts of the background where the screen fields are placed. This practice is entirely optional, since the defined fields will overwrite these areas. Sometimes it helps to put field place holders in the background until the fields are defined. The underlines can be removed after the generated screen has been tested.
+
+When you exit the “paint mode” with changes, you should perform a Save. The Screen Designer should remind you of this if you forget, but it is best to develop this as a good habit to avoid data loss.
+
+This is all there is to designing your screen background text. The Screen Designer will save your text as small segments in an indexed file where the screen is not blank. When the WORKING-STORAGE SECTION code is generated, you will see these segments defined there. The initialization of position and pointers etc. is generated in the PROCEDURE DIVISION copy book that is generated.
+----
+'''Next''': [[Defining_Fields|Defining Fields]]
