@@ -1,0 +1,30 @@
+=NC-FIELD-EVENT=
+This is a paragraph that is declared by the programmer, to receive "field exit events". This callback is issued for every field exit event for all of your defined fields. The application code is best organized to split the action field events from other special field events. This separates the action code dispatching from the other special field events. The following template code is recommended for this purpose:
+<pre>
+    5000-ACTION-EVENT.
+        EVALUATE NC-FIELD-ACTION
+            WHEN ‘E’
+                PERFORM 5100-ACTION-END
+            WHEN ‘S’
+                PERFORM 5200-ACTION-SAVE
+    …
+        END-EVALUATE.
+        EXIT.
+
+    NC-FIELD-EVENT.
+        IF NC-FIELD-NUMBER = FNO-ACTION THEN
+            PERFORM 5000-ACTION-EVENT
+        END-IF.
+        …
+        EXIT.
+</pre>
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Callback===
+The callback is initiated from within the copy book COBCURSQ code, as follows:
+<pre>
+        PERFORM NC-FIELD-EVENT
+</pre>
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
