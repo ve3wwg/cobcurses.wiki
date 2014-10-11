@@ -1,0 +1,15 @@
+=Miscellaneous API Routines:=
+These API members are not necessary gathered into any particular shared library, and may be called at any time (no initialization required).
+==Index of Routines==
+* [[COBCURSES-INIT-PATHNAME]]
+* [[COBCURSES-ECVT-COMP-1]]
+* [[COBCURSES-ECVT-COMP-2]]
+* [[COBCURSES-SCI-NOTATION-COMP-1]]
+* [[COBCURSES-SCI-NOTATION-COMP-2]]
+* [[COBCURSES-EDIT-COMP-1]]
+* [[COBCURSES-EDIT-COMP-2]]
+* [[COBCURSES-FORMAT-COMP-1]]
+* [[COBCURSES-FORMAT-COMP-2]]
+
+----
+Return to [[Programmers_Guide|Programmer's Guide]]
