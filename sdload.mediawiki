@@ -1,0 +1,25 @@
+=The sdload Recovery Utility=
+This CobCurses utility program allows you to load your backup data that was created by the [[sdbackup]] utility. The data format of the backup file is described by the copy book [[BKU-RECD]].
+
+The input is expected to be found in a text file named [[BKU-RECD|backup.txt]] in your current directory.
+
+The program does some limited validation on the input records in an effort to prevent corruption of your database. Records with errors reported will not be loaded. Here is an example load, with one record failing the validation:
+[[code]]
+$ sdload
+*** LINE 000000209 BKU-FS-FIELD-NO
+READ   000000256 BACKUP RECORDS.
+WROTE  000000007 SC RECORDS.
+WROTE  000000082 FD RECORDS.
+WROTE  000000114 BG RECORDS.
+WROTE  000000045 FS RECORDS.
+WROTE  000000007 CS RECORDS.
+ERRORS 000000001
+TOTAL  000000255 LOADED RECORDS.
+
+*** WARNING *** THERE WERE ERRORS IN THIS LOAD ***
+$
+[[code]]
+In this example, input record # 209 (of [[BKU-RECD|backup.txt]]) had a validation error in field
+BKU-FS-FIELD-NO (see [[BKU-RECD]]). Because this record is flagged with a validation
+error, it will not be loaded (hence the total of 255 records loaded, vs the 256 that were
+read on the input).
