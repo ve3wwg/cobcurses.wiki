@@ -1,0 +1,15 @@
+=Based Storage=
+
+<pre>
+       DATA DIVISION.
+       LINKAGE SECTION.
+
+       01  MYFLD        PIC X(6) BASED VALUE "ABCDEF".
+
+       PROCEDURE DIVISION.
+
+           ALLOCATE MYFLD INITIALIZED.
+           DISPLAY MYFLD.
+           FREE ADDRESS OF MYFLD.
+
+</pre>
