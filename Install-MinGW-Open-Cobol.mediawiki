@@ -1,0 +1,69 @@
+=Installing a MinGW Open-Cobol Compiler=
+
+* Download your [[http://www.sim-basis.de/open-cobol-0.33.tar.gz|Open-Cobol tarball here]].
+* Inspect and unpack it in your MSYS environment:
+<pre>
+$ ls -ltr
+total 10374
+-rw-r--r--    1 wgay     Administ   925808 Sep 12 06:36 open-cobol-0.33.tar.gz
+
+$ tar tzvf open-cobol-0.33.tar.gz | head -5
+drwxrwxrwx 0/0               0 2007-09-12 06:35:39 open-cobol-0.33/
+drwxrwxrwx 0/0               0 2007-09-12 06:35:38 open-cobol-0.33/m4/
+-rwxrwxr-x 0/0           23267 2003-12-05 21:29:58 open-cobol-0.33/m4/lib-link.m4
+-rwxrwxr-x 0/0           16769 2003-12-05 21:29:58 open-cobol-0.33/m4/po.m4
+-rwxrwxr-x 0/0            3566 2003-12-05 21:29:58 open-cobol-0.33/m4/lib-ld.m4
+
+$ tar xzf open-cobol-0.33.tar.gz
+</pre>
+* Perform the '''./configure''' step:
+<pre>
+$ cd open-cobol-0.33
+$ ./configure --prefix=/mingw
+</pre>
+* Perform the '''make''' to compile it
+* Then '''make install''' to install it.
+* Test it: write a simple Hello.cob program and test it:
+<pre>
+        IDENTIFICATION DIVISION.
+        PROGRAM-ID. WIN-HELL.
+
+        PROCEDURE DIVISION.
+
+            DISPLAY "HELLO FROM MINGW!"
+            STOP RUN.
+</pre>
+* Compile and run it:
+<pre>
+$ cobc -x hello.cob
+$ ./hello
+HELLO FROM MINGW!
+</pre>
+Note that the above actually ran in MSYS. That may not always be true, depending upon whether or not the Cobol runtime invokes pdcurses or not (pdcurses will fail because the MSYS shell is arrange through a pipe, that defeats it).
+
+Next you should test the hello program from your MinGW environment:
+<pre>
+Microsoft Windows XP [Version 5.1.2600]
+(C) Copyright 1985-2001 Microsoft Corp.
+
+C:\MinGW>spath
+
+C:\MinGW>PATH=C:\MinGW\bin
+
+C:\MinGW>set COB_LIBRARY_PATH=C:\MinGW\lib
+
+C:\MinGW>cd msys*
+
+C:\MinGW\MSYS1.0>cd home
+
+C:\MinGW\MSYS1.0\home>cd snark
+
+C:\MinGW\MSYS1.0\home\snark>hello
+HELLO FROM MINGW!
+
+C:\MinGW\MSYS1.0\home\snark>
+</pre>
+Success!
+----
+Next: Installing CobCurses for MinGW (in the future-- stay tuned-- requires 0.94)
+See also: '''[[Install-MinGW-Runtime-Env|Creating your MinGW Runtime Only Environment]]'''
