@@ -1,0 +1,62 @@
+=Installing Open-Cobol in an MinGW Environment=
+The package requirements for OpenCobol are listed in the next section. This might seem like a formidable list, but once you know what is required, it is just a simple matter of applying some parameters, compiling and installing. Your computer will do most of the work.
+
+The advantage of a MinGW port of your application is obviously that you can share your Cobol applications with other Windows users. Cygwin is only practical if your end-users all have the Cygwin environment installed (a huge installation is required for Cygwin). Using the MinGW approach, allows you to ship your application with only 5 additional DLLs (ignoring GPL licensing issues). This greatly simplifies the installation of your application on the end-user machines.
+
+The guidelines presented here focus mostly on how to configure, compile and install each component. While there are links to the files that I used at the time these notes were drawn up, these links may be stale by the time you read this. New releases of software are always coming out, files move to other servers and so forth. So where I have links to specific files, I have also provided more general links to the sites themselves. This will conveniently allow you to hunt for the software you need, in the event you encountered a stale link. It is also a good idea to use newer versions anyway. So they should be attempted in preference to the older versions that I may have used.
+
+Of course, CobCurses also depends upon OpenCobol. If you succeed in getting OpenCobol installed in a MinGW environment, as of CobCurses release 0.94 and later, you can also use CobCurses there.
+==A Note About Distribution==
+The GPL licenses have requirements affecting your source code, and the distribution of binaries. The Berkeley DB has another license that you must comply with. The instructions here do not advise or document what needs to be done for compliance. You should read the licenses involved and make sure any distribution you create complies with them.
+==Requirements==
+# [[http://www.mingw.org/|MinGW itself]]
+# [[http://www.mingw.org/|MSYS]]
+# [[http://downloads.sourceforge.net/mingw/bison-2.0-MSYS.tar.gz?use_mirror=superb-east|MSYS bison]] //(Skip: See note 1 below)//
+# [[http://www.mingw.org/MinGWiki/index.php/flex|MinGW/MSYS flex]] //(Skip: See note 1 below)//
+# [[http://gmplib.org/|libgmp]]
+# [[http://sourceforge.net/projects/pdcurses|PDCurses]]
+# MSYS version of libtool //(Skip: See note 2 below)//
+# [[http://www.oracle.com/technology/software/products/berkeley-db/db/index.html|Berkeley DB (db-4.5.20.NC)]]
+# [[http://www.opencobol.org/|Open-Cobol 0.33 (Post August 2007 for CobCurses)]]
+# Optionally: CobCurses 0.94 or later
+===__//Notes://__===
+# Flex and bison are only required if you are building OpenCobol from CVS sources. Normally the lexer and parser are already "generated" in the released source packages, so these tools are not normally required.
+# Libtool is not required for OpenCobol unless perhaps you want to make some serious changes from the CVS sources. Berkeley DB also does not require it for building, but if you plan on making serious project changes, then you might need this.
+==The Goal==
+The main goal of these instructions are:
+# build a runtime MinGW environment,
+# with the minimum number of support files necessary
+# to support the running of Open-Cobol compiled programs
+# in a console window of a win32 environment.
+This is the target environment we want to build. But to get to there, we must build another MinGW/MSYS environment. In other words, we will be creating:
+# An initial MinGW/MSYS build environment to configure and compile our target MinGW binaries with
+# A final target MinGW runtime environment
+
+MSYS is a Cygwin-like shell environment that provides just enough of a POSIX environment to allow us to run the GNU autoconfig scripts (./configure) and compile and build the projects that support our final MinGW runtime environment.
+
+These instructions will build these environments as follows:
+# The MinGW/MSYS build & compile environment will be built in C:\MinGW
+# From the build environment, we will extract what we need for the runtime environment C:\MinGR
+It should be emphasized however, that your directory names can be different from the ones listed above. Simply substitute as required from the guidelines presented here.
+==Installation Directions:==
+# [[Install-MinGW|Install MinGW]]
+# [[Install-MSYS|Install MSYS]]
+# [[Install-MSYS-Icons|Manual MSYS Setup and Icon Creation]]
+# [[Install-MinGW-bison|Install Open-Cobol Prerequisite - bison]] //(Skip: See note 1 above)//
+# [[Installing-MinGW-flex|Install Open-Cobol Prerequisite - flex]] //(Skip: See note 1 above)//
+# [[Install-MinGW-libgmp|Install Open-Cobol Prerequisite - libgmp]]
+# [[Install-MinGW-pdcurses|Install Open-Cobol Prerequisite - PDCurses]]
+# [[Install-MinGW-libtool|Install Open-Cobol & BDB Prerequisite - libtool]] //(Skip: See note 2 above)//
+# [[Install-MinGW-BDB|Install Open-Cobol Prerequisite - Berkeley DB]]
+# [[Install-MinGW-Open-Cobol|Install an MinGW Open-Cobol Compiler]]
+# [[Install-MinGW-Runtime-Env|Creating a Runtime-Only MinGW Environment for end-user Applications]]
+# Installing CobCurses for MinGW (requires release 0.94 -- not yet released)
+
+----
+
+==Note:==
+No thought has gone into these instructions for generating binaries that are compatible with your client's hardware. If you plan to deploy to the world, or to users of differing CPU hardware, some adjustment to these guidelines will be required.
+
+Many configuration scripts tend to optimize for the platform they are building compiling for. For example a bleeding-edge AMD build may not be suitable for clients using Intel CPUs. In most cases, you can probably allow for this with the suitable addition of a CFLAGS gcc option added to the '''./configure''' command line.
+
+----
