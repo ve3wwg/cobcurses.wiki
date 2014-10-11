@@ -1,0 +1,17 @@
+=Change Log=
+The current release is [[ChangeLog Release 0.94|Release 0.94]].
+
+==Prior Releases==
+# [[ChangeLog Release 0.94|Release 0.94]] - September 24, 2007
+# [[ChangeLog Release 0.93|Release 0.93]] - July 27, 2007
+# [[ChangeLog Release 0.92|Release 0.92]] - May 14, 2007
+# [[ChangeLog Release 0.91|Release 0.91]] - March 5, 2007
+# [[ChangeLog Release 0.90|Release 0.90]] - February 7, 2007
+# [[ChangeLog Release 0.50|Release 0.50]] - January 19, 2007
+# [[ChangeLog Release 0.40|Release 0.40]] - January 11, 2007
+# [[ChangeLog Release 0.03|Release 0.03]] - January 7, 2007
+# [[ChangeLog Release 0.02|Release 0.02]] - January 6, 2007
+# Release 0.01 - January 5, 2007 (Initial Release)
+
+----
+Last release made is Release 0.93
