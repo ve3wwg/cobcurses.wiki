@@ -1,0 +1,31 @@
+=SORT Procedure=
+
+<pre>
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. sortprog.
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT SORT-IN
+               ASSIGN KEYBOARD
+               ORGANIZATION LINE SEQUENTIAL.
+           SELECT SORT-OUT
+               ASSIGN DISPLAY
+               ORGANIZATION LINE SEQUENTIAL.
+           SELECT SORT-WRK
+               ASSIGN "SORTWRK".
+       DATA DIVISION.
+       FILE SECTION.
+       FD SORT-IN.
+       01 IN-REC        PIC X(255).
+       FD SORT-OUT.
+       01 OUT-REC       PIC X(255).
+       SD SORT-WRK.
+       01 WRK-REC       PIC X(255).
+       PROCEDURE DIVISION.
+           SORT SORT-WRK
+               ASCENDING KEY WRK-REC
+               USING  SORT-IN
+               GIVING SORT-OUT.
+           STOP RUN.
+</pre>
