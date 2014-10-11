@@ -1,0 +1,28 @@
+==SCREENS.X==
+This is a top-level header file for any screen within the database. The copy book entry for this record is defined as follows:
+<pre>
+            10  SCN-NAME                        PIC X(16).
+            10  SCN-DESCRIPTION                 PIC X(50).
+            10  SCN-AUTHOR                      PIC X(32).
+            10  SCN-NOTES                       PIC X(50).
+            10  SCN-TITLE                       PIC X(50).
+            10  SCN-SHOW-DATE                   PIC X.
+            10  SCN-SHOW-TIME                   PIC X.
+            10  SCN-ACTION-REQUIRED             PIC X.
+            10  SCN-COLUMNS-MIN                 PIC 999.
+            10  SCN-LINES-MIN                   PIC 999.
+            10  SCN-PAIRS                       PIC 999.
+            10  SCN-WS-SECTION                  PIC X(16).
+            10  SCN-LINKAGE-SECTION             PIC X(16).
+            10  SCN-PROCEDURE-DIVISION          PIC X(16).
+</pre>
+The index is SCN-NAME, which is the name of the screen.
+
+SCN-ACTION-REQUIRED should contain a 'Y' if the screen requires an action field (this
+does not apply to 3270 mode screens).
+
+SCN-COLUMNS-MIN and SCN-LINES-MIN define the minimum requirements for screen real-estate to function correctly. As of version 0.92, this is not checked or enforced. Future versions of CobCurses will check this and display a message when the screen cannot fit.
+
+SCN-PAIRS is the number of colour pairs required to use the screen in colour mode.
+
+SCN-WS-SECTION and SCN-PROCEDURE-DIVISION are the COPY book names of the generated COBOL code. As of version 0.92, this is still ignored (sdgenerate current generates names based upon the screen (key) name). SCN-LINKAGE-SECTION is unused at the moment and should contain blanks.
