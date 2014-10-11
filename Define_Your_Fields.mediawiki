@@ -1,0 +1,9 @@
+=Define Your Input/Edit or Display Only Fields=
+This is the point where you start to define your fields to the screen designer. To enter the field definition maintenance screen, enter "Q" in the Screen Designer's action field. For a review of the screen and its operation, review "[[Defining_Fields|The Field Design and Maintenance Screen]]".
+
+Specifying the location of a screen is a nuisance. But using the Screen Designer, you can enter "P" in the action field to enter the Screen Painter from the "Field Design and Maintenance Screen". Then you can use the Screen Painter to locate your field. Press return (enter) at the point where your field is to start. This location is then updated in your field screen upon return.
+
+Be sure to use "S" to save each field definition. Field options are discussed in "[[Field_Definition_Options|Field Definition Options]]".
+
+----
+Return to [[The_Basics_of_Action_Mode_Screen|The Basics of an Action Mode Screen]]
