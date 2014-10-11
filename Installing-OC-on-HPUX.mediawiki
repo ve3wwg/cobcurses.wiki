@@ -1,0 +1,64 @@
+=Installing Open-Cobol on HPUX Using +DA2.0W Architecture (LP64 data model ):=
+
+These are not to be taken as the last word on installation of the compiler. You should always look to the [[http://sourceforge.net/projects/open-cobol/|Open-Cobol compiler]] information first. These notes are simply here to assist, especially if you are encountering problems.
+
+For non-+DA2.0W architectures, see the notes at the bottom of this page.
+==Architecture==
+If you are going to try to build 64-bit executables, you should probably verify that it can support it (if you are unsure). You can test your architecture with a small C program provided in CobCurses, by following these notes on [[HP_Architectures|HP Architectures]].
+==Assumptions:==
+# The native cc compiler was used in the examples shown here. Your mileage may vary somewhat with the use of the GNU gcc compiler. The HP compiler used was version "HP92453-01 B.11.11.02" (cc, c89 compiler).
+# The prerequisites (below) were also all compiled with the native HP cc compiler.
+
+==Open COBOL Download:==
+* [[http://www.sim-basis.de/open-cobol-0.33.tar.gz|Open-Cobol source package]]
+
+==Open COBOL Prerequisites (and Versions Tested):==
+# [[HPUX_Make_Install|GNU Make (version 3.81)]]
+# [[HPUX_Perl_Install|Perl (v5.8.3 built for PA-RISC1.1-thread-multi)]]
+# [[HPUX_M4_Install|m4 (1.4.7)]]
+# [[HPUX_Bison_Install|bison (2.3)]] (only for CVS sources)
+# [[HPUX_Flex_Install|flex (2.5.4)]] (only for CVS sources)
+# [[HPUX_Automake_Install|automake (1.10)]] (only for config changes)
+# [[HPUX_GMP_Install|libgmp (4.2.1)]]
+# [[HPUX_libtool_Install|libtool (1.5.22)]] (only for CVS sources)
+# [[HPUX_libdb_Install|Berkeley DB from Oracle Corporation (db-4.5.20.NC)]]
+# Optional: [[HPUX_ncurses|Install ncurses 5.6]] (For some reason, our HP curses did not offer any colour support, but ncurses fixed that)
+==Configuration Options and Variables==
+Some of this is subject to change. This is Open-Cobol 1.0.0 as of Nov 1, 2007.
+<pre>
+./configure \
+ --build=hppa64-hp-hpux11.11 \
+ --prefix=$HOME/local \                     (OPTIONAL)
+ --disable-static \
+ CPPFLAGS=-I$HOME/local/include \           (OPTIONAL)
+ LDFLAGS=-L$HOME/local/lib \                (OPTIONAL)
+ CPP="cc -E" \
+ CFLAGS="+DA2.0W" \
+ CC=cc
+
+</pre>
+Once you have that configured, you need to modify cobc/cobc.c. Around line 1295 you should find the following code in C function process_link() :
+<pre>
+        for (f = l; f; f = f->next) {
+                strcat (objsptr, f->object);
+                strcat (objsptr, " ");
+        }
+</pre>
+After this block of code you want to add the statement (for 64-bit HPUX only) :
+<pre>
+    strcat (objsptr, "+DA2.0W ");
+</pre>
+Then do the usual:
+<pre>
+make
+...
+make check
+...
+make install
+</pre>
+Make sure all the tests pass for the "make check" step.
+
+This should leave you with an installed Open-Cobol compiler using the HPUX "LP64 data model" (architecture +DA2.0W).
+
+----
+Next: [[HPUX_Notes|Installing CobCurses on HPUX ]]
