@@ -1,0 +1,18 @@
+=NC-CHANGE-EVENT=
+This is a paragraph name that you declare in action mode programs. Whenever a field exit occurs, the status of the field is passed back to the state machine and recorded in NC-FDESC-CHANGED(NC-FIELD-NUMBER). Often the application maintains a flag of its own, to indicate whether a record has changes and needs saving (in case the user forgets to save it). The callback is an application convenience for this purpose. Also see routines NC-RESET-CHANGE and NC-RESET-CHANGES for routines that manipulate a field’s change status.
+
+An application using this callback, should check the value NC-FIELD-NUMBER to see if the field is part of the record it is tracking changes for. Some fields, like the action field may also trigger change event callbacks, but are not significant to the record itself.
+
+If nothing needs to be done in the callback, the code may simply return.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Callback===
+The callback is initiated from the copy book COBCURSQ code as follows:
+<pre>
+        PERFORM NC-CHANGE-EVENT
+</pre>
+===Notes===
+# A well designed application can usually just check to see if the field number falls within a defined range of numbers. For example fields 1 to 17 may be the fields that are part of the record, while field 20 may be the action field.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
