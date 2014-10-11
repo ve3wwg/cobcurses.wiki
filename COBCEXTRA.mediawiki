@@ -1,0 +1,22 @@
+=The COBCEXTRA Copy Book=
+This copy book is for the data items required for the "extra features" library that comes with CobCurses.
+
+The data items declared are as follows:
+<pre>
+        01  COBCURSES-EXTRAS.
+            10  NC-EXTRA-CONFIG.
+                15  NC-SHLIB-EXTRA-FLAG     PIC X VALUE 'N'.
+                    88  NC-SHLIB-EXTRA-NI   VALUE 'N'.
+            10  FILLER.
+                15  NC-CSV-TEXT             POINTER VALUE NULL.
+                15  NC-CSV-LENGTH           PIC 9999 COMP-5 VALUE 0.
+                15  NC-CSV-DOUBLE-QUOTE-FLAG PIC X VALUE 'Y'.
+                15  NC-EXTRACT-FIELD        PIC 9999 COMP-5 VALUE 0.
+                15  NC-EXTRACT-BUFFER       POINTER VALUE NULL.
+                15  NC-EXTRACT-BUFLEN       PIC 9999 COMP-5 VALUE 0.
+            10  COBCURSES-REGISTER-COLUMN.
+                15  NC-CSV-HEADING          PIC X(64).
+                15  NC-CSV-COLUMN-NO        PIC 9999 COMP-5.
+                15  NC-CSV-COL-BUFFER       POINTER VALUE NULL.
+                15  NC-CSV-COL-BUFLEN       PIC 9999 COMP-5.
+</pre>
