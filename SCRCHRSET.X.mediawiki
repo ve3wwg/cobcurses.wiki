@@ -1,0 +1,13 @@
+=The SCRCHRSET.X Indexed Sequential File=
+This is the file that CobCurses uses to save restricted character sets for a particular field edit function.
+==Copy Book SCREEN-CS==
+<pre>
+            10  CHARSET-NAME                PIC X(8).
+            10  CHARSET-DATA                PIC X(80).
+</pre>
+==Description:==
+The CHARSET-NAME is the key for the record entry. The only data item is the character set itself CHARSET-DATA. The character set length is restricted to 80 characters maximum. Fields that require a more extensive character set should probably use a field verify procedure callback mechanism instead (via NC-VERIFY-EVENT callback).
+
+There is no length associated with the character set, as the first blank ends the set. If the blank is to be included in the character set, it must be the first character listed.
+
+An example entry might be with CHARSET-NAME set to "NUMERIC" and CHARSET-DATA set to "0123456789" with trailing blanks.
