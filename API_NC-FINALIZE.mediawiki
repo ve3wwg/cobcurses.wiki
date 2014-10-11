@@ -1,0 +1,17 @@
+=NC-FINALIZE=
+This routine should be called when the present screen is finished, and is about to return to the main calling program that has opened CobCurses. This API restores some of your session attributes that may have been customized for the present screen.
+
+For example, when a screen requires a more colour attributes than the current curses and/or terminal can offer, NC-DRAW-SCREEN reconfigures your session to run in monochrome mode. However, if NC-FINALIZE is not called when that screen completes its processing, all future screens will also be forced to use monochrome. Calling NC-FINALIZE ensures that colour capability is restored to successive screens that require fewer colour pairs.
+==Copy Book==
+[[COBCURSQ_Explained|COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-FINALIZE.
+</pre>
+===Inputs===
+None.
+===Outputs===
+None.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Routines.]]
