@@ -1,0 +1,25 @@
+=Welcome To CobCurses=
+CobCurses is a package for use with the [[http://sourceforge.net/projects/open-cobol/|Open-Cobol compiler]]. This provides the COBOL programmer the ability to program screens in Open-Cobol, without SCREENS SECTION support. Since the screen I/O operations depend heavily on a curses package (see [[http://www.wrkgrp.com/support/Curses.html|a curses primer]]), it must be compiled with a supported curses library.
+
+The current software release is [[ChangeLog Release 0.94|Release 0.94]] (very soon to be released).
+
+A more general description of the CobCurses project and overall features can be found on the [[http://cobcurses.wiki.sourceforge.net|CobCurses Home Page]].
+==Supported Curses Libraries==
+# Standard system curses (on some platforms, such as HP)
+# [[http://www.gnu.org/software/ncurses/|Ncurses]] (GNU, Linux, UNIX and Cygwin)
+==Unsupported Curses Libraries==
+# [[http://sourceforge.net/projects/pdcurses|PDCurses]] (for posix platforms)
+
+Note that eventually there are plans to use PDCurses in the future for native Windows builds.
+==Package Prerequisites:==
+# Open-Cobol support (version 0.33.0+ and must support the compiler -b option)
+# Curses library (see above)
+# Indexed Sequential File support from the Cobol compiler (Berkeley Database Library or equivalent)
+# automake (also required for Open-Cobol)
+# GNU make
+# The usual POSIX tools (like sed and a Bourne-like shell)
+==Installation==
+Visit the link [[Index|Installation and configuration]] or shortcut to the installation section of interest in the Wiki navigation column to your left.
+==User Guide==
+A general [[General_Documentation|User Guide]] is available, which covers the conventions, recommendations and theory of operation behind CobCurses.
+==Programming Information==
