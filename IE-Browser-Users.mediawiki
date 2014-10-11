@@ -1,0 +1,4 @@
+=Microsoft Internet Explorer Users=
+Some people are experiencing difficulties viewing some of the content on the SF wiki pages using Microsoft's Internet Explorer (particularly pages with tables). I don't know why this is a problem, but my only suggestion at this time is that you use an alternative browser like [[http://www.mozilla.com/en-US/|Mozilla's Firefox]].
+
+The SF wiki facilities are rather new, and they may be working on this problem. Be sure to contact them and let them know about the pages you have difficulty reading.
