@@ -1,0 +1,7 @@
+==Copy Book COBCURSP==
+This copy book is used by the main program (usually), to open and close the ncurses(3X) software support in order to perform screen I/O.
+==Where==
+Include this copy book at the tail end of your PROCEDURE DIVISION. You will need this copy book for both action more and 3270 mode programs.
+==API Index for this Copy Book:==
+* [[API_NC-OPEN|NC-OPEN]]
+* [[API_NC-CLOSE|NC-CLOSE]]
