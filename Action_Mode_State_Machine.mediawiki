@@ -1,0 +1,81 @@
+=Action Mode Field State Machine (FSM)=
+To simplify the screen’s programming requirements, CobCurses provides a “field state machine” (abbreviated as FSM within this document).
+
+'''''__3270 Mode:__''''' //Note that this section does __not__ apply to 3270 mode of operation. CobCurses provides a different state machine model for 3270 mode.//
+
+Within the provided CobCurses template program, this is invoked as follows:
+<pre>
+5000-PROCESS.
+    PERFORM NC-FIELD-STATE-MACHINE.
+</pre>
+The entire processing of the screen program occurs within this paragraph. This is possible because there is a field state array that defines what must happen at each state when a field experiences an “exit event”. Exit events then cause one of three possible “callbacks” in the form of PERFORM statements:
+# Field Event callbacks
+# Verify Event callbacks
+# Change Event callbacks
+# Mouse Event callbacks
+Within the provided sample template program, these events have their calls transferred to other paragraph names as follows:
+<pre>
+NC-VERIFY-EVENT.
+    PERFORM 7200-VERIFY-EVENT.
+    EXIT.
+
+NC-CHANGE-EVENT.
+    PERFORM 7100-CHANGE-EVENT.
+    EXIT.
+
+NC-FIELD-EVENT.
+    PERFORM 7500-FIELD-EVENT.
+    EXIT.
+
+NC-MOUSE-EVENT.
+    PERFORM 7900-HANDLE-MOUSE-EVENT.
+    EXIT.
+</pre>
+==Field Events==
+Field Event callbacks occur when an exit occurs from a field. This happens regardless of whether the field expects a verify event with the verify procedure option or not. The template program uses this event to further breakout “action field events” by use of the following code:
+<pre>
+7500-FIELD-EVENT.
+    IF NC-FIELD-NUMBER = FNO-ACTION
+        PERFORM 7000-ACTION-EVENT
+    END-IF
+    EXIT.
+</pre>
+In this example, we have created an “Action Event” by performing 7000-ACTION-EVENT every time a field event involves the Action field (FNO-ACTION). Within the action event code, the control is then subdivided by function: Save, Exit, New, Delete etc.
+
+Field events can also test for special cases where you need to intervene during special state changes. For example, a primary key input field may have very stringent input validation requirements when a New action has invoked that field. But during a Find operation, you may need to relax those requirements to allow the cursor up and down keys to exit the field with blank values, allowing an indexed file lookup.
+==Verify Event Callbacks==
+These are only invoked after a field exit has occurred on a field that has the “verify procedure” option set to Y. If the CobCurses value NC-FIELD-VERIFIED is not set to ‘Y’ upon the verify procedure's callback’s return, CobCurses will re-enter the field where the exit came from. This forces the user to remain there until the input data has been found acceptable by your verification routine.
+
+The exception to this is when a different “exit event” happens, such as an “escape exit”. Your defined field state array will determine what will happen when these types of exit events occur.
+
+==Change Events==
+Sometimes it is easier to program a screen to intercept an event than to keep testing individual fields, or ranges of fields for changes in values. The greatest danger is leaving a test out. If the advice about numbering your fields and states is followed as outlined earlier, then a change event can easily test to see if any field values have changed (as opposed to display or search fields):
+<pre>
+01  RECORD-STATE.
+    10  RCD-DEFINED                 PIC
+        88  NO-RECORD               VALUE 'N'.
+        88  DEFINED-RECORD          VALUE 'Y'.
+    10  RCD-NEW                     PIC X.
+        88  OLD-RECORD              VALUE 'N'.
+        88  NEW-RECORD              VALUE 'Y'.
+    10  RCD-CHANGES                 PIC X.
+        88  NO-CHANGES              VALUE 'N'.
+        88  UNSAVED-CHANGES         VALUE 'Y'.
+    ...
+7100-CHANGE-EVENT.
+    IF NC-FIELD-NUMBER < FNO-ACTION
+    AND NC-FSEQ-STATE NOT = FSEQ-FIND
+        SET UNSAVED-CHANGES TO TRUE
+    END-IF.
+    EXIT.
+</pre>
+The above is a segment taken from the template screen program. Whenever a change event occurs that involves a field less than the action field, and is not currently involved in a search (in state FSEQ-FIND), then a field’s value has been changed, and should be saved by the user. Here the program sets an 88 level value TRUE to note the event.
+
+==Mouse Events==
+If mouse support is compiled into CobCurses (see --enable-mouse in [[Configuraton_Options|Configuration]]), and your curses(3X) library supports the mouse, then it is possible for mouse events to be generated. Mouse events are generally used with CobCurses to move the focus into another field for editing. So reaction to the mouse is often conditional upon the state of the screen.
+
+The mouse event callback only occurs while CobCurses is editing input in a field (otherwise mouse events will queue up to a limited extent). A mouse event is actually a //special exit event// from an input field routine. Additional information about the mouse event is located in the description of [[NC-MOUSE-DATA]].
+
+----
+
+'''Next:''' [[Defining_Field_Events|Defining Field State Events]]
