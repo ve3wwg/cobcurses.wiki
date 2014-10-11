@@ -1,0 +1,37 @@
+=Indexed Files for CobCurses=^
+CobCurses currently uses five indexed sequential files to store information about screens and fields. They are listed below. Click on the File Name link, to examine more detailed inform$
+{|
+! File Name
+! Copy Book
+! Description
+|-
+| [[SCREENS.X]] 
+| SCREEN-01 
+| Screen's top-level header record     
+|-
+| [[SCRFDEF.X]] 
+| SCREEN-FD 
+| Screen's field definitions     
+|-
+| [[SCRNBG.X]] 
+| SCREEN-BG 
+| Screen background text segments     
+|-
+| [[SCRFSTA.X]] 
+| SCREEN-FS 
+| Field state definitions 
+|-
+| [[SCRCHRSET.X]] 
+| SCREEN-CS 
+| Field edit character sets     
+|-
+| [[MENUS.X]] 
+| MENURECD 
+| Menu definitions 
+|-
+| [[ITEMS.X]] 
+| ITEMRECD 
+| Item definitions     
+|}
+==File TEMPLATE.X==^M
+This file is provided for use with the example program, which is supplied with CobCurses. [[TEMPLATE.X|Visit this link]], for more details about file [[TEMPLATE.X]].
