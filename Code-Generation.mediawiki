@@ -1,0 +1,10 @@
+=Code Generation Screen=
+The code generation screen is arrived at by entering 'G' in the action field of the main screen design screen.
+
+This screen allows you to interactively override the file names to be used for the generated code. You may also override which files are actually generated (the screen image file is by default disabled). The screen looks something like this:
+[[image:Generate_Screen.PNG]]
+The configured file names for the WORKING-STORAGE Section and PROCEDURE DIVISION are presented initially on the screen. The user is free to change them by visiting the field by field number. By default the Screen Image file is suppressed. Change this by setting field 6 to Y.
+
+To generate the file(s), enter 'G' in the action field and press RETURN. Otherwise 'E' will exit, like all other screens.
+----
+'''Next:''' [[3270_Mode_Forms|3270 Mode Forms and Operation]]
