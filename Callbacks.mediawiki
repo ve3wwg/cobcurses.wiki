@@ -1,0 +1,48 @@
+=CobCurses Callbacks (COBCURSQ)=
+Callbacks are implemented in CobCurses for copy book COBCURSQ as PERFORM statements. For example, when a field requires a NC-VERIFY-EVENT callback, the copy book code in COBCURSQ invokes the following statement:
+<pre>
+    PERFORM NC-VERIFY-EVENT.
+</pre>
+These callbacks original from different sources. Some originate from the NC-GET-TEXT call, while others originate from the NC-FIELD-STATE-MACHINE call.
+==NC-STATE-CHANGE-EVENT==
+This callback is implemented in CobCurses releases 0.95 and later. The source of this callback is from a call to NC-FIELD-STATE-MACHINE. Consequently, you will not get this event if you call NC-GET-TEXT directly without using the action mode state machine.
+
+The purpose of this callback is to allow the application to alter the state of certain screen items, prior to invoking NC-GET-TEXT. For example, you may want to make some fields editable or readonly, depending upon whether or not you have a current record. An application may also want to grey out (disable) or enable certain menu items depending upon the current screen state.
+
+The value of NC-FSEQ-STATE represents the current state that was just entered. The value NC-FSEQ-LAST represents the last state that the machine was in (this will be ZERO when the state machine has just started). The value of NC-FSEQ-NEXT is ZERO at this point, since the next state won't be chosen until after NC-GET-TEXT returns from its call. The value of NC-FIELD-NUMBER has been established as a result of choosing the current state and can be relied upon by the application in the callback.
+
+It is possible within this callback to alter the next state by changing the value of NC-FSEQ-STATE (none of the other above mentioned variables should be modified). Upon return from the callback, the state machine will re-establish the correct value for NC-FIELD-NUMBER, based upon the current value of NC-FSEQ-STATE (modified or not).
+==NC-VERIFY-EVENT==
+This callback is issued from NC-GET-TEXT, which is invoked by NC-FIELD-STATE-MACHINE. This event only occurs for fields that have been defined as requiring a verify event (in the screen designer record for the field).
+
+If no action is taken, the NC-FIELD-STATE-MACHINE will re-invoke NC-GET-TEXT for the same field (locking the user into the same input field).
+
+To mark the field as "verified", you must perform the following:
+<pre>
+    MOVE 'Y' TO NC-FIELD-VERIFIED
+</pre>
+See also the information [[API_NC-VERIFY-EVENT|here about NC-VERIFY-EVENT]].
+==NC-MOUSE-EVENT==
+This event is issued by NC-GET-TEXT, which is also invoked by NC-FIELD-STATE-MACHINE. This event is issued when CobCurses has received a mouse event.
+
+Prior to issuing the callback, CobCurses tries to determine the field number that the mouse event relates to (mouse click). If a successful field match was made, this value is available as NC-FIELD-SEARCH. This allows the application to move to that field for editing, if editing of a current record is permitted by the screen at that point in time.
+
+When no match to a field can be determined the value of NC-FIELD-SEARCH will be ZERO.
+
+Other mouse information is available in the global area in NC-MOUSE-DATA (copy book COBCURSG) and [[API_NC-MOUSE-EVENT|here for NC-MOUSE-EVENT]].
+==NC-FIELD-EVENT==
+This is a very general event that occurs when the user has exited a field (this event is exclusive to mouse events). Normally this occurs when the user has pressed the Return key, but can also happen when the cursor up/down or tab keys have been used. This event is normally used to react to action field values or handle special cases. It is possible to change the next state of the FSM (field state machine) by modifying the chosen value found in NC-FSEQ-NEXT.
+
+More information can be found [[API_NC-FIELD-EVENT|here about NC-FIELD-EVENT]].
+==NC-CHANGE-EVENT==
+This event is issued by NC-GET-TEXT, which is invoked by NC-FIELD-STATE-MACHINE. This event is issued when the contents of the field has changed from its original value. The purpose of this callback is to allow the application to register the fact that there are unsaved changes. This is an application courtesy callback, and no action is required.
+More information about this callback is found [[API_NC-CHANGE-EVENT|here for NC-CHANGE-EVENT]].
+==Callback Squencing==
+Callbacks occur in the following sequence:
+* NC-STATE-CHANGE-EVENT (only if NC-FIELD-STATE-MACHINE was invoked)
+* NC-VERIFY-EVENT (depending upon field definition)
+* NC-MOUSE-EVENT (only when a mouse event has occurred)
+* NC-FIELD-EVENT (a field exit event occurred, but not a mouse event)
+* NC-CHANGE-EVENT (when the field's value has changed)
+
+----
