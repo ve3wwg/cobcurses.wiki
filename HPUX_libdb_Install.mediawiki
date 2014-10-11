@@ -1,0 +1,76 @@
+=Installing Berkely DB on HPUX-11 for Open-Cobol:=
+
+Installing this package was rather unusual and tricky (but your mileage may vary). See the configuration step below, for the details.
+
+The first thing you need to do is to change to the build_unix subdirectory:
+
+<pre>
+$ cd build_unix
+</pre>
+== ==
+==Configuration Problem:==
+
+Note: This problem does not apply to those using gcc, and probably not to those using new HP C compiler toolsets.
+
+The problem that I had was that the supplied '''dist/configure''' script adds C compiler option '''-mt''' to the '''CPPFLAGS''' variable. We were are using HPUX-11.11, but our old cc compiler did not understand this '''-mt''' option. This caused the configure script to fail at a number of places. It finally gave up the ghost when the configuration test for data type '''off_t''' failed.
+
+To correct this, edit the '''dist/configure''' file. Search for the option '''-mt''', as it will only show up in one place (in this package version anyway). I found it at line number 4829 :
+<pre>
+else
+        case "$host_os" in
+        hpux11.0*)      ;;
+        hpux11*)        '''CPPFLAGS="$CPPFLAGS -mt"''';;
+        esac
+
+</pre>
+Comment out the original "hpux11*" case, and add another null case in its place:
+<pre>
+else
+        case "$host_os" in
+        hpux11.0*)      ;;
+        hpux11*)        ;;
+#       hpux11*)        CPPFLAGS="$CPPFLAGS -mt";;
+        esac
+</pre>
+Now we are ready to run the ../dist/configure script from the build_unix subdirectory.
+==Running ../dist/configure :==
+
+I found it convenient to put all the options into a script (named cfg) to allow me to repeatedly re-run the configuration script, until it was correct. You might wish to do the same.
+
+In any case, these are the options I used:
+<pre>
+CPPFLAGS="-I$HOME/local/include +DA2.0W"
+LDFLAGS="-L$HOME/local/lib"
+LPATH=/usr/lib/pa20_64
+
+export CPPFLAGS
+export LDFLAGS
+export LPATH
+
+../dist/configure           \
+  --prefix="$HOME/local"    \
+  --disable-cryptography    \
+  --disable-replication     \
+
+</pre>
+If you eventually hit an error like this:
+<pre>
+...
+ld: Mismatched ABI (not an ELF file) for -lpthread
+Fatal error.
+make: '''* [libdb-4.5.la] Error 1
+$
+</pre>
+then this indicates that you either didn't define LPATH, or it wasn't exported. Unfortunately, it is required here.
+==Repairing ./libtool Script :==
+
+The configuration process creates a script '''build_unix/libtool''' that needs a small patch, in order to build a 64-bit version of this package. At line 2299 (in db-4.5.20.NC/build_unix/libtool), add the two lines below, to cause libtool to use the +DD64 compiler option for the 64-bit shared library builds:
+<pre>
+compile_command="$compile_command +DA2.0W"
+finalize_command="$finalize_command +DA2.0W"
+</pre>
+Note that this file (build_unix/libtool) gets overwritten with each configure script run. So it may be necessary to re-edit this script later, if you have reconfigured. If you get to the point where the make complains about a mixed 32/64 bit link, then chances are you forgot to re-edit this correction.
+<pre>
+$ make
+...
+</pre>
