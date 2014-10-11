@@ -1,0 +1,70 @@
+=Change Log for Release 0.95=
+//As of October 30, 2007//
+==Status==
+//This release is currently under development.//
+There are two main changes/enhancements planned for this release:
+# Virtualized terminal support (internal mostly)
+# Popup Menu support
+The '''''virtualized terminal support''''' will allow the application developer to save attribute and colour constants in files without the fear of them being different values when transp
+orted to a different platform (like the underline attribute constant on Linux using ncurses, vs on HPUX using its standard curses library). '''''This will allow you to save user preferenc
+es''''', for example. In the future, this may also allow the development of other terminal interfaces for use with the same application code, without changes. However, see the notes at th
+e bottom for possible future design changes.
+The '''''Popup Menu support''''' was __originally__ going to require the curses menu library (and C include file menu.h). Since PDCurses does not implement this, this is a slight problem 
+for MinGW and other platforms without a menu library. '''''As of Oct 16th, CobCurses does include its own menu library replacement''''', allowing it to be completely independent of your p
+latform's support/lack-of support for menus. This will also help when using ncurses, since I found that the page up/down support in the menu library seemed to be busted (ncurses-5.5).
+The '''''Popup Menu support includes development screens in sdesign''''', to allow you to define your menus, and their menu items. These menus can be associated with any type of field, bu
+t they probably only make sense with text or coded fields. In an action field, when pressing return with no data (blank) given, a popup menu of actions will be presented. Using the keyboa
+rd or cursor keys (or pattern matched text), you will be able to select your choice. This level of '''''support will be covered by the code generator (sdgenerate)''''', in generated code.
+ Since these menus are part of the code, they are completely independent of the CobCurses database, making your compiled COBOL programs completely portable.
+This release will only support simple single column menus (a 2-dimensional menu is possible, but untested).
+==Enhancements==
+* Virtualizing the access to curses from within the code. This isolation will permit other windowing systems to be used in the future. The main push however, is to use internal CobCurses 
+codes for //colours, attributes, special characters// etc. This will help to eliminate platform specific values, allowing the storing of attributes and colours in user files without fear 
+of code changes.
+* Copy books BKU-RECD, COBCURSG, and SCREEN-BG were changed to reduce the attribute data type PIC 9(18) to 9(9) for the new virtualized interface.
+* Copy books MENURECD and ITEMRECD added for menu support.
+* The mouse interface is now virtualized in the terminal interface.
+* The virtualized terminal interface now allows multiple windowing types to be supported at the same time (conceivably curses and native win32 GUI support should be possible depending upo
+n how the program is started, for example).
+* Added NC-STATE-CHANGE-EVENT callback to the paragraph NC-FIELD-STATE-MACHINE. This permits the application to modify the readonly state of fields, and to change the menu selectability o
+f menu items depending upon the current application state (for example, to disable (grey out) the Save option when there is no record to save).
+* The main screen of sdesign now has a "Strip Character". This allows the background screen to be painted with underscores (or a character of your choice), and stripped before generating 
+WORKING-STORAGE constants. If the strip character is set to blank, then this feature is not used and nothing is stripped from the saved screen image.
+* Added environment variable '''COBCURSES_TRACE'''="some_filename" to cause CobCurses to trace internal events and state changes to this trace file. This is especially helpful when trying
+ to debug tricky state & field problems within a screen.
+* Environment variable '''COBCURSES_TRACE_LEVEL''' allows the user to adjust the level of trace detail to log. By default level 5 and higher events are logged. System and internal events 
+are logged at levels 0 through 4.
+* The field state machine automatically logs messages at level 5 in the trace file to help the debugging of screens in action mode.
+* The COBOL programmer can now '''CALL "NC_TRACE_MSG" USING "MSG "''' to log information to the trace log from the application. The message string must end with at least two blanks to mar
+k the end of the string.
+* Dynamic menu support has been added. This allows a menu to gain menu items based upon what a COBOL module returns dynamically (for example codes can be returned from an indexed sequenti
+al file dynamically).
+* Dynamic menus were added for Screen names, Field Numbers, State numbers, Character set names, Menu names.
+* The '''F1''' (unshifted) key now pops up the menu, if there is one in Action Mode (this is in addition to '''^O'''). The F1 key is more suitable for less sophisticated users of the scre
+en.
+* Action mode now supports Function Keys. When a function key is pressed, editing of the current field is suspended (but not restored to original values) and a callback is made to '''NC-F
+KEY-EVENT'''. Upon return from this event callback, editing will resume in the current field unless the state and condition '''NC-FIELD-EXIT-FKEY''' has been cleared (but this might fail 
+due to verify callbacks).
+* Because dynamic menus are now supported in Action mode, it is no longer necessary to create "browseable fields" in a screen (though you may still like to have them). Browseable fields a
+re rather complicated to implement as a rule, and menus are much simpler and friendlier to code since screen designer does all the work.
+* In addition to menu and item screen definition screens, Screen Designer now also has a "Menu References" screen. This allows the programmer to specify menus that he would like generatedin his WORKING-STORAGE SECTION. Normally only those menus that are referenced by fields are generated. However, it is possible for a program to show a menu that is completely separate from the FSM.
+* Paragraphs NC-SUSPEND and NC-RESUME were added to copy book COBCURSQ so that a COBOL application can temporarily suspend the curses screen and invoke another command (via the COBOL CALL "SYSTEM" interface). The NC-RESUME call restores the terminal settings and the screen that was displayed at the time of the suspend call.
+* A utility '''sdmenu''' was added to allow testing of COBOL dynamic menu modules (cobcurses_menu_sd_screens.cob is a simple example that does not use a context).
+==Changes==
+* Major internal code changes to accomodate the virtualized terminal interface (terminal.h, terminal.c, term_curses.c).
+* Major code cleanup of several lib/*.c modules: eliminated all use of GET_PARM()/PUT_PARM() macros, as all COBOL to C interface routines now expect properly aligned arguments. The exposed COBOL interfaces shields the user from having to worry about this. Copy book COBCURSG/L now have SYNCHRONIZED clause in all places where it is needed.
+* The NULLEVENTS copy book now includes a null NC-STATE-CHANGE-EVENT and NC-FKEY-EVENT paragraphs.
+* The template program and the 3270test example programs were converted to free format COBOL and cleaned up. Additional documentation was added in the form of comments.
+* Removed test/login.cob, since this no longer represents a good example of how to use CobCurses. This program was developed before CobCurses' sdesign program could generate field definitions.
+==Fixes==
+* Corrected a number of mouse related issues, including the correct initial mouse mask setting by NC-INIT.
+* Corrected routine NC-PUT-ERROR-OVERRIDE to use error colour and attributes (was internally calling the wrong routine).
+* The main screen of the sdesign utility would blow up on a file already open error. Module sd002010.cob was corrected to re-open the files in the correct point in the program (not when the files remained opened).
+* Global configuration values NC-MAX-FIELDS, NC-MAX-STATES and NC-MAX-SCRSEGS have been added to the configuration section within copy book COBCURSG, to define what the maximum array subscript is for field, field state and background screen segment array definitions. This will make it easier to increase the array sizes in the future (or customized by the user at install time).
+* In most screens, it was possible to enter a bad state or an incorrect field for the given state of the screen because the value of NC-FIELD-SEARCH was not well screened. This has been corrected, if the user correctly specifies the status of the field as an "Action Edit" field. This gets populated at screen initialization time in the NC-FDESC array, so that NC-GET-TEXT can set the flag upon exit from the field. See the program test/template_screen.cob in paragraph 5900-ACTION-EDIT for an example of how the value NC-FIELD-EDIT-TARGET is used.
+* The Field State Maintenance screen now displays the correct field name to the right of the state number fields. Previously, this would only be correct when state = field number. However, for additional states, it was looking up fields based upon the state number, which is incorrect.
+* Corrected the copy book source files to use the correct free form comment convention. The format is also compatible with non-free format for those wishing to compile that way.
+* The code generator was corrected to produce the correct free format "compatible" comments in the generated code.
+==__Notes:__==
+# While the terminal interface has been virtualized, there are still "warty" issues outstanding. Assigning and manipulating colour pairs is a pain, when the pair resource pool is restricted to 64. This requires careful application planning and conflict management. Additionally, dealing with attributes separately from the colour pairs is also a nuisance. A future release is likely to change from the use of separate colour pairs and attribute data types to a new virtualized "TDC" -- a "Terminal Drawing Context". Concepts borrowed from X-Windows will be applied allowing some contexts (colour pairs) to be automatically shared if the colours chosen are in common. The sharing will be done behind the scenes, freeing the application from having to worry about which colour pair association to use. Instead the application will only need a TDC and specify the colours and attributes it wants. Where private (non-sharable) contexts are needed, this will be possible. This will further enable the possibility of other windowing systems in place of curses (like X-Windows).
+
