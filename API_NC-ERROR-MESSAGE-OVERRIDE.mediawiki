@@ -1,0 +1,31 @@
+=NC-ERROR-MESSAGE-OVERRIDE=
+Like [[API_NC-ERROR-MESSAGE|NC-ERROR-MESSAGE]], this routine writes the message to the status line, in alert colours, overriding the first field help information that is normally displayed when the focus moves to a field.
+
+Normally only the values NC-MSG-TEXT and NC-MSG-LENGTH are supplied by the caller, since the value of NC-ALERT-MSG-PAIR is established during initialization.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-ERROR-MESSAGE-OVERRIDE
+</pre>
+===Inputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-CONFIGURATION.
+            20  NC-ALERT-MSG-PAIR       PIC 999 COMP-5 VALUE 0.
+        10  NC-INFO-MESSAGES.
+            20  NC-MSG-TEXT             POINTER VALUE NULL.
+            20  NC-MSG-LENGTH           PIC 9999 COMP-5 VALUE 0.
+</pre>
+===Outputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-INFO-MESSAGES.
+            20  NC-MSG-PAUSE            PIC X VALUE 'N'.
+        10  NC-FIELD-WAIVE-INFO         PIC X VALUE 'N'.
+</pre>
+The value of NC-MSG-PAUSE will be 'N', and NC-FIELD-WAIVE-INFO will be 'Y' upon
+return.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
