@@ -1,0 +1,70 @@
+=NC-GET-MOUSE-EVENT=
+This routine allows your application to obtain queued mouse event data.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-GET-MOUSE-EVENT
+</pre>
+===Inputs===
+None.
+===Outputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-MOUSE-DATA.
+            20  NC-MOUSE-ID             PIC 9999 COMP-5.
+            20  NC-MOUSE-X              PIC 9999 COMP-5.
+            20  NC-MOUSE-Y              PIC 9999 COMP-5.
+            20  NC-MOUSE-Z              PIC 9999 COMP-5.
+            20  NC-BUTTON-1.
+                25  NC-B1-PRESSED-FLG   PIC X.
+                    88  NC-B1-PRESSED   VALUE 'Y'.
+                25  NC-B1-RELEASED-FLG  PIC X.
+                    88  NC-B1-RELEASED  VALUE 'Y'.
+                25  NC-B1-CLICKED-FLG   PIC X.
+                    88  NC-B1-CLICKED   VALUE 'Y'.
+                25  NC-B1-D-CLICKED-FLG PIC X.
+                    88  NC-B1-D-CLICKED VALUE 'Y'.
+                25  NC-B1-T-CLICKED-FLG PIC X.
+                    88  NC-B1-T-CLICKED VALUE 'Y'.
+            20  NC-BUTTON-2.
+                25  NC-B2-PRESSED-FLG   PIC X.
+                    88  NC-B2-PRESSED   VALUE 'Y'.
+                25  NC-B2-RELEASED-FLG  PIC X.
+                    88  NC-B2-RELEASED  VALUE 'Y'.
+                25  NC-B2-CLICKED-FLG   PIC X.
+                    88  NC-B2-CLICKED   VALUE 'Y'.
+                25  NC-B2-D-CLICKED-FLG PIC X.
+                    88  NC-B2-D-CLICKED VALUE 'Y'.
+                25  NC-B2-T-CLICKED-FLG PIC X.
+                    88  NC-B2-T-CLICKED VALUE 'Y'.
+            20  NC-BUTTON-3.
+                25  NC-B3-PRESSED-FLG   PIC X.
+                    88  NC-B3-PRESSED   VALUE 'Y'.
+                25  NC-B3-RELEASED-FLG  PIC X.
+                    88  NC-B3-RELEASED  VALUE 'Y'.
+                25  NC-B3-CLICKED-FLG   PIC X.
+                    88  NC-B3-CLICKED   VALUE 'Y'.
+                25  NC-B3-D-CLICKED-FLG PIC X.
+                    88  NC-B3-D-CLICKED VALUE 'Y'.
+                25  NC-B3-T-CLICKED-FLG PIC X.
+                    88  NC-B3-T-CLICKED VALUE 'Y'.
+</pre>
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|-
+| NC-RET-FAIL 
+| Failed 
+|-
+| NC-RET-NSUPPORT 
+| Not supported (no mouse support) 
+|}
+===Notes===
+Mouse support must be compiled into CobCurses and the underlying curses(3X) library must also support the mouse (usually ncurses).
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
