@@ -1,0 +1,42 @@
+=COBCURSEX-ASSOC-FETCH=
+This routine allows the application to retrieve the data that was associated with a key (and instance). The last argument OUT-ASSOC-DATA specifies where the output buffer is and what its maximum length is.
+==Copy Book==
+None.
+===Call===
+<pre>
+    CALL "COBCURSEX-ASSOC-FETCH"
+      USING
+        IN-INSTANCE,
+        IN-ASSOC-KEY,
+        IN-ASSOC-DATA,
+        OUT-DATA-LENGTH.
+
+</pre>
+===Inputs===
+<pre>
+77  IN-INSTANCE                 PIC 9(9).
+01  IN-ASSOC-KEY.
+    05  IN-KEY-POINTER          POINTER.
+    05  IN-KEY-LENGTH           PIC 9999.
+01  IN-ASSOC-DATA.
+    05  IN-DATA-POINTER         POINTER.
+    05  IN-DATA-LENGTH          PIC 9999.
+</pre>
+===Outputs===
+<pre>
+77  OUT-DATA-LENGTH             PIC 9999.
+</pre>
+Data content is returned in the buffer pointed to by IN-DATA-POINTER.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Key was found, and data content was returned 
+|-
+| NC-RET-NOTFOUND 
+| Instance or key was not found and no data was returned 
+|}
+
+----
+Return to the [[Associative_Arrays|Associative Array API]].
