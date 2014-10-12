@@ -1,0 +1,102 @@
+=COBCURSES-INIT-PATHNAME=
+This routine allows your COBOL program to perform environment variable substitutions
+on file names, prior to opening the file. Unlike [[API_NC-EDIT-PATHNAME|NC-EDIT-PATHNAME]] (which is depreciated), this routine is CALLed directly by your program and requires no copy books to be included.
+
+This routine was developed to make it easier for COBOL programs to have their Indexed Sequential Files in a location that depends upon the program's environment. The Screen Designer is an example of a program with such a requirement, since by default it locates its files by consulting the following environment variables:
+* COBCURSES_TOPDIR
+* COBCURSES_DATADIR
+When they are not defined, the CobCurses library assumes some defaults. See the section about [[Environment_Variables|Environment Variables]] for more details.
+
+COBCURSES-INIT-PATHNAME looks for strings of the form ${VARNAME}. VARNAME is then looked up in the list of exported environment variables, and if defined, its value is substituted in its place (if not defined, a null string is supplied in its place). The routine scans your pathname until no further occurrences are found. This recursive replacement allows indirection. For example, the Screen Designer defines one file name as:
+<pre>
+    VALUE "${COBCURSES_DATADIR}/SCREENS.X"
+</pre>
+But if the environment variable COBCURSES_DATADIR is defined as "${COBCURSES_TOPDIR}/data" (as it is by default), then this allows COBCURSES_TOPDIR to be changed without changing the definition of COBCURSES_DATADIR.
+
+Upon return the pathname that was passed is modified to include any substitutions, if there were any. Check the RETURN-CODE to see if there was any possible truncation.
+
+Note that COBCURSES-INIT-PATHNAME ignores strings of the form "$HOME/whatever". It insists upon the curly braces to avoid problems with file names that might contain dollar signs within them.
+==Call==
+<pre>
+    MOVE LENGTH OF WS-MY-PATHNAME
+        TO WS-MY-PATHNAME-LENGTH.
+    CALL "COBCURSES-INIT-PATHNAME" USING
+        WS-MY-PATHNAME,
+        WS-MY-PATHNAME-LENGTH.
+
+</pre>
+==Inputs==
+<pre>
+    77  WS-MY-PATHNAME                  PIC X(256)
+        VALUE "${HOME}/MY-DATA/CUSTOMERS.X".
+    77  WS-MY-PATHNAME-LENGTH           PIC 9999.
+</pre>
+===Outputs===
+<pre>
+    77  WS-MY-PATHNAME                  PIC X(256).
+</pre>
+The value of the passed pathname buffer (argument 1) is modified to include the new pathname with the substitutions performed.
+===Omitted Arguments===
+The pathname length argument (WS-MY-PATHNAME-LENGTH) can be omitted. When omitted, the length provided by a former call will be used. If there was no former length given, then NC-RET-BADPARM will be returned.
+
+Omitting the length parameter is convenient if you are initializing several pathnames in sequence, and they all have the same length:
+<pre>
+    CALL "COBCURSES-INIT-PATHNAME" USING
+        WS-CUSTOMER-FILE-NAME,
+        WS-PATHNAME-LENGTH.
+    CALL "COBCURSES-INIT-PATHNAME" USING
+        WS-SUPPLIER-FILE-NAME, OMITTED.
+    ...
+</pre>
+===Return Codes===
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|-
+| NC-RET-TRUNCATED 
+| Result was larger than the buffer permitted 
+|-
+| NC-RET-BADPARM 
+| An essential argument was not supplied or was incorrect, or the omitted length has no former value to assume 
+|}
+===Notes===
+# You must use the ${VARNAME} curly bracket syntax to invoke subsitutions.
+# No prior initialization is required to make this call.
+# The length parameter could be omitted as of Release 0.94.
+
+----
+==Example:==
+In the INPUT-OUTPUT SECTION, define the file something like this (note reference to SOME-FILE-NAME):
+<pre>
+    SELECT SOME-FILE
+        ASSIGN TO SOME-FILE-NAME
+        ORGANIZATION IS INDEXED
+        ACCESS IS RANDOM
+        RECORD KEY IS ...
+</pre>
+In the WORKING-STORAGE SECTION somewhere:
+<pre>
+   77  WS-BUFFER-LENGTH            PIC 9999.
+   77  WS-SOME-FILE-NAME           PIC X(256)
+       VALUE "${MY_DATA_DIR}/SOMEFILE.X".
+</pre>
+Prior to opening the file, perform the following:
+<pre>
+    MOVE LENGTH OF WS-SOME-FILE-NAME
+        TO WS-BUFFER-LENGTH.
+    CALL "COBCURSES-INIT-PATHNAME" USING
+        WS-SOME-FILE-NAME,
+        WS-BUFFER-LENGTH.
+    OPEN OUTPUT SOME-FILE.
+
+</pre>
+Make sure that your environment variables referenced are defined and ''__exported__'', prior to your program run:
+<pre>
+$ MY_DATA_DIR="$HOME/invoicing"
+$ export MY_DATA_DIR
+</pre>
+----
+Return to [[Miscellaneous API Routines]]
