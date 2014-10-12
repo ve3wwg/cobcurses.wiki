@@ -1,0 +1,24 @@
+=Copy Book 3270=
+This copy book is used by every 3270-mode screen program in its procedure division. Be sure to also include the copy book COBCURSP. The routines included in COBC3270 are listed in the following chart:
+{|
+! Paragraph Name 
+! Status 
+! Description 
+|-
+| [[API_NC-INIT-3270|NC-INIT-3270]] 
+|   
+| Initializes the restricted character set array, field definitions array, screen segments arrays and field state arrays to default values. Puts CobCurses into 3270 mode of operation. 
+|-
+| [[API_NC-3270-STATE-MACHINE|NC-3270-STATE-MACHINE]] 
+|   
+| Performs the function of allowing the user to input, edit and navigate the 3270 mode form. Control returns when the user presses ENTER or a PF key. 
+|-
+| [[API_NC-3270-VERIFY-FIELD|NC-3270-VERIFY-FIELD]] 
+|   
+| Allows the application to validate the contents of a specific field after NC-3270-STATE machine has returned control to the caller. 
+|}
+
+In the table above, paragraphs with status listed as “internal” should not be used at all in applications. These paragraphs may change in functionality or disappear in future versions of CobCurses.
+
+----
+[[Programmers_Guide | Return to the Programmer's Guide]]
