@@ -1,0 +1,44 @@
+=COBCURSES-ECVT-COMP-2=
+This routine provides COBOL with access to the C programmer's routine [[http:''www.opengroup.org/onlinepubs/009695399/functions/ecvt.html|ecvt(3)]]. An input COMP-2 floating point is converted to a string of digits with an implied decimal point to the left of the first digit. The exponent is returned in another argument. See also [[COBCURSES-ECVT-COMP-1]] for COMP-1 data types.
+===Call===
+<pre>
+    CALL "COBCURSES-ECVT-COMP-2"
+      USING
+        WS-COMP-2-ITEM,
+        WS-BUFFER,
+        WS-BUFFER-LENGTH,        (Can be omitted)
+        WS-EXPONENT.             (Can be omitted)
+</pre>
+===Omitted Parameters===
+Some parameters can be omitted in this call:
+* When WS-BUFFER-LENGTH is omitted, the last buffer length specified in a former CALL is used (NC-RET-BADPARM is returned if there was no former buffer length specified).
+* When WS-EXPONENT is omitted, no value for the exponent is returned.
+===Inputs===
+<pre>
+    01  WS-COMP-2-ITEM             COMP-2.
+    01  WS-BUFFER-LENGTH           PIC 99.
+</pre>
+* Value WS-COMP-2-ITEM is the value to be converted.
+* WS-BUFFER-LENGTH indicates the maximum length of the buffer in bytes.
+===Outputs===
+<pre>
+    01  WS-BUFFER                  PIC X(20).
+    01  WS-EXPONENT                PC S999.
+</pre>
+* WS-BUFFER is the receiving buffer for the digits in the mantissa.
+* WS-EXPONENT receives the value of the exponent. The decimal point is implied to the left of the first mantissa digit returned in the buffer.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Key was found, and entry was deleted 
+|-
+| NC-RET-BADPARAM 
+| Invalid argument or mandatory argument has been omitted 
+|}
+===Notes===
+# Introduced in release 0.94.
+
+----
+Return to the [[Miscellaneous API Routines]].
