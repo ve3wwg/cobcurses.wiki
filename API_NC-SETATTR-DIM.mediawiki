@@ -1,0 +1,35 @@
+=NC-SETATTR-DIM=
+This is a convenience routine that merely calls NC-SET-ATTRIBUTE after moving the value NC-ATTR-DIM to NC-ATTRIBUTE. It is equivalent to:
+<pre>
+    MOVE NC-ATTR-DIM TO NC-ATTRIBUTE.
+    PERFORM NC-SET-ATTRIBUTE.
+</pre>
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-SETATTR-DIM
+</pre>
+===Inputs===
+<pre>
+    01  NC-ATTRIBUTE-DEFINITIONS.
+        10  NC-ATTR-DIM        PIC 9(18) COMP-5
+                               VALUE ...
+</pre>
+# Find the attribute definitions in copy book [[COBCATTR]].
+===Outputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-TERMINAL-ATTRIUBTES.
+            20  NC-ATTRIBUTE            PIC 9(18) COMP-5.
+</pre>
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|}
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
