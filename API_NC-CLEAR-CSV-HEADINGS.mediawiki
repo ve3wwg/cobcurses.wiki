@@ -1,0 +1,26 @@
+=NC-CLEAR-CSV-HEADINGS=
+This function clears all internal CobCurses associations for CSV column headings and buffers. It is a good idea to call this routine both prior to registering columns, and you are finished with processing CSV files (this helps to prevent memory corruption later on, if another program invokes a CSV API function).
+
+There are no arguments to this call.
+==Copy Book==
+[[COBCURSX_Explained| COBCURSX]]
+===Call===
+<pre>
+    PERFORM NC-CLEAR-CSV-HEADINGS
+</pre>
+===Inputs===
+None.
+===Outputs===
+None.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|}
+===Notes===
+# This feature is post 0.92.
+
+----
+Return to the [[COBCURSX_Explained|COBCURSX API Index]].
