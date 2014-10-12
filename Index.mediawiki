@@ -24,14 +24,14 @@ Be sure to visit the notes about "[[Migrating-Data-To-0.94|Migrating to Release 
 
 ----
 ==Migrating Data to Release 0.94==
-//to be finished...//
+''to be finished...''
 
 ----
 ==CobCurses Package and Installation==
 
 The configuration scripts and tools used to build CobCurses will usually fail if there are embedded blanks within the pathnames or directories specified. Use install directories without blanks in their names.
 
-__//**Note:**//__ //If there are patches available, it is advisable to download them and apply them. The patches must be applied __prior__ to configuration and compiling. If you have already done a build, then perform a __make clean__, and then apply the patches. Information about [[Applying-Patches|applying patches can be found here]].//
+'''''Note:''''' If there are patches available, it is advisable to download them and apply them. The patches must be applied ''prior'' to configuration and compiling. If you have already done a build, then perform a ''make clean'', and then apply the patches. Information about [[Applying-Patches|applying patches can be found here]].
 
 The general procedure is thus:
 # cd ./src
