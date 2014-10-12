@@ -1,0 +1,263 @@
+==Copy Book COBCURSQ==
+This is the copy book that every screen program needs to include into its procedure division. Include this copy book for both action mode and 3270 mode programs.
+
+==Where==
+Include this at the tail end of your PROCEDURE DIVISION.
+
+==API==
+The API support provided by this copy book is summarized in the following table. Click on the routine names, for more details.
+{|
+! API Name 
+! Status 
+! Description 
+|-
+| [[API_NC-ADDCH|NC-ADDCH]] 
+|   
+| Write character to screen at location 
+|-
+| [[API_NC-ADDSTR|NC-ADDSTR]] 
+|   
+| Write string of characters to the screen at the current location 
+|-
+| [[API_NC-CLEAR|NC-CLEAR]] 
+|   
+| Clears the screen 
+|-
+| [[API_NC-CLEAR-FIELD|NC-CLEAR-FIELD]] 
+|   
+| Clear field contents to blanks 
+|-
+| [[API_NC-CLEAR-FIELDS|NC-CLEAR-FIELDS]] 
+|   
+| Clear all defined field buffers to blanks 
+|-
+| [[API_NC-CLEAR-TO-BOTTOM|NC-CLEAR-TO-BOTTOM]] 
+|   
+| Clears the screen from the cursor to the end of the screen. 
+|-
+| [[API_NC-CLEAR-TO-END-LINE|NC-CLEAR-TO-END-LINE]] 
+|   
+| Clears the line from the current cursor to the end of the line. 
+|-
+| [[API_NC-COUNT-CHANGES|NC-COUNT-CHANGES]] 
+|   
+| Return the count of all fields that have changes 
+|-
+| [[API_NC-DRAW-BOX|NC-DRAW-BOX]] 
+|   
+| Draw a box on the screen 
+|-
+| [[API_NC-DRAW-FIELDS|NC-DRAW-FIELDS]] 
+|   
+| Draw all currently defined fields on the screen. 
+|-
+| [[API_NC-DRAW-SCREEN|NC-DRAW-SCREEN]] 
+|   
+| Draw the screen background 
+|-
+| [[API_NC-EDIT-PATHNAME|NC-EDIT-PATHNAME]] 
+| 1st 
+| Edit pathname information according to the environment 
+|-
+| [[API_NC-ERROR-MESSAGE|NC-ERROR-MESSAGE]] 
+| avoid 
+| Use NC-PUT-ERROR instead 
+|-
+| [[API_NC-ERROR-MESSAGE-CR|NC-ERROR-MESSAGE-CR]] 
+| avoid 
+| Use NC-PUT-ERROR-OVERRIDE instead 
+|-
+| [[API_NC-ERROR-MESSAGE-OVERRIDE|NC-ERROR-MESSAGE-OVERRIDE]] 
+| avoid 
+| Use NC-PUT-ERROR-OVERRIDE instead 
+|-
+| [[API_NC-FIELD-STATE-MACHINE|NC-FIELD-STATE-MACHINE]] 
+|   
+| Run the field state machine 
+|-
+| [[API_NC-GETCH|NC-GETCH]] 
+|   
+| Get a keycode or character from the keyboard 
+|-
+| [[API_NC-GET-TEXT|NC-GET-TEXT]] 
+|   
+| Get text from a windowed field 
+|-
+| [[API_NC-GET-TEXT-RAW|NC-GET-TEXT-RAW]] 
+| low-level 
+| Get text from a windowed field 
+|-
+| [[API_NC-GET-TEXT-X|NC-GET-TEXT-X]] 
+| mid-level 
+| Get text from a windowed field 
+|-
+| [[API_NC-INFO-MESSAGE|NC-INFO-MESSAGE]] 
+| avoid 
+| Use NC-PUT-MESSAGE-CR instead 
+|-
+| [[API_NC-INFO-MESSAGE-CR|NC-INFO-MESSAGE-CR]] 
+| avoid 
+| Use NC-PUT-MESSAGE instead 
+|-
+| [[API_NC-INFO-MESSAGE-OVERRIDE|NC-INFO-MESSAGE-OVERRIDE]] 
+| avoid 
+| Use NC-PUT-MESSAGE-OVERRIDE instead 
+|-
+| [[API_NC-INIT|NC-INIT]] 
+|   
+| Initializes the restricted character set array, field definitions array, screen segments arrays and field state arrays to default values. 
+|-
+| [[API_NC-FINALIZE|NC-FINALIZE]] 
+|   
+| Restore general CobCurses configuration for use in the next screen. 
+|-
+| [[API_NC-INIT-COLOUR-PAIR|NC-INIT-COLOUR-PAIR]] 
+|   
+| Creates or reconfigures a colour pair 
+|-
+| [[API_NC-MOVE|NC-MOVE]] 
+|   
+| Move cursor position 
+|-
+| NC-MSG-STRIP-BLANKS-INTERNAL 
+|   
+| internal Do not use in applications 
+|-
+| [[API_NC-MVADDSTR|NC-MVADDSTR]] 
+|   
+| Move cursor position and write a string of characters to the terminal 
+|-
+| [[API_NC-PAUSE|NC-PAUSE]] 
+|   
+| Wait for the user to hit any key 
+|-
+| [[API_NC-PUT-ERROR|NC-PUT-ERROR]] 
+|   
+| Put an error message to the status line 
+|-
+| [[API_NC-PUT-ERROR-CR|NC-PUT-ERROR-CR]] 
+|   
+| Put an error message to the status line and wait for the user to press return. 
+|-
+| [[API_NC-PUT-ERROR-OVERRIDE|NC-PUT-ERROR-OVERRIDE]] 
+|   
+| Put an error message to the status line that overrides the field help informational prompt 
+|-
+| [[API_NC-PUT-MESSAGE|NC-PUT-MESSAGE]] 
+|   
+| Put an informational message to the status line 
+|-
+| [[API_NC-PUT-MESSAGE-CR|NC-PUT-MESSAGE-CR]] 
+|   
+| Put an informational message to the status line and wait for the user to press return 
+|-
+| [[API_NC-PUT-MESSAGE-OVERRIDE|NC-PUT-MESSAGE-OVERRIDE]] 
+|   
+| Put an informational message to the status line that overrides the field help informational prompt 
+|-
+| [[API_NC-PUT-TEXT|NC-PUT-TEXT]] 
+|   
+| Put text into a windowed field 
+|-
+| [[API_NC-PUT-TEXT-RAW|NC-PUT-TEXT-RAW]] 
+| low-level 
+| Put text into a windowed field 
+|-
+| [[API_NC-PUT-TEXT-RAW-NORM|NC-PUT-TEXT-RAW-NORMAL]] 
+| low-level 
+| Put text to a windowed field 
+|-
+| [[API_NC-REFRESH|NC-REFRESH]] 
+|   
+| Force ncurses(3X) to flush all screen output out to the terminal device 
+|-
+| [[API_NC-RESET-CHANGE|NC-RESET-CHANGE]] 
+|   
+| Reset (clear) the field change status for the currently selected field 
+|-
+| [[API_NC-RESET-CHANGES|NC-RESET-CHANGES]] 
+|   
+| Reset (clear) the field change status for all defined fields 
+|-
+| [[API_NC-SELECT-FIELD|NC-SELECT-FIELD]] 
+| mid-level 
+| Select a field for a field operation 
+|-
+| [[API_NC-SETATTR-BLINK|NC-SETATTR-BLINK]] 
+|   
+| Convenience routine: set to the blink attribute 
+|-
+| [[API_NC-SETATTR-BOLD|NC-SETATTR-BOLD]] 
+|   
+| Convenience routine: set to the bold attribute 
+|-
+| [[API_NC-SETATTR-DIM|NC-SETATTR-DIM]] 
+|   
+| Convenience routine: set to the dim attribute 
+|-
+| [[API_NC-SET-ATTRIBUTE|NC-SET-ATTRIBUTE]] 
+|   
+| Establish the current screen attribute to use for screen drawing 
+|-
+| [[API_NC-SETATTR-NORMAL|NC-SETATTR-NORMAL]] 
+|   
+| Convenience routine: set to the normal attribute 
+|-
+| [[API_NC-SETATTR-REVERSE|NC-SETATTR-REVERSE]] 
+|   
+| Convenience routine: set to the reverse attribute 
+|-
+| [[API_NC-SETATTR-STANDOUT|NC-SETATTR-STANDOUT]] 
+|   
+| Convenience routine: set to the standout attribute 
+|-
+| [[API_NC-SETATTR-UNDERLINE|NC-SETATTR-UNDERLINE]] 
+|   
+| Convenience routine: set to the underline attribute 
+|-
+| [[API_NC-SET-COLOUR|NC-SET-COLOUR]] 
+|   
+| Establish the current colour pair to use for screen drawing 
+|-
+| [[API_NC-UPDATE-TITLE|NC-UPDATE-TITLE]] 
+|   
+| Update the title at the top of the screen (update date & time). 
+|-
+| [[API_NC-SET-MOUSE-CLICK|NC-SET-MOUSE-CLICK]] 
+|   
+| Establishes a new millisecond time to be used to identify a mouse click. 
+|-
+| [[API_NC-SET-MOUSE-MASK|NC-SET-MOUSE-MASK]] 
+|   
+| Establishes the mouse events that the application wishes to respond to. 
+|-
+| [[API_NC-GET-MOUSE-EVENT|NC-GET-MOUSE-EVENT]] 
+|   
+| Returns mouse event information. 
+|-
+| [[API_NC-FIND-MOUSE-FIELD|NC-FIND-MOUSE-FIELD]] 
+|   
+| Using mouse event information, locate the field that it occurred within. 
+|-
+| [[API_NC-SUSPEND|NC-SUSPEND]] 
+|   
+| Suspend CobCurses for a CALL "SYSTEM" call 
+|-
+| [[API_NC-RESUME|NC-RESUME]] 
+|   
+| Resume CobCurses screen operation after NC-SUSPEND 
+|}
+
+In the table above, paragraphs with status listed as “internal” should not be used at all in applications. These paragraphs may change in functionality or disappear in future versions of CobCurses. Those that are designated "1st" (like NC-EDIT-PATHNAME) can be called prior to NC-OPEN, if necessary.
+
+Paragraph names listed in the table with “avoid” should use the routine recommended in the description instead. These are usually routines that work with a pointer and length, and are used by CobCurses internally. Using a pointer and length avoids having CobCurses define maximum limits to input strings and buffers. The recommended replacement routines are better for application developers because they avoid pointers, in order to avoid difficult bugs.
+
+Paragraph names with no status shown, are the normal “high-level” routines that are available to application developers. The “mid-level” or “low-level” routines should be avoided in normal applications. These facilities are intended for more specialized applications, where the normal CobCurses framework is inadequate.
+==NC_TRACE_MSG==
+Starting with Release 0.95, the COBOL application programmer can also take advantage of the NC_TRACE_MSG routine as an aid for debugging screens. When the trace message file is open (see **COBCURSES_TRACE** in the [[Environment_Variables|Environment variables section]]), these messages will be written to the trace file at logging level 5 (the default level).
+
+The call takes one argument, which is a message string. '''''This message string must end in at least two consecutive blanks''''', to mark the end of the string (this saves you from having to specify the message length).
+<pre>
+    CALL "NC_TRACE_MSG" USING
+        "THE CUST. RECORD WAS WRITTEN  ".
+</pre>
