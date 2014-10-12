@@ -1,0 +1,108 @@
+=Configuration Options for Extra API=
+A number of the API routines are affected by these configuration options:
+<pre>
+01  COBCURSES-EXTRAS.
+    10  COBCURSES-EXTRA-CONFIG.
+        15  NC-CSV-DELIMITER        PIC X VALUE ','.
+        15  NC-CSV-MULT-DEL-FLAG    PIC X VALUE 'N'.
+            88  NC-SINGLE-DELIMTER  VALUE 'N'.
+            88  NC-MULT-DEL-AS-ONE  VALUE 'Y'.
+        15  NC-CSV-QUOTE-CONVENTION PIC X VALUE '"'.
+            88  NC-CSV-QUOTE        VALUE '"'.
+            88  NC-CSV-BACKSLASH    VALUE '/'.
+</pre>
+==NC-CSV-DELIMITER==
+By default, this is set to the *.CSV file delimiter character ',' (comma). The programmer can change this delimiter to match the type of file being loaded.
+==NC-CSV-MULT-DEL-FLAG==
+The default setting is NC-SINGLE-DELIMITER. This option flag controls how a delimiter is interpreted. Use the 88 names to configure this option.
+===NC-SINGLE-DELIMTER===
+This is the default setting. It indicates that each delimiter separates a field (this is normal when the delimiter is a comma for example). To activate this option use:
+<pre>
+    SET NC-SIGNLE-DELIMITER TO TRUE.
+</pre>
+===NC-MULT-DEL-AS-ONE===
+When the delimiter is configured as a tab or blank character, it is usually desirable to treat multiple consecutive delimiters as a single field delimiter. To do this, enable this option:
+<pre>
+    SET NC-MULT-DEL-AS-ONE TO TRUE.
+</pre>
+==NC-CSV-QUOTE-CONVENTION==
+By default, this option is set to NC-CSV-QUOTE. This option controls the quoting convention used for the data extraction. Use the 88 item names to configure this option.
+===NC-CSV-QUOTE===
+When the quoting convention is set to the value double-quote:
+<pre>
+    SET NC-CSV-QUOTE TO TRUE.
+</pre>
+then the double quote is represented within a quoted string by specifying it twice. For example:
+<pre>
+"Field One","A ""dubious"" value","Field Three"
+</pre>
+The data content of the second field contains a double quoted word "dubious". //This convention only applies if the field starts out with a double-quote.//
+===NC-CSV-BACKSLASH===
+When the quoting convention is set to backslash ('\'):
+<pre>
+    SET NC-CSV-BACKSLASH TO TRUE.
+</pre>
+then the character following the backslash is to be taken literally, and not interpreted as a quote or a delimiter. To specify a backslash however, you must double the backslash character as '\\'. //This applies to both quoted and unquoted column content.//
+For example:
+<pre>
+"Field one has a \, (comma).",\"Field-2,"Field 3 has a \" quote.","Four has a \\ backslash."
+</pre>
+This results in the three values (shown with < and > as content quotation marks) :
+{|
+|+
+! Column No. 
+! Value 
+|-
+| 1 
+| <Field one has a , (comma).> 
+|-
+| 2 
+| <"Field-2> 
+|-
+| 3 
+| <Field 3 has a " quote.> 
+|-
+| 4 
+| <Four has a \ backslash> 
+|-
+|}
+The first backslash escapes field 1's comma. Field 2 includes a double quote as the first character of the data and is unquoted. Field 3 escapes a double quote within double quotes.
+
+The backslash convention can be useful for parsing a UNIX command line that may contain quotation marks and/or backslashes. By setting the options:
+<pre>
+    MOVE SPACE TO NC-CSV-DELIMITER.
+    SET NC-CSV-MULT-DEL-AS-ONE TO TRUE.
+    SET NC-CSV-BACKSLASH TO TRUE.
+</pre>
+The following command line:
+<pre>
+some_cmd -v --comment "This has been a \"slice\"" file1 file2
+</pre>
+can then be parsed into the following text segments (columns):
+{|
+|+
+! Column No. 
+! Value 
+|-
+| 1 
+| <some_cmd> 
+|-
+| 2 
+| <-v> 
+|-
+| 3 
+| <--comment> 
+|-
+| 4 
+| <This has been a "slice"> 
+|-
+| 5 
+| <file1> 
+|-
+| 6 
+| <file2> 
+|-
+|}
+
+----
+Return to [[COBCURSX_Explained|COBCURSX API]]
