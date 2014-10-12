@@ -1,0 +1,29 @@
+=NC-MOVE=
+This API causes the terminal’s cursor to move to the specified screen line and column coordinates. The line and column positions start at 1.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-MOVE
+</pre>
+===Inputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-POSITION-DATA.
+            20  NC-POS-LINE             PIC 9999 COMP-5 VALUE 0.
+            20  NC-POS-COLUMN           PIC 9999 COMP-5 VALUE 0.
+</pre>
+===Outputs===
+None.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|}
+===Notes===
+The C language ncurses(3X) calls base the coordinates on a zero based offset instead. CobCurses starts the top left of the screen at line 1, column 1.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
