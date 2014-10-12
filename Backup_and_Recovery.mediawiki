@@ -1,0 +1,73 @@
+=Backup and Recovery of CobCurses Indexed Files=
+A future version of CobCurses will provide one program to unload or load the entire suite of CobCurses database files. However, at this time, only individual files can be unloaded or loaded. Note however, that the provided script [[init-cobcurses]] makes use of the programs described here.
+
+If you want to (re)''initialize'' your database, use the [[init-cobcurses]] command. By default each user has his own personal CobCurses database, so if you are using an installed version of CobCurses for the first time, you will need to initialize it before you can use any of the other tools.
+
+There are two programs provided for each file, to load or to unload it. Because these programs are not normally used in day-to-day use, and because their command names may conflict other commands that you have installed on your system, these are all installed to the special subsystem directory ${prefix}/libexec/cobcurses/<utility>. Since the libexec/cobcurses subdirectory is not normally part of your PATH (nor should it be), you will need to invoke these commands using the full pathname (or through the use of user defined aliases or scripts). For example, to invoke the unload program for the SCREENS.X file, you would invoke:
+<pre>
+$ /usr/local/libexec/cobcurses/unloadsc
+</pre>
+The following chart lists the all of the installed load/unload utilities and the files that they use:
+{|
+! Short Name 
+! File Name 
+! Unload Program 
+! Load Program 
+! File 
+|-
+| SC 
+| SCREENS.X 
+| unloadsc 
+| loadsc 
+| data_sc.txt 
+|-
+| BG 
+| SCRNBG.X 
+| unloadbg 
+| loadbg 
+| data_bg.txt 
+|-
+| FD 
+| SCRFDEF.X 
+| unloadfd 
+| loadfd 
+| data_fd.txt 
+|-
+| FS 
+| SCRFSTA.X 
+| unloadfs 
+| loadfs 
+| data_fs.txt 
+|-
+| CS 
+| SCRCHRSET.X 
+| unloadcs 
+| loadcs 
+| data_cs.txt 
+|-
+| TM 
+| TEMPLATE.X 
+| unloadtm 
+| loadtm 
+| data_tm.txt 
+|}
+__'''''Note:'''''__ The TEMPLATE.X file is not part of the Screen Designer database, but is documented here for your benefit. The TEMPLATE.X file is provided for the Template demo screen. This file, and its loadtm and unloadtm utility programs may be safely removed if you do not plan to use it. More information about the CobCurses indexed files can be found under [[CobCurses Indexed Files|CobCurses Indexed Sequential Files]].
+==Unload Program Operation==
+Each of the unload programs operate the same way. If for example, you were unloading the file SCRFSTA.X (FS), you would run (substituting for /usr/local for the ${prefix} that it was installed with):
+<pre>
+$ /usr/local/libexec/cobcurses/unloadfs
+</pre>
+This would cause program **unloadfs** to open **SCRFSTA.X** and write text records to the text file **data_fs.txt** in your current directory.
+==Load Program Operation==
+The load program works the same way as the unload program, but in reverse:
+<pre>
+$ /usr/local/libexec/cobcurses/loadfs
+</pre>
+The loadfs command expects to find the text file data_fs.txt in the current directory. Opening that file for read, it will then read each record from it, appending new records (or updating based upon key information) to the corresponding Indexed Sequential file (in this case SCRFSTA.X). Note that the "loadxx" commands can be used to add records to the database (the file is __''not''__ cleared).
+
+If you need to clear the file, remove the indexed sequential file first (SCRFSTA.X in this case). Then check your umask(1) setting, and run the load program. The Indexed Sequential file will be created if it doesn't exist, and then the records will be loaded into it.
+==Notes:==
+# The script [[init-cobcurses]] makes use of these programs to initialize your CobCurses database.
+# The unloaded text files can be edited in a text editor of choice, if the local line termination conventions used are observed (Unix or DOS formats).
+# Be careful with the line length of the extracted data. Make certain that the key field information is completely specified.
+# No edit checks are applied to the loaded field data, so imports of edited data may cause problems with your utilities when bad data is provided.
