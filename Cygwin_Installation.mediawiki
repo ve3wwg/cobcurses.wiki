@@ -1,0 +1,499 @@
+=Installing CobCurses on Cygwin=
+
+The [[Configuraton_Options|entire set of configuration options are described here]]. The examples shown here do not explore all of the options available.
+
+As PDCurses is not supported on POSIX platforms at this time by CobCurses, your only choice of curses package is ncurses. This makes installation rather simple, because no special options are required.
+<pre>
+$ ./configure --prefix=/usr/local --enable-ncurses
+</pre>
+The --prefix option may be omitted (it defaults to /usr/local). Using the --enable-ncurses will avoid some warning messages. All of this assumes that your Open-Cobol compiler also uses ncurses, however.
+
+=Example Installation:=
+
+The over all steps can be listed as follows:
+# Unpack tarball in a work directory
+# Change to the cobcurses-0.92/src directory.
+# ./configure step
+# make
+# make install
+# environment changes
+# Indexed data file initialization
+# testing
+# post installation notes
+
+Note in the example output below, some long lines are truncated. Your output may vary somewhat from what is shown. These examples are to serve only as a guideline.
+
+==1. Unpacking the Source Tarball==
+Information about unpacking the tarball can be found at the page "[[Unpacking_Tarball|Unpacking the Tarball]]".
+==2. ./configure Step==
+<pre>
+$ ./configure --prefix=$HOME/local --enable-ncurses
+checking for gcc... gcc
+checking for C compiler default output file name... a.exe
+checking whether the C compiler works... yes
+checking whether we are cross compiling... no
+checking for suffix of executables... .exe
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to accept ISO C89... none needed
+checking how to run the C preprocessor... gcc -E
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for a BSD-compatible install... /usr/bin/install -c
+checking for cobc... yes
+checking for an ANSI C-conforming const... yes
+checking for ANSI C header files... yes
+checking for sys/types.h... yes
+checking for sys/stat.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for memory.h... yes
+checking for strings.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for unistd.h... yes
+checking whether byte ordering is bigendian... no
+checking for inline... inline
+checking for working alloca.h... yes
+checking for alloca... yes
+checking for vprintf... yes
+checking for _doprnt... no
+checking for malloc... yes
+checking for realloc... yes
+checking for memcpy... yes
+checking for memset... yes
+checking for free... yes
+checking for abort... yes
+checking for atexit... yes
+checking ncurses.h usability... yes
+checking ncurses.h presence... yes
+checking for ncurses.h... yes
+checking ncurses/ncurses.h usability... yes
+checking ncurses/ncurses.h presence... yes
+checking for ncurses/ncurses.h... yes
+checking curses.h usability... yes
+checking curses.h presence... yes
+checking for curses.h... yes
+checking xcurses.h usability... no
+checking xcurses.h presence... no
+checking for xcurses.h... no
+checking for initscr in -lncurses... yes
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking for style of include used by make... GNU
+checking dependency style of gcc... gcc3
+checking libcob.h usability... yes
+checking libcob.h presence... yes
+checking for libcob.h... yes
+checking for stdlib.h... (cached) yes
+checking for memory.h... (cached) yes
+checking for string.h... (cached) yes
+checking ctype.h usability... yes
+checking ctype.h presence... yes
+checking for ctype.h... yes
+checking malloc.h usability... yes
+checking malloc.h presence... yes
+checking for malloc.h... yes
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating cobcurses-config
+config.status: creating bak/Makefile
+config.status: creating copybk/Makefile
+config.status: creating lib/Makefile
+config.status: creating utils/Makefile
+config.status: creating utils/init-cobcurses
+config.status: creating utils/sdgenerate
+config.status: creating sdesign/Makefile
+config.status: creating test/Makefile
+config.status: creating config.h
+config.status: executing depfiles commands
+
+CobCurses Configuration:
+
+  host_os ..................... CYGWIN_NT-5.1
+  host_os_release ............. 1.5.24(0.156/4/2)
+  Open-Cobol Version .......... 0.33.0
+  INSTALL ..................... /usr/bin/install -c
+  CC .......................... gcc
+  CPPFLAGS ....................  -I..
+  CFLAGS ...................... -g -O2 -funsigned-char -Wall -Wwrite-strings -Wmissing-prototypes
+  LDFLAGS .....................
+  PREFIX ...................... /home/wgay/local
+  libexecdir .................. ${prefix}/libexec/cobcurses
+  COBCURSES_INCLUDE_DIR ....... ${prefix}/include/cobcurses
+  COBCURSES_INST_DATAROOTDIR .. ${prefix}/share
+  COBCURSES_INST_DATADIR ...... ${datarootdir}/cobcurses
+  COBCURSES_TOPDIR ............ ${HOME}/cobcurses
+  COBCURSES_DATADIR ........... ${COBCURSES_TOPDIR}/data
+  COBCURSES_LDFLAGS ...........
+  COBCURSES_LIBRARY_PATH ...... ${exec_prefix}/lib
+  COBCURSES_MODULE_EXT ........ dll
+  USE_NCURSES ................. yes
+  USE_PDCURSES ................ no
+  USE_CURSES .................. no
+
+</pre>
+==3. make==
+<pre>
+$ make
+make  all-recursive
+make[1]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src'
+Making all in bak
+make[2]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src/bak'
+make[2]: Nothing to be done for `all'.
+make[2]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src/bak'
+Making all in copybk
+make[2]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src/copybk'
+make[2]: Nothing to be done for `all'.
+make[2]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src/copybk'
+Making all in lib
+make[2]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src/lib'
+gcc -DHAVE_CONFIG_H -I. -I..   -I..  -g -O2 -funsigned-char -Wall -Wwrite-strings -Wmissing-proto$
+gcc  -g -O2 -funsigned-char -Wall -Wwrite-strings -Wmissing-prototypes   -o genkeys.exe genkeys.o$
+./genkeys.exe
+make  all-am
+make[3]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src/lib'
+gcc -DHAVE_CONFIG_H -I. -I..   -I..  -g -O2 -funsigned-char -Wall -Wwrite-strings -Wmissing-proto$
+cp COBCKEYS.cbl COBCCOLOUR.cbl COBCATTR.cbl ../copybk/.
+cobc -b -Wall -Wno-call-params  -std=cobol2002 -I../copybk libcobcurses.cob cobcurses.o
+make[3]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src/lib'
+make[2]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src/lib'
+Making all in utils
+make[2]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src/utils'
+cobc -x -Wall -Wno-call-params  -std=cobol2002 -I../copybk bggen.cob -o bggen.exe
+cobc -x -Wall -Wno-call-params  -std=cobol2002 -I../copybk loadbg.cob -o loadbg.exe
+cobc -x -Wall -Wno-call-params  -std=cobol2002 -I../copybk loadcs.cob -o loadcs.exe
+cobc -x -Wall -Wno-call-params  -std=cobol2002 -I../copybk loadfd.cob -o loadfd.exe
+cobc -x -Wall -Wno-call-params  -std=cobol2002 -I../copybk loadfs.cob -o loadfs.exe
+cobc -x -Wall -Wno-call-params  -std=cobol2002 -I../copybk loadsc.cob -o loadsc.exe
+cobc -x -Wall -Wno-call-params  -std=cobol2002 -I../copybk loadtm.cob -o loadtm.exe
+cobc -x -Wall -Wno-call-params  -std=cobol2002 -I../copybk unloadbg.cob -o unloadbg.exe
+cobc -x -Wall -Wno-call-params  -std=cobol2002 -I../copybk unloadbg.cob -o unloadbg.exe
+cobc -x -Wall -Wno-call-params  -std=cobol2002 -I../copybk unloadcs.cob -o unloadcs.exe
+cobc -x -Wall -Wno-call-params  -std=cobol2002 -I../copybk unloadfd.cob -o unloadfd.exe
+cobc -x -Wall -Wno-call-params  -std=cobol2002 -I../copybk unloadfs.cob -o unloadfs.exe
+cobc -x -Wall -Wno-call-params  -std=cobol2002 -I../copybk unloadsc.cob -o unloadsc.exe
+cobc -x -Wall -Wno-call-params  -std=cobol2002 -I../copybk unloadtm.cob -o unloadtm.exe
+init-cobcurses -f -d /home/wgay/work/jun15/cobcurses-0.92/src/utils/../data -Q
+Initializing Indexed files in /home/wgay/work/jun15/cobcurses-0.92/src/utils/../data :
+--
+Loading data content..
+LOADED 0008 RECORDS TO SCREENS.X
+LOADED 0115 RECORDS TO SCRNBG.X
+LOADED 0083 RECORDS TO SCRFDEF.X
+LOADED 0048 RECORDS TO SCRFSTA.X
+LOADED 0007 RECORDS TO SCRCHRSET.X
+LOADED 0005 RECORDS TO TEMPLATE.X
+--
+Files initialized successfully.
+make[2]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src/utils'
+Making all in sdesign
+make[2]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src/sdesign'
+UTILS_BINDIR=/home/wgay/work/jun15/cobcurses-0.92/src/sdesign/../utils /bin/sh ../utils/sdgenerat$
+ENTER SCREEN NAME TO PROCESS:
+ SD002010         : SCREEN DESIGNER - SETUP
+  SCREEN SEGMENTS : 020
+FIELD DEFINITIONS : 014
+     FIELD STATES : 016
+cobc -c -Wall -Wno-call-params  -std=cobol2002 -I../copybk sd002010.cob -o sd002010.o
+UTILS_BINDIR=/home/wgay/work/jun15/cobcurses-0.92/src/sdesign/../utils /bin/sh ../utils/sdgenerat$
+ENTER SCREEN NAME TO PROCESS:
+ SD002020         : Explanitory screen for "Paint Mode"
+  SCREEN SEGMENTS : 025
+FIELD DEFINITIONS : 000
+FIELD DEFINITIONS : 000
+     FIELD STATES : 000
+cobc -c -Wall -Wno-call-params  -std=cobol2002 -I../copybk sd002020.cob -o sd002020.o
+cobc -c -Wall -Wno-call-params  -std=cobol2002 -I../copybk sd002030.cob -o sd002030.o
+cobc -c -Wall -Wno-call-params  -std=cobol2002 -I../copybk sd002033.cob -o sd002033.o
+cobc -c -Wall -Wno-call-params  -std=cobol2002 -I../copybk sd002035.cob -o sd002035.o
+UTILS_BINDIR=/home/wgay/work/jun15/cobcurses-0.92/src/sdesign/../utils /bin/sh ../utils/sdgenerat$
+ENTER SCREEN NAME TO PROCESS:
+ SD002040         : SD 2.0 Field Design & Maintenance
+  SCREEN SEGMENTS : 028
+FIELD DEFINITIONS : 027
+     FIELD STATES : 010
+cobc -c -Wall -Wno-call-params  -std=cobol2002 -I../copybk sd002040.cob -o sd002040.o
+UTILS_BINDIR=/home/wgay/work/jun15/cobcurses-0.92/src/sdesign/../utils /bin/sh ../utils/sdgenerat$
+ENTER SCREEN NAME TO PROCESS:
+ SD002050         : Screen Designer 2.0 Field State Maintance
+  SCREEN SEGMENTS : 012
+FIELD DEFINITIONS : 017
+     FIELD STATES : 011
+cobc -c -Wall -Wno-call-params  -std=cobol2002 -I../copybk sd002050.cob -o sd002050.o
+UTILS_BINDIR=/home/wgay/work/jun15/cobcurses-0.92/src/sdesign/../utils /bin/sh ../utils/sdgenerat$
+ENTER SCREEN NAME TO PROCESS:
+ SD002060         : Character Set Maintenance Screen
+  SCREEN SEGMENTS : 004
+FIELD DEFINITIONS : 003
+     FIELD STATES : 005
+cobc -c -Wall -Wno-call-params  -std=cobol2002 -I../copybk sd002060.cob -o sd002060.o
+cobc -x -Wall -Wno-call-params  -std=cobol2002 -I../copybk sd002000.cob sd002010.o sd002020.o sd0$
+make[2]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src/sdesign'
+make[2]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src'
+make[2]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src'
+make[1]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src'
+</pre>
+==4. make install==
+<pre>
+$ make install
+Making install in bak
+make[1]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src/bak'
+make[2]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src/bak'
+make[2]: Nothing to be done for `install-exec-am'.
+test -z ""/home/wgay/local/share/cobcurses/bak"" || /usr/bin/mkdir -p ""/home/wgay/local/share/co$
+  'data_bg.bak' '/home/wgay/local/share/cobcurses/bak/data_bg.bak'
+  'data_cs.bak' '/home/wgay/local/share/cobcurses/bak/data_cs.bak'
+  'data_fd.bak' '/home/wgay/local/share/cobcurses/bak/data_fd.bak'
+  'data_fs.bak' '/home/wgay/local/share/cobcurses/bak/data_fs.bak'
+  'data_sc.bak' '/home/wgay/local/share/cobcurses/bak/data_sc.bak'
+  'data_tm.bak' '/home/wgay/local/share/cobcurses/bak/data_tm.bak'
+make[2]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src/bak'
+make[1]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src/bak'
+Making install in copybk
+make[1]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src/copybk'
+make[2]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src/copybk'
+make[2]: Nothing to be done for `install-exec-am'.
+test -z "/home/wgay/local/include/cobcurses" || /usr/bin/mkdir -p "/home/wgay/local/include/cobcu$
+  'COBC3270.cbl' '/home/wgay/local/include/cobcurses/COBC3270.cbl'
+  'COBCATTR.cbl' '/home/wgay/local/include/cobcurses/COBCATTR.cbl'
+  'COBCCOLOUR.cbl' '/home/wgay/local/include/cobcurses/COBCCOLOUR.cbl'
+  'COBCKEYS.cbl' '/home/wgay/local/include/cobcurses/COBCKEYS.cbl'
+  'COBCPARMS.cbl' '/home/wgay/local/include/cobcurses/COBCPARMS.cbl'
+  'COBCURSG.cbl' '/home/wgay/local/include/cobcurses/COBCURSG.cbl'
+  'COBCURSL.cbl' '/home/wgay/local/include/cobcurses/COBCURSL.cbl'
+  'COBCURSP.cbl' '/home/wgay/local/include/cobcurses/COBCURSP.cbl'
+  'COBCURSQ.cbl' '/home/wgay/local/include/cobcurses/COBCURSQ.cbl'
+make[2]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src/copybk'
+make[1]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src/copybk'
+Making install in lib
+make[1]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src/lib'
+make  install-am
+make  install-am
+make[2]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src/lib'
+make[3]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src/lib'
+test -z "/home/wgay/local/lib" || /usr/bin/mkdir -p "/home/wgay/local/lib"
+  /bin/sh /home/wgay/work/jun15/cobcurses-0.92/src/install-sh -c 'libcobcurses.dll' '/home/wgay/l$
+make[3]: Nothing to be done for `install-data-am'.
+make[3]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src/lib'
+make[2]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src/lib'
+make[1]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src/lib'
+Making install in utils
+make[1]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src/utils'
+make[2]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src/utils'
+test -z "/home/wgay/local/bin" || /usr/bin/mkdir -p "/home/wgay/local/bin"
+ /usr/bin/install -c 'init-cobcurses' '/home/wgay/local/bin/init-cobcurses'
+ /usr/bin/install -c 'sdgenerate' '/home/wgay/local/bin/sdgenerate'
+test -z "/home/wgay/local/libexec/cobcurses" || /usr/bin/mkdir -p "/home/wgay/local/libexec/cobcu$
+ /usr/bin/install -c 'bggen.exe' '/home/wgay/local/libexec/cobcurses/bggen.exe'
+ /usr/bin/install -c 'loadbg.exe' '/home/wgay/local/libexec/cobcurses/loadbg.exe'
+ /usr/bin/install -c 'loadcs.exe' '/home/wgay/local/libexec/cobcurses/loadcs.exe'
+ /usr/bin/install -c 'loadfd.exe' '/home/wgay/local/libexec/cobcurses/loadfd.exe'
+ /usr/bin/install -c 'loadfs.exe' '/home/wgay/local/libexec/cobcurses/loadfs.exe'
+ /usr/bin/install -c 'loadsc.exe' '/home/wgay/local/libexec/cobcurses/loadsc.exe'
+ /usr/bin/install -c 'loadtm.exe' '/home/wgay/local/libexec/cobcurses/loadtm.exe'
+ /usr/bin/install -c 'unloadbg.exe' '/home/wgay/local/libexec/cobcurses/unloadbg.exe'
+ /usr/bin/install -c 'unloadcs.exe' '/home/wgay/local/libexec/cobcurses/unloadcs.exe'
+ /usr/bin/install -c 'unloadfd.exe' '/home/wgay/local/libexec/cobcurses/unloadfd.exe'
+ /usr/bin/install -c 'unloadfs.exe' '/home/wgay/local/libexec/cobcurses/unloadfs.exe'
+ /usr/bin/install -c 'unloadsc.exe' '/home/wgay/local/libexec/cobcurses/unloadsc.exe'
+ /usr/bin/install -c 'unloadtm.exe' '/home/wgay/local/libexec/cobcurses/unloadtm.exe'
+make[2]: Nothing to be done for `install-data-am'.
+make[2]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src/utils'
+make[1]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src/utils'
+Making install in sdesign
+Making install in sdesign
+make[1]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src/sdesign'
+test -z "/home/wgay/local/bin" || /usr/bin/mkdir -p "/home/wgay/local/bin"
+  'sdesign.exe' '/home/wgay/local/bin/sdesign.exe'
+make[1]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src/sdesign'
+make[1]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src'
+make[2]: Entering directory `/home/wgay/work/jun15/cobcurses-0.92/src'
+test -z "/home/wgay/local/bin" || /usr/bin/mkdir -p "/home/wgay/local/bin"
+ /usr/bin/install -c 'cobcurses-config' '/home/wgay/local/bin/cobcurses-config'
+
+************************************************************
+Note: You'll need to establish or modify the
+environment variable COB_LIBRARY_PATH, in order for
+the executable components to find the CobCurses
+shared library.  Add the following pathname :
+
+  /home/wgay/local/lib
+
+to the existing COB_LIBRARY_PATH, or establish
+a new one. The following is recommended:
+
+COB_LIBRARY_PATH="/home/wgay/local/lib:$COB_LIBRARY_PATH"
+export COB_LIBRARY_PATH
+
+Add this to your /etc/profile, $HOME/.profile or other
+suitable environment setup script.
+
+Following that you need to initialize your personal
+CobCurses database by invoking the command :
+
+  init-cobcurses
+
+This initializes files in /home/wgay/cobcurses/data
+This initializes files in /home/wgay/cobcurses/data
+for you.
+************************************************************
+
+test -z "/home/wgay/local/include/cobcurses" || /usr/bin/mkdir -p "/home/wgay/local/include/cobcu$
+  'cobcurses.h' '/home/wgay/local/include/cobcurses/'
+  'config.h' '/home/wgay/local/include/cobcurses/'
+make[2]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src'
+make[1]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src'
+
+</pre>
+==5. Environmental Changes==
+The following example shows a ''temporary environment'' change. To effect the change permanently, you should modify your /etc/profile or your $HOME/.profile (or equivalent) scripts.
+<pre>
+$ PATH="$HOME/local/bin:$PATH"
+$ export PATH
+</pre>
+The above is only necessary if you have established a new directory for installs. Here I created a new $HOME/local/bin by the install made above, so it is then necessary to include $HOME/local/bin on the search path for commands.
+<pre>
+$ COB_LIBRARY_PATH="$HOME/local/lib:$COB_LIBRARY_PATH"
+$ export COB_LIBRARY_PATH
+</pre>
+Open-Cobol "modules" use the environment variable COB_LIBRARY_PATH. If you don't have the variable defined yet, you will need to create one. In the example above, I assume that it does exist (no harm if it doesn't), and place our new $HOME/local/lib directory ahead of the existing paths.
+
+This environment change is necessary so that CobCurses programs can load the shared library libcobcurses.dll.
+
+==6. Indexed Data File Initialization==
+CobCurses makes use of a number of Indexed Sequential files to store its definitions of screens, fields and other screen components. [[init-cobcurses|Visit the link init-cobcurses]], for instructions on initializing your files.
+==7A. Testing (make)==
+The CobCurses source distribution includes some trivial example programs. These can only be built once the install has been done above. Perform the following to build them now (in src/test subdir):
+
+----
+__**Note:**__ These tests use '''''installed''''' CobCurses software. They cannot be performed until CobCurses has been installed.
+----
+
+<pre>
+$ cd test
+$ make
+cobc -c -Wall -Wno-call-params  -std=cobol2002 -I../copybk login.cob -o login.o
+cobc -x -Wall -Wno-call-params  -std=cobol2002 -I../copybk themain.cob login.o -o login.exe
+sdgenerate TEMPLATE
+ENTER SCREEN NAME TO PROCESS:
+ TEMPLATE         : Screen for the Example Template Program
+  SCREEN SEGMENTS : 005
+FIELD DEFINITIONS : 004
+     FIELD STATES : 006
+cobc -c -Wall -Wno-call-params  -std=cobol2002 -I../copybk template_screen.cob -o template_screen$
+cobc -x -Wall -Wno-call-params  -std=cobol2002 -I../copybk template_main.cob template_screen.o -o$
+sdgenerate 3270TEST
+ENTER SCREEN NAME TO PROCESS:
+ 3270TEST         : 3270 Mode Test Screen
+  SCREEN SEGMENTS : 020
+FIELD DEFINITIONS : 018
+     FIELD STATES : 000
+cobc -x -Wall -Wno-call-params  -std=cobol2002 -I../copybk 3270test.cob -o 3270test.exe
+cobc -x -Wall -Wno-call-params  -std=cobol2002 -I../copybk testcurses.cob -o testcurses.exe
+</pre>
+
+The simplest test to run is the ./testcurses executable:
+<pre>
+$ ./testcurses
+COBCURSES REPORTS:
+  COLUMNS.........098
+  LINES...........035
+  HAS-COLOUR......Y
+  CHG-COLOUR......N
+  COLOUR-PAIRS....064
+  MOUSE-SUPPORT...N
+  MOUSE-CLICK-MS..000000000
+</pre>
+The screen may clear and then return with the something similar displayed as above. This is information that is returned by the curses library about lines, columns, colour capabilities etc. If there is mouse support compiled in, then 'Y' will be supplied by the test, if the curses library also supports a mouse. See configure option --enable-mouse if you want mouse support compiled in.
+
+If you should get a message like:
+<pre>
+$ ./testcurses
+libcob: Cannot find module 'libcobcurses'
+</pre>
+This indicates that your COB_LIBRARY_PATH is incorrectly set, or not exported. Programs using CobCurses need to be able to load the shared library libcobcurses.dll.
+===7B. make check===
+CobCurses now has a "**make check**" target that you can use to do some internal testing. This should only be done after CobCurses has been installed (it only uses installed components for its testing).
+<pre>
+$ make check
+...
+make  check-TESTS
+make[1]: Entering directory `/home/wgay/cvs/cobcurses/src/test'
+PASS: test001.sh
+PASS: test002.sh
+PASS: test003.sh
+PASS: test004.sh
+PASS: test005.sh
+PASS: test006.sh
+PASS: test007.sh
+PASS: test008.sh
+PASS: test009.sh
+PASS: test010.sh
+PASS: test011.sh
+PASS: test012.sh
+===================
+All 12 tests passed
+===================
+make[1]: Leaving directory `/home/wgay/cvs/cobcurses/src/test'
+</pre>
+
+----
+__**Note:**__ These tests use '''''installed''''' software for testing. You must install the current version of CobCurses in order to perform these tests.
+----
+
+===8. Post-Installation Notes:===
+Be sure to check out the information about [[Environment_Variables|Environment Variables as it affects CobCurses]].
+
+CobCurses includes an installed script named cobcurses-config. Your scripts and code should take advantage of it when necessary to find out various things about it.
+
+cobcurses-config --help :
+<pre>
+$ cobcurses-config --help
+Usage: cob-config [OPTIONS]
+Options:
+        [--prefix[=DIR]]
+        [--exec-prefix[=DIR]]
+        [--version]
+        [--libs]
+        [--cflags]
+</pre>
+
+cobcurses-config --prefix :
+<pre>
+$ cobcurses-config --prefix
+/home/wgay/local
+</pre>
+This tells you the top-level directory, of every installed component of CobCurses is installed.
+
+cobcurses-config --version :
+<pre>
+$ cobcurses-config --version
+0.92
+
+</pre>
+This information is important when you need to program for differences in CobCurses releases.
+
+cobcurses-config --libs :
+<pre>
+$ cobcurses-config --libs
+-L/home/wgay/local/lib -lncurses
+</pre>
+This tells you what CobCurses is using for libraries (in addition to the Open-Cobol runtime libraries). From this you can also determine that CobCurses is using ncurses for terminal support.
+
+cobcurses-config --cflags :
+<pre>
+$ cobcurses-config --cflags
+-I/home/wgay/local/include/cobcurses
+
+</pre>
+This is the most important information from cobcurses-config. It provides you information about where the C header files and the Cobol copy books are.
+
+For a Cobol compile using CobCurses copy books, you might use:
+<pre>
+$ cobc -x $(cobcurses-config --cflags) myprog.cob
+</pre>
