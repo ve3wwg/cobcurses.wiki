@@ -1,0 +1,82 @@
+=COBCURSES-SCI-NOTATION-COMP-1=
+This routine allows the caller to convert a COMP-1 floating point value into a displayable scientific display string.
+==Engineering Format==
+Scientific notation simply requires that a signed mantissa is shown with an exponent following it. In some representations, the first digit is always a zero. ''This implementation always shows a significant digit as the first digit in front of the decimal point of the mantissa.''
+
+Engineers often must associate their values with ''__units__'' that they work with. For example, in electronics a resistor can be measured in ohms (multiplier of 1), k-ohms (multiplier of 1,000) and Meg-ohms (multiplier of 1,000,000). For this reason, a resistance displayed as 1.200E+04 is inconvenient. It would be better to display this value as 12,000 ohms (12000E+00) or as 12.00 k-ohms (12.000E+03). For this reason, if you select engineering format, the exponent and the mantissa will be normalized so that the exponent is some multiple of 3.
+
+See also [[COBCURSES-SCI-NOTATION-COMP-2]] for COMP-2 items.
+===Call===
+<pre>
+    CALL "COBCURSES-SCI-NOTATION-COMP-1"
+      USING
+        WS-COMP-1-ITEM,
+        WS-BUFFER,
+        WS-BUFFER-LENGTH,             (Can be omitted)
+        WS-ENGINEERING-FORMAT-FLAG,   (Can be omitted)
+        WS-EXPONENT,                  (Can be omitted)
+        WS-E-OFFSET.                  (Can be omitted)
+</pre>
+===Omitted Arguments===
+Some of the arguments may be omitted in the call:
+* When WS-BUFFER-LENGTH is omitted, the buffer length used in the last CALL is assumed (last CALL where the argument was not omitted). If there was no former CALL where the length was required, the return code will be NC-RET-BADPARM.
+* When WS-ENGINEERING-FORMAT-FLAG is omitted, 'Y' (Engineering format) is assumed.
+* When WS-EXPONENT argument is omitted, no exponent value is returned.
+* When WS-E-OFFSET argument is omitted, no offset value is returned.
+
+The following shows how to make the call when the caller wants the default of engineering format and doesn't need the exponent or offset values returned:
+<pre>
+    CALL "COBCURSES-SCI-NOTATION-COMP-1"
+      USING
+        WS-COMP-1-ITEM,
+        WS-BUFFER,
+        WS-BUFFER-LENGTH,
+        OMITTED,
+        OMITTED,
+        OMITTED.
+</pre>
+===Inputs===
+<pre>
+    01  WS-COMP-1-ITEM               COMP-1.
+    01  WS-BUFFER-LENGTH             PIC 99.
+    01  WS-ENGINEERING-FORMAT-FLAG   PIC X VALUE 'Y'.
+        88  ENGINEERING-FORMAT       VALUE 'Y'
+            FALSE IS                 'N'.
+</pre>
+===Outputs===
+<pre>
+    01  WS-BUFFER                    PIC X(*).
+    01  WS-EXPONENT                  PIC S999.
+    01  WS-E-OFFSET                  PIC 99.
+</pre>
+* The edited result is placed into the buffer WS-BUFFER (with a length of your own choosing).
+* The value of the exponent is returned in WS-EXPONENT (unless omitted).
+* The offset to the start of the exponent in WS-BUFFER is returned in WS-E-OFFSET, unless the parameter is omitted. The value indicates the location of the 'E', in WS-BUFFER(WS-E-OFFSET:1). This allows the caller to easily edit out the exponent component if the WS-EXPONENT value is zero.
+
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Key was found, and entry was deleted 
+|-
+| NC-RET-BADPARAM 
+| Invalid argument or mandatory argument has been omitted 
+|}
+==Examples==
+The following example assumes that WS-COMP-1-ITEM is set to the value of 125.89, and engineering format is used. The returned offset of 11 indicates that the 'E' in the exponent is located in WS-BUFFER(WS-E-OFFSET:1).
+<pre>
+RETURNED BUFFER:   '+1.2589000E+03'
+RETURNED EXPONENT: +003
+RETURNED OFFSET:   11
+</pre>
+The next example assumes that WS-COMP-1-ITEM is 456.07 and engineering format is ''__not__'' used:
+<pre>
+RETURNED BUFFER:   '+4.5607000E+02'
+RETURNED EXPONENT: +002
+</pre>
+==Notes==
+# Introduced in Release 0.94.
+
+----
+Return to the [[Miscellaneous API Routines]].
