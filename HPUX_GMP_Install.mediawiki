@@ -1,0 +1,66 @@
+=Installing libgmp on HPUX-11=
+
+To compile for PA-RISC 2.0, using the wide model (+DA2.0W), I used (the ABI=2.0w is probably not required):
+<pre>
+$ ./configure --prefix=$HOME/local ABI=2.0w CFLAGS="+Z +DA2.0W"
+...
+</pre>
+
+The rather lengthy make process proceeds something like this:
+<pre>
+$ make
+...
+</pre>
+You should perform the checks on it before installing:
+<pre>
+$ make check
+...
+</pre>
+Now install the library:
+<pre>
+$ make install
+...snip...
+/opt/imake/bin/install -c .libs/libgmp.lai /home/proghome/wgay/local/lib/libgmp.la
+/opt/imake/bin/install -c .libs/libgmp.a /home/proghome/wgay/local/lib/libgmp.a
+ranlib /home/proghome/wgay/local/lib/libgmp.a
+chmod 644 /home/proghome/wgay/local/lib/libgmp.a
+
+Libraries have been installed in:
+   /home/proghome/wgay/local/lib
+
+If you ever happen to want to link against installed libraries
+in a given directory, LIBDIR, you must either use libtool, and
+specify the full pathname of the library, or use the `-LLIBDIR'
+flag during linking and do at least one of the following:
+   - add LIBDIR to the `SHLIB_PATH' environment variable
+     during execution
+   - use the `-Wl,+b -Wl,LIBDIR' linker flag
+
+See any operating system documentation about shared libraries for
+more information, such as the ld(1) and ld.so(8) manual pages.
+
+test -z "/home/proghome/wgay/local/include" || /home/proghome/wgay/work/feb12/gmp-4.2.1/install-sh -d "/home/proghome/wgay/local/include"
+ /opt/imake/bin/install -c -m 644 'gmp.h' '/home/proghome/wgay/local/include/gmp.h'
+test -z "/home/proghome/wgay/local/include" || /home/proghome/wgay/work/feb12/gmp-4.2.1/install-sh -d "/home/proghome/wgay/local/include"
+make  install-data-hook
+make[4]: Entering directory `/home/proghome/wgay/work/feb12/gmp-4.2.1'
+
++-------------------------------------------------------------+
+| CAUTION:                                                    |
+|                                                             |
+| If you have not already run "make check", then we strongly  |
+| recommend you do so.                                        |
+|                                                             |
+| GMP has been carefully tested by its authors, but compilers |
+| are all too often released with serious bugs.  GMP tends to |
+| explore interesting corners in compilers and has hit bugs   |
+| on quite a few occasions.                                   |
+|                                                             |
++-------------------------------------------------------------+
+
+make[4]: Leaving directory `/home/proghome/wgay/work/feb12/gmp-4.2.1'
+make[3]: Leaving directory `/home/proghome/wgay/work/feb12/gmp-4.2.1'
+make[2]: Leaving directory `/home/proghome/wgay/work/feb12/gmp-4.2.1'
+make[1]: Leaving directory `/home/proghome/wgay/work/feb12/gmp-4.2.1'
+
+</pre>
