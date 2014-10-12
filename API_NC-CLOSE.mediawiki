@@ -1,0 +1,25 @@
+=NC-CLOSE=
+This paragraph is called when your application intends to do no further terminal I/O. Normally it is called by the main program before it terminates.
+==Copy Book==
+[[COBCURSP_Explained|COBCURSP]]
+==Call==
+<pre>
+    PERFORM NC-CLOSE
+</pre>
+==Inputs==
+None
+==Outputs==
+None, but there may be side effects in areas defined in [[COBCURSG_Explained|COBCURSG]].
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Close was successful 
+|-
+| NC-RET-FAIL 
+| Failed 
+|-
+| NC-RET-OPEN 
+| CobCurses was not open 
+|)
