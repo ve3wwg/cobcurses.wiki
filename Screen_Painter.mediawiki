@@ -6,13 +6,13 @@ The screen painter is used for three different functions within the Screen Desig
 In this section, we will be primarily concerned with the designing of the screen background text.
 
 Entering the action Paint in the main screen, causes the screen painter screen to open. The first time the user uses this action the following explanatory screen is shown:
-[[image:Start_Paint_Mode.PNG align="left"]]
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/Start_Paint_Mode.png]]
 
 Essentially this information just guides the user about how to exit the “paint mode” and to move with cursor keys. It also provides guidance when the terminal cursor keys don’t work (some dumb terminals may be cursor key challenged). Press Return to continue into “paint mode”.
 
 ==Paint Mode==
 The following is an existing screen background registered for the TEMPLATE screen:
-[[image:Paint_TEMPLATE.PNG align="left"]]
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/Paint_TEMPLATE.png]]
 
 The status line reminds you that pressing Enter (return) at any point will leave the paint mode screen. To move up or down a line, press a cursor key or use the emacs styled control keys indicated previously.
 
