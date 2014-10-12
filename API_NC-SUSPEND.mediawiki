@@ -1,0 +1,24 @@
+=NC-SUSPEND=
+Use this paragraph when you need to temporarily suspend CobCurses(indirectly curses), so that you can CALL "SYSTEM" to some other program that will display messages to the screen. This call makes certain that your terminal settings will be suitable for the invoked program. The CobCurses screen session is resumed by calling [[API_NC-RESUME|NC-RESUME]].
+===Copy Book:===
+COBCURSQ
+===Call===
+<pre>
+    PERFORM NC-SUSPEND.
+</pre>
+
+===Return Codes===
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|-
+| NC-RET-OPEN 
+| CobCurses has not been opened with NC-OPEN 
+|}
+===Notes===
+# Made available in release 0.95
+----
+Return to [[Miscellaneous API Routines]]
