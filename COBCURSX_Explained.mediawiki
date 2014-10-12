@@ -1,0 +1,61 @@
+=The COBCURSX Copy Book=
+The COBCURSX copy book defines several API functions that provide extra features for application development. These routines are separate from the main API routines, because these are not strictly required to support the screen designer or curses interfaces.
+==API Categories:==
+The extra features provided in this category of functions supports the following miscellaneous functions:
+# Spreadsheet *.CSV parsing support
+# <<<placeholder>>>
+==CSV File API==
+This copy book defines interfaces to the following API routines:
+
+{|
+! API Name 
+! Status 
+! Description 
+|-
+| [[API_NC-CLEAR-CSV-HEADINGS|NC-CLEAR-CSV-HEADINGS]] 
+|   
+| Clear all registered *.CSV column header associations 
+|-
+| [[API_NC-LOAD-CSV-HEADINGS|NC-LOAD-CSV-HEADINGS]] 
+|   
+| Load the current row that contains the *.CSV column headings and associate those names with each column. 
+|-
+| [[API_NC-REGISTER-CSV-COLUMN-NO|NC-REGISTER-CSV-COLUMN-NO]] 
+|   
+| Register a buffer to a column by column number. 
+|-
+| [[API_NC-REGISTER-CSV-COLUMN|NC-REGISTER-CSV-COLUMN]] 
+|   
+| Register a buffer to a column by column heading name. 
+|-
+| [[API_NC-REGISTER-CSV-COLUMN-HEADING|NC-REGISTER-CSV-COLUMN-HEADER]] 
+|   
+| Register a column's buffer and its heading name 
+|-
+| [[API_NC-EXTRACT-CSV-RECORD|NC-EXTRACT-CSV-RECORD]] 
+|   
+| Extract all registered columns from a *.CSV record 
+|-
+| [[API_NC-EXTRACT-CSV-FIELD|NC-EXTRACT-CSV-FIELD]] 
+|   
+| Extract a single field to a buffer, by column number 
+|-
+| [[API_NC-COUNT-CSV-COLUMNS|NC-COUNT-CSV-COLUMNS]] 
+|   
+| Return count of input columns 
+|-
+| [[API_EXTRA_Configuration|COBCURSES-EXTRA-CONFIG]] 
+|   
+| Options that affect certain operations 
+|-
+| [[NC-EMIT-CSV-HEADINGS]] 
+|   
+| Emit headings for a *.CSV record 
+|-
+| [[NC-EMIT-CSV-RECORD]] 
+|   
+| Emit a *.CSV record for registered columns 
+|}
+
+----
+These features are post releast 0.92.
