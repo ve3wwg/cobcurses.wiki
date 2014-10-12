@@ -1,0 +1,29 @@
+=NC-SET-ATTRIBUTE=
+This API changes the current attribute used by the ncurses(3X) library when drawing new text on the screen. Copy book COBCATTR defines the attributes that may be used.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-SET-ATTRIBUTE
+</pre>
+===Inputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-TERMINAL-ATTRIUBTES.
+            20  NC-ATTRIBUTE            PIC 9(18) COMP-5.
+</pre>
+# Find the attribute definitions in copy book [[COBCATTR]].
+===Outputs===
+None.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|}
+===Notes===
+The underlying C library call in ncurses(3X) also changes the colour pair when the attribute is set. However, CobCurses keeps the setting of the current attribute and colour pair as separate operations, so the colour pair is unaffected by this call.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
