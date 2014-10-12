@@ -1,0 +1,39 @@
+=NC-ERROR-MESSAGE-CR=
+This routine is identical to [[API_NC-ERROR-MESSAGE|NC-ERROR-MESSAGE]] except that control returns to the calling program only after the user presses carriage return (enter). This routine differs from [[API_NC-PUT-MESSAGE-CR|NC-PUT-MESSAGE-CR]] in that it displays the message on the status line in "alert message colours".
+
+Normally the caller would only supply NC-MSG-TEXT and NC-MSG-LENGTH, since the value NC-ALERT-MSG-PAIR is usually configured at initialization time.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-ERROR-MESSAGE-CR
+</pre>
+===Inputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-CONFIGURATION.
+            20  NC-ALERT-MSG-PAIR       PIC 999 COMP-5 VALUE 0.
+        10  NC-INFO-MESSAGES.
+            20  NC-MSG-TEXT             POINTER VALUE NULL.
+            20  NC-MSG-LENGTH           PIC 9999 COMP-5 VALUE 0.
+
+</pre>
+===Outputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-INFO-MESSAGES.
+            20  NC-MSG-PAUSE            PIC X VALUE 'N'.
+</pre>
+Upon return, NC-MSG-PAUSE will hold the value 'Y'.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|}
+===Notes===
+# The application does not need to modify value NC-ALERT-MSG-PAIR, since it is provided by the CobCurses initialization.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
