@@ -1,0 +1,27 @@
+=NC-SET-COLOUR=
+This API changes the current colour pair used by the ncurses(3X) library when drawing new text on the screen. The application must have previously configured the colour pair using [[API_NC-INIT-COLOUR-PAIR|NC-INIT-COLOUR-PAIR]].
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-SET-COLOUR
+</pre>
+===Inputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-COLOUR-PAIR.
+            20  NC-PAIR-NUMBER          PIC 9999 COMP-5.
+</pre>
+* NC-PAIR-NUMBER (range 1 to NC-COLOUR-PAIRS)
+===Outputs===
+None.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|}
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
