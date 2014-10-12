@@ -1,0 +1,35 @@
+=COBCURSEX-ASSOC-COUNT=
+This routine returns the count of associations that are present in the array by instance Id.
+==Copy Book==
+None.
+===Call===
+<pre>
+    CALL "COBCURSEX-ASSOC-COUNT"
+      USING
+        IN-INSTANCE,
+        BY REFERENCE OUT-COUNT.
+
+</pre>
+===Inputs===
+<pre>
+    77  IN-INSTANCE             PIC 9(9).
+</pre>
+==Outputs==
+<pre>
+    77  OUT-COUNT               PIC 9(9).
+</pre>
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Count was returned 
+|-
+| NC-RET-NOTFOUND 
+| Instance Id was not known 
+|}
+==Notes==
+# No input value is required to be in OUT-COUNT, but the space must be allocated for it as shown.
+
+----
+Return to the [[Associative_Arrays|Associative Array API]].
