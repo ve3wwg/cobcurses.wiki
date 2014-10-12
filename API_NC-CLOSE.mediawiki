@@ -22,4 +22,4 @@ None, but there may be side effects in areas defined in [[COBCURSG_Explained|COB
 |-
 | NC-RET-OPEN 
 | CobCurses was not open 
-|)
+|}
