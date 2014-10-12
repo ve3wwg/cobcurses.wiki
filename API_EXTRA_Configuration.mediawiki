@@ -36,13 +36,13 @@ then the double quote is represented within a quoted string by specifying it twi
 <pre>
 "Field One","A ""dubious"" value","Field Three"
 </pre>
-The data content of the second field contains a double quoted word "dubious". //This convention only applies if the field starts out with a double-quote.//
+The data content of the second field contains a double quoted word "dubious". ''This convention only applies if the field starts out with a double-quote.''
 ===NC-CSV-BACKSLASH===
 When the quoting convention is set to backslash ('\'):
 <pre>
     SET NC-CSV-BACKSLASH TO TRUE.
 </pre>
-then the character following the backslash is to be taken literally, and not interpreted as a quote or a delimiter. To specify a backslash however, you must double the backslash character as '\\'. //This applies to both quoted and unquoted column content.//
+then the character following the backslash is to be taken literally, and not interpreted as a quote or a delimiter. To specify a backslash however, you must double the backslash character as '\\'. ''This applies to both quoted and unquoted column content.''
 For example:
 <pre>
 "Field one has a \, (comma).",\"Field-2,"Field 3 has a \" quote.","Four has a \\ backslash."
