@@ -1,0 +1,36 @@
+=NC-REGISTER-CSV-COLUMN-NO=
+When your *.CSV file doesn't have column headings, and you want to load the file by column number, it is possible to register your fields by using NC-REGISTER-CSV-COLUMN-NO. Simply specify a pointer to your field buffer (NC-CSV-COL-BUFFER) and its length (NC-CSV-COL-BUFLEN), and the column number starting from 1 (NC-CSV-COLUMN-NO) that you want it to associate with.
+
+'''''__Note:__''''' Registering columns this way, automatically creates a column name association based upon its six digit representation. For example, calling this routine to register column 12, associates the column heading name "000012" with your column.
+==Copy Book==
+[[COBCURSX_Explained| COBCURSX]]
+===Call===
+<pre>
+    PERFORM NC-REGISTER-CSV-COLUMN-NO
+</pre>
+===Inputs===
+<pre>
+01  COBCURSES-EXTRAS.
+    10  COBCURSES-REGISTER-COLUMN.
+        15  NC-CSV-COLUMN-NO        PIC 9999 COMP-5.
+        15  NC-CSV-COL-BUFFER       POINTER VALUE NULL.
+        15  NC-CSV-COL-BUFLEN       PIC 9999 COMP-5.
+</pre>
+===Outputs===
+None.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|-
+| NC-RET-BADPARM 
+| Bad parameter in call (null pointer or invalid length) 
+|}
+===Notes===
+# Six digit column heading names are automatically created and associated with the column.
+# This call never fails- if a prior association existed by that field number, it is replaced.
+
+----
+Return to the [[COBCURSX_Explained|COBCURSX API Index]].
