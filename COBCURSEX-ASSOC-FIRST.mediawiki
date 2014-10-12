@@ -1,0 +1,39 @@
+=COBCURSEX-ASSOC-FIRST=
+This routine is the first one called when you want to iterate through all or part of an associative array. This routine returns a handle to the first association (in no particular order), if there is one. Check the RETURN-CODE to see if there was a first item to be retrieved.
+
+See [[Iteration_Procedure|Iteration Procedure]] for information about iterating through associative arrays. See also the [[COBCURSEX-ASSOC-NEXT]] routine.
+==Copy Book==
+None.
+===Call===
+<pre>
+    CALL "COBCURSEX-ASSOC-FIRST"
+      USING
+        IN-INSTANCE,
+        OUT-HANDLE.
+
+</pre>
+===Inputs===
+<pre>
+    77  IN-INSTANCE             PIC 9(9).
+
+</pre>
+===Outputs===
+<pre>
+    77  OUT-HANDLE              PIC 9(9).
+</pre>
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Key was returned 
+|-
+| NC-RET-NOTFOUND 
+| Instance Id was unknown or invalid handle 
+|-
+| NC-RET-END 
+| Array is empty 
+|}
+
+----
+Return to the [[Associative_Arrays|Associative Array API]].
