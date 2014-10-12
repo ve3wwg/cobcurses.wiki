@@ -1,0 +1,42 @@
+=COBCURSEX-ASSOC-FETCH-DATA-X=
+When iterating through the contents of an associative array, this routine when given the iterator handle, returns the data content portion of the association.
+
+See also routines [[COBCURSEX-ASSOC-FETCH-X]] and [[COBCURSEX-ASSOC-FETCH-KEY-X]]. See [[Iteration_Procedure|Iteration Procedure]] for information about iterating through associative arrays.
+==Copy Book==
+None.
+===Call===
+<pre>
+    CALL "COBCURSEX-ASSOC-FETCH-DATA-X"
+      USING
+        IN-INSTANCE,
+        IN-HANDLE,
+        IN-ASSOC-DATA,
+        OUT-DATA-LENGTH.
+
+</pre>
+===Inputs===
+<pre>
+77  IN-INSTANCE                 PIC 9(9).
+77  IN-HANDLE                   PIC 9(9).
+01  IN-ASSOC-DATA.
+    05  IN-DATA-POINTER         POINTER.
+    05  IN-DATA-LENGTH          PIC 9999.
+</pre>
+===Outputs===
+<pre>
+77  OUT-DATA-LENGTH             PIC 9999.
+</pre>
+Data content is returned through the pointer IN-DATA-POINTER.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Data was returned 
+|-
+| NC-RET-NOTFOUND 
+| Instance Id was unknown or invalid handle 
+|}
+
+----
+Return to the [[Associative_Arrays|Associative Array API]].
