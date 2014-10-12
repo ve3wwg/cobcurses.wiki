@@ -1,6 +1,6 @@
 =Using the Screen Designer=
 Starting the Screen Designer program (sdesign) causes it to present the user with the following main-level screen:
-[[image:Main_Screen.PNG]]
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/Main_Screen.png]]
 The cursor starts off in the "Action" field. At the bottom of the screen you can see that there are the following "action" choices available:
 * S - for Save record
 * E - for Exit screen
@@ -10,7 +10,7 @@ The cursor starts off in the "Action" field. At the bottom of the screen you can
 * F - for Find record
 * O - for other actions
 Entering “O” for other actions and pressing return just alters the bottom line of the screen to reveal more actions:
-[[image:Other_Actions.PNG]]
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/Other_Actions.png]]
 The additional actions that are displayed are:
 * P - for Paint screen background
 * Q - for defining screen fields
