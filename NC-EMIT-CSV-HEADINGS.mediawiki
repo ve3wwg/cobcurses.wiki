@@ -1,0 +1,60 @@
+=NC-EMIT-CSV-HEADINGS=
+This routine uses all registered column buffers to create headings for *.CSV column text. The columns must be previously registered with one or more of the following calls:
+* [[API_NC-REGISTER-CSV-COLUMN|NC-REGISTER-CSV-COLUMN]] and [[API_NC-LOAD-CSV-HEADINGS|NC-LOAD-CSV-HEADINGS]]
+* [[API_NC-REGISTER-CSV-COLUMN-NO|NC-REGISTER-CSV-COLUMN-NO]]
+
+NC-EMIT-CSV-HEADINGS goes through every association that has been made and appends its heading content by registered column. The receiving buffer is specified by
+* NC-CSV-TEXT
+* NC-CSV-LENGTH
+
+There are [[API_EXTRA_Configuration|options]] that also affect the operation of this API. These options configure the delimiter and quoting conventions to be used.
+==Copy Book==
+[[COBCURSX_Explained| COBCURSX]]
+===Call===
+<pre>
+    PERFORM NC-EMIT-CSV-HEADINGS
+</pre>
+===Inputs===
+The transmitting buffers are taken from the prior registered associations. Visit the information about the [[API_EXTRA_Configuration|configuration options]], for the option details. Be sure to use the 88 item names when setting options.
+<pre>
+01  COBCURSES-EXTRAS.
+    10  NC-EXTRA-CONFIG.
+        15  NC-CSV-DELIMITER        PIC X VALUE ','.
+        15  NC-CSV-MULT-DEL-FLAG    PIC X VALUE 'N'.
+            88  NC-SINGLE-DELIMTER  VALUE 'N'.
+            88  NC-MULT-DEL-AS-ONE  VALUE 'Y'.
+        15  NC-CSV-QUOTE-CONVENTION PIC X VALUE '"'.
+            88  NC-CSV-QUOTE        VALUE '"'.
+            88  NC-CSV-BACKSLASH    VALUE '\'.
+    10  COBCURSES-CSV-TEXT.
+        15  NC-CSV-TEXT             POINTER VALUE NULL.
+        15  NC-CSV-LENGTH           PIC 9999 COMP-5 VALUE 0.
+</pre>
+===Outputs===
+<pre>
+    10  COBCURSES-CSV-TEXT.
+        15  NC-CSV-TEXT             POINTER VALUE NULL.
+        15  NC-CSV-LENGTH           PIC 9999 COMP-5 VALUE 0.
+</pre>
+The assembled output text line is written into the buffer pointed to by NC-CSV-TEXT for a maximum of NC-CSV-LENGTH bytes. The output is padded with blanks to fit the buffer length.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|-
+| NC-RET-TRUNCATED 
+| One or more fields were truncated 
+|-
+| NC-RET-BADPARM 
+| Bad parameter in call 
+|}
+===Notes===
+# If the final emitted text line is larger than the receiving buffer (NC-CSV-LENGTH), the RETURN-CODE will be NC-RET-TRUNCATED.
+# The receiving buffer is blank padded to NC-CSV-LENGTH characters if necessary.
+# The current setting of NC-CSV-DOUBLE-QUOTE-FLAG applies to the output data format.
+# See also [[NC-EMIT-CSV-RECORD]].
+
+----
+Return to the [[COBCURSX_Explained|COBCURSX API Index]].
