@@ -1,0 +1,103 @@
+=CobCurses Concepts=
+==Modes==
+There are two operating modes within CobCurses. They are:
+# Action mode
+# 3270 mode
+The “action mode” is the most interactive way to use CobCurses. In this mode, the application defines the screen background and fields, and then invokes the field state machine to run user action with the screen form. The application interacts with the user when CobCurses issues callbacks.
+
+Anyone familiar with 3270 terminals and mainframes can probably already guess what 3270 mode is about. This mode of operation permits the user to visit any field (an unprotected area of the screen), enter input or edit existing data. It is not until the user exists that form by pressing ENTER or a function key (PF key), that control returns back to the calling application. For application convenience, CobCurses can perform some limited validation of the fields, unless the PF key is exempt.
+
+The action mode is the most user friendly and interactive. But action mode requires more programming effort. The 3270 mode is easy to program and operate, but is not user interactive. This mode does no require the definition of a state table.
+
+Most of this manual is dedicated to “Action Mode” programming. Notes about how a particular section applies to the 3270 mode are sprinkled throughout. API details directly related to 3270 mode are described in the chapter about copy book COBC3270.
+
+==Fields==
+A "field" within CobCurses takes several input parameters (many are optional), to draw the field on the screen at a certain location and accept input with powerful editing features. The field is drawn in a colour attribute or falls back to a monichrome attribute to make the field visually distinct.
+
+A field can be exited in one of 6 ways:
+{|
+! Event 
+! Supprted Modes 
+|-
+| Return or Enter key 
+| Action or 3270 modes 
+|-
+| Cursor down/up 
+| Action mode only 
+|-
+| Tab/Backtab 
+| Action mode only 
+|-
+| Dot (.) Return 
+| Action mode only 
+|-
+| Slash (/) Return 
+| Action mode only 
+|-
+| Escape exit 
+| Action mode only 
+|-
+| Function (PF) key 
+| 3270 mode only 
+|}
+
+3270 Mode: In 3270 mode, the cursor up/down, tab and backtab keys allow the user to move to different fields within the screen form. The user must press the ENTER key or a PF key, to return control back to the calling application.
+
+The exit conditions are classified in the copy book COBCURSG as follows:
+<pre>
+88  NC-FIELD-EXIT-CR    VALUE '0'.
+88  NC-FIELD-EXIT-CD    VALUE '2'.
+88  NC-FIELD-EXIT-TAB   VALUE '3'.
+88  NC-FIELD-EXIT-CU    VALUE '1'.
+88  NC-FIELD-EXIT-BTAB  VALUE '4'.
+88  NC-FIELD-EXIT-ESC   VALUE '5'.
+88  NC-FIELD-EXIT-DOT   VALUE '.'.
+88  NC-FIELD-EXIT-SLASH VALUE '/'.
+88  NC-FIELD-EXIT-FKEY  VALUE 'F'.
+</pre>
+A simplified exit status is also provided for programs that don't care about special field exits:
+<pre>
+88  NC-FIELD-FORWARD    VALUE 'F'.
+88  NC-FIELD-BACKWARD   VALUE 'B'.
+</pre>
+Normally the following are grouped together. Forward is one of:
+<pre>
+88  NC-FIELD-EXIT-CR    VALUE '0'.
+88  NC-FIELD-EXIT-CD    VALUE '2'.
+88  NC-FIELD-EXIT-TAB   VALUE '3'.
+88  NC-FIELD-EXIT-SLASH VALUE '/'.
+</pre>
+Backward is one of:
+<pre>
+88  NC-FIELD-EXIT-CU    VALUE '1'.
+88  NC-FIELD-EXIT-BTAB  VALUE '4'.
+88  NC-FIELD-EXIT-ESC   VALUE '5'.
+88  NC-FIELD-EXIT-DOT   VALUE '.'.
+</pre>
+Why so many exit codes?
+
+The field state machine can be configured to group these to act the same, to be ignored or to cause something special to happen.
+
+In an input field, NC-FIELD-EXIT-CR usually just advances to the next input field. Also NC-FIELD-EXIT-CU or NC-FIELD-EXIT-BTAB will just go back to the prior input field (to allow a correction).
+
+The event NC-FIELD-EXIT-ESC is special in that it allows a user to cancel a long input sequence (usually with the ESC key or ^G (control-G)).
+
+The following events require further explanation:
+<pre>
+88  NC-FIELD-EXIT-DOT   VALUE '.'.
+88  NC-FIELD-EXIT-SLASH VALUE '/'.
+</pre>
+In any input field, the user can enter (in column 1) either:
+* <.> + Return (enter) key (NC-FIELD-EXIT-DOT)
+* </> + Return (enter) key (NC-FIELD-EXIT-SLASH)
+
+When this sequence of events occurs, changes (if any) are backed out of the input field and the specified event is communicated back to the calling program (note that the '.' or '/' will only respond specially when entered in column 1). This convention is very good for data entry operators that want to back up to the prior field (NC-FIELD-EXIT-DOT), or to skip a value without editing it (if permitted by the state machine). Another use of the '/' is to allow the user to indicate that the value is NULL (as opposed to being blank).
+
+Entering a '.' + Return in any other column does not create this exit event. If you want to put a dot in column one, then follow the dot by a HOME (or ^A) to column one, enter an extra blank or something prior to pressing Return.
+
+The field state machine allows you to configure what events you will recognize and which ones you will ignore or disallow.
+
+In 3270 mode the state NC-FIELD-EXIT-FKEY indicates that the user did not press ENTER, but a function key instead. Consult NC-FIELD-FKEY-NO to obtain the number of the function key (from 1 to 12).
+----
+
+Next: [[Editing_Features|Editing Features]]
