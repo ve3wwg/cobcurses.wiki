@@ -12,7 +12,7 @@ The provided TEMPLATE screen program has already has some field states defined. 
 Every screen will have at least as many states as there are user input fields. Looking at the Field State Machine Definitions screen, the New command will have the user visit fields 1 through 8 inclusive, before returning to the Action field. This tells you that you will have at least 8 states to define.
 
 To help ease the state definitions process, it is highly recommended that you reserve the first n states for n input fields. Looking at our example template screen below:
-[[image:Templ_Screen_Example.PNG align="none"]]
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/Templ_Screen_Example.png]]
 you can count 3 input fields, requiring 3 states before you get to the action field.
 To define the input sequence, you want the fields to follow one after another:
 # Input field 1 (Key Field) and then move to field # 2 (state 2)
