@@ -17,7 +17,7 @@ The column headings would register as:
 | "Last Name" 
 |-
 | 3 
-| "Email Address 
+| "Email Address" 
 |}
 Note that the column names are registered (and searched) '''''caseless'''''. If the field contains a double quote, then it should be doubled, as shown in the first column below:
 <pre>
