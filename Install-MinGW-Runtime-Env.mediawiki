@@ -1,0 +1,97 @@
+=Creating a MinGW Runtime Only Environment=
+In this section, I will outline the essential ingredients to providing your Cobol '''''application''''' enough support that it can run. We will be borrowing files from the '''''MSYS''''' environment that we used to build your Open-Cobol compiler in. If you plan to do a lot of MSYS development, you might want to keep that environment around for further development and testing.
+* First create the top level directory for your runtime-only version of MinGW. I'll use the directory C:\MinGR for the examples in here (you can substitute your own name of choice). You can do this using the Windows file explorer, or through your MinGW command window:
+<pre>
+Microsoft Windows XP [Version 5.1.2600]
+(C) Copyright 1985-2001 Microsoft Corp.
+
+C:\MinGW>mkdir \MinGR
+</pre>
+* Theoretically, the rest could be done from the convenience of your MSYS environment. But I was unsuccessful in adding new /etc/fstab mappings that would make that work.
+* However, all is not lost, because MSYS does some automatic mappings that we can use:
+<pre>
+$ mount
+C:\DOCUME~1\snark\LOCALS~1\Temp on /tmp type user (binmode,noumount)
+C:\MinGW\MSYS1.0\bin on /usr/bin type user (binmode,cygexec,noumount)
+C:\MinGW\MSYS1.0\bin on /bin type user (binmode,cygexec,noumount)
+C:\MinGW\MSYS1.0 on / type user (binmode,noumount)
+C:\MinGW\MSYS1.0 on /usr type user (binmode,noumount)
+C:\MinGW on /mingw type user (binmode)
+c: on /c type user (binmode,noumount)
+d: on /d type user (binmode,noumount)
+f: on /f type user (binmode,noumount)
+...
+y: on /y type user (binmode,noumount)
+</pre>
+From the above, you can see that C:\MinGR can also be accessed from MSYS as **/c/MinGR**.
+* First, copy over all the DLLs that you will need for the runtime:
+<pre>
+$ cd /mingw/bin
+$ cp *.dll /c/MinGR/.
+$ ls -l /c/MinGR
+total 842
+-rwxr-xr-x    1 wgay     Administ   233123 Sep 12 14:07 libcob-1.dll
+-rwxr-xr-x    1 wgay     Administ  1089219 Sep 12 14:07 libdb-4.5.dll
+-rwxr-xr-x    1 wgay     Administ   273422 Sep 12 14:07 libgmp-3.dll
+-rwxr-xr-x    1 wgay     Administ    11673 Sep 12 14:07 mingwm10.dll
+-rwxr-xr-x    1 wgay     Administ   113753 Sep 12 14:07 pdcurses.dll
+</pre>
+The following table outlines the purpose for each of these files:
+{|
+! DLL File 
+! Description 
+|-
+| libcob-1.dll 
+| OpenCobol runtime library 
+|-
+| libdb-4.5.dll 
+| Berkeley DB support 
+|-
+| libgmp-3.dll 
+| Multi-precision math library (for libcob-1.dll and OpenCobol programs) 
+|-
+| pdcurses.dll 
+| Public Domain curses library for screen I/O support 
+|-
+| mingwm10.dll 
+| Minimal GNU support for Windows (win32) 
+|}
+
+* To **test** this environment (just a cursory test), copy your HELLO.EXE executable that you made when you tested the Open-Cobol compiler to your new C:\MinGR directory:
+<pre>
+$ cp hello.exe /c/MinGR/hello.exe
+</pre>
+* Open a new console window (using your existing MinGW icon is fine for this, ''but __**don't**__ invoke the SPATH.bat file''):
+<pre>
+Microsoft Windows XP [Version 5.1.2600]
+(C) Copyright 1985-2001 Microsoft Corp.
+
+C:\MinGW>cd \MinGR
+C:\MinGR>PATH=C:\MinGR
+C:\MinGR>dir
+ Directory of C:\MinGR
+
+09/12/2007  02:16 PM    <DIR>          .
+09/12/2007  02:16 PM    <DIR>          ..
+09/12/2007  02:16 PM            20,406 hello.exe
+09/12/2007  02:07 PM           233,123 libcob-1.dll
+09/12/2007  02:07 PM         1,089,219 libdb-4.5.dll
+09/12/2007  02:07 PM           273,422 libgmp-3.dll
+09/12/2007  02:07 PM            11,673 mingwm10.dll
+09/12/2007  02:07 PM           113,753 pdcurses.dll
+               6 File(s)      1,741,596 bytes
+               2 Dir(s)   7,323,774,976 bytes free
+
+C:\MinGR>hello
+HELLO FROM MINGW!
+C:\MinGR>
+</pre>
+From the above, you can see that the HELLO.EXE program ran successfully.
+==Notes:==
+# The above was obviously not an exhaustive test (it didn't test BDB for example)
+# All DLLs referenced must be found in your PATH (modify to suit)
+# If you compile Cobol **modules** (that are also DLL files), these need to be present __'''''and'''''__ the environment variable COB_LIBRARY_PATH must be set for them (the runtime library does not search the PATH for them). For example, if you put your module MY-COBOL-SUBR.dll in C:\MinGR, then be sure to set:
+<pre>
+C:\MinGR> SET COB_LIBRARY_PATH=C:\MinGR
+</pre>
+This will notify the Open-Cobol runtime library where to look for those CALLable Cobol modules.
