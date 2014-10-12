@@ -1,0 +1,54 @@
+=NC-EXTRACT-CSV-RECORD=
+This routine uses all registered column buffers to receive *.CSV columns from a delimited text record. The columns must be previously registered with one or more of the following calls:
+* [[API_NC-REGISTER-CSV-COLUMN|NC-REGISTER-CSV-COLUMN]] and [[API_NC-LOAD-CSV-HEADINGS|NC-LOAD-CSV-HEADINGS]]
+* [[API_NC-REGISTER-CSV-COLUMN-NO|NC-REGISTER-CSV-COLUMN-NO]]
+
+NC-EXTRACT-CSV-RECORD goes through every association that has a valid buffer pointer and length, and extracts its contents by registered column number. The content is specified by
+* NC-CSV-TEXT
+* NC-CSV-LENGTH
+
+There are [[API_EXTRA_Configuration|options]] that also affect the operation of this extraction.
+==Copy Book==
+[[COBCURSX_Explained| COBCURSX]]
+===Call===
+<pre>
+    PERFORM NC-EXTRACT-CSV-RECORD
+</pre>
+===Inputs===
+The receiving column buffers are taken from the prior registered associations. Visit the information about the [[API_EXTRA_Configuration|configuration options]], for the option details. Be sure to use the 88 item names when setting options.
+<pre>
+01  COBCURSES-EXTRAS.
+    10  NC-EXTRA-CONFIG.
+        15  NC-CSV-DELIMITER        PIC X VALUE ','.
+        15  NC-CSV-MULT-DEL-FLAG    PIC X VALUE 'N'.
+            88  NC-SINGLE-DELIMTER  VALUE 'N'.
+            88  NC-MULT-DEL-AS-ONE  VALUE 'Y'.
+        15  NC-CSV-QUOTE-CONVENTION PIC X VALUE '"'.
+            88  NC-CSV-QUOTE        VALUE '"'.
+            88  NC-CSV-BACKSLASH    VALUE '\'.
+    10  COBCURSES-CSV-TEXT.
+        15  NC-CSV-TEXT             POINTER VALUE NULL.
+        15  NC-CSV-LENGTH           PIC 9999 COMP-5 VALUE 0.
+</pre>
+===Outputs===
+The field buffers that were provided in prior registration calls.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|-
+| NC-RET-TRUNCATED 
+| One or more fields were truncated 
+|-
+| NC-RET-BADPARM 
+| Bad parameter in call 
+|}
+===Notes===
+# If one or more *.CSV column's data is wider than the receiving buffer for it, the RETURN-CODE will be NC-RET-TRUNCATED.
+# All receiving buffers are first cleared, even if there is no column data for the field.
+# The current setting of NC-CSV-DOUBLE-QUOTE-FLAG apply to data extraction.
+
+----
+Return to the [[COBCURSX_Explained|COBCURSX API Index]].
