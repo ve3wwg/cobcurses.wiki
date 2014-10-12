@@ -20,3 +20,11 @@ Visit the link [[Index|Installation and configuration]] or shortcut to the insta
 A general [[General_Documentation|User Guide]] is available, which covers the conventions, recommendations and theory of operation behind CobCurses.
 ==Programming Information==
 * [[Programmers_Guide]]
+==Screen Shots==
+Cobcurses has menu capability as well, which is shown in some of the example screen shots below:
+
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/SS_Actions.jpg]]
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/SS_Avail_Fields.jpg]]
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/SS_Fields.jpg]]
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/SS_Find_Menu.jpg]]
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/SS_Screen_Designer.jpg]]
