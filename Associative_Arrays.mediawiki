@@ -1,0 +1,199 @@
+=Associative Array Functionality for COBOL Programming=
+The associative array functionality that the UNIX awk command has (also perl etc.) is a very powerful and useful feature for certain types of processing. In fact, this is what lies behind the *.CSV functionality for processing text formatted spreadsheets in CobCurses. The same functionality can be coded by hand in COBOL, but this requires a predetermined maximum size of arrays, and extensive coding to handle all the routine in memory table matters.
+==Initialization==
+Because these routines are lumped into the same COBOL module as the CSV "extras", you must copy COBCEXTRA into your WORKING-STORAGE section and COPY paragraphs from COBCURSX in your PROCEDURE DIVISION. Prior to calling any of the following COBCURSEX-* routines, you must first have called NC-EXTRA-INIT once. This insures that the COBOL module is loaded into memory.
+<pre>
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+    COPY COBCEXTRA.
+
+PROCEDURE DIVISION.
+MAIN-PROGRAM.
+    PERFORM 1000-INITIALISE.
+    ...
+    STOP RUN.
+
+1000-INITIALIZE.
+    PERFORM NC-EXTRA-INIT.
+    ...
+    EXIT.
+
+COPY COBCURSX.
+END PROGRAM XYZ.
+</pre>
+==API Routines The following table lists the API functions that are available:==
+{|
+! Routine 
+! Description 
+|-
+| [[COBCURSEX-ASSOC-INSTANCE]] 
+| Assign and create an empty new associative array 
+|-
+| [[COBCURSEX-ASSOC-ASSIGN]] 
+| Create an association between key and data 
+|-
+| [[COBCURSEX-ASSOC-HANDLE]] 
+| Return the handle from the last ASSIGN operation 
+|-
+| [[COBCURSEX-ASSOC-FETCH]] 
+| Fetch data by key 
+|-
+| [[COBCURSEX-ASSOC-DELETE]] 
+| Delete association by key 
+|-
+| [[COBCURSEX-ASSOC-DELETE-X]] 
+| Delete association by handle 
+|-
+| [[COBCURSEX-ASSOC-CLEAR]] 
+| Clear all associations for array 
+|-
+| [[COBCURSEX-ASSOC-CLEAR-ALL]] 
+| Clear (eliminate) all associative arrays 
+|-
+| [[COBCURSEX-ASSOC-COUNT]] 
+| Return the count of associations for array 
+|-
+| [[COBCURSEX-ASSOC-FETCH-X]] 
+| Return key and data content by iterator handle 
+|-
+| [[COBCURSEX-ASSOC-FETCH-KEY-X]] 
+| Return key data by iterator handle 
+|-
+| [[COBCURSEX-ASSOC-FETCH-DATA-X]] 
+| Return data by iterator handle 
+|-
+| [[COBCURSEX-ASSOC-FIRST]] 
+| Return first association by handle 
+|-
+| [[COBCURSEX-ASSOC-NEXT]] 
+| Return next association by handle 
+|}
+==Limitations of the API==
+The associative array functionality that is provided is a limited resource for your COBOL program to use. Based upon the instance id's **PIC 9(9)** data type, the maximum number of associative arrays that you can define are **1,000,000,000** (memory resources permitting).
+
+Each of these array instance's are also limited to a maximum of **1,000,000,000** stored associations, based upon the handle's data type of **PIC 9(9)**. However, in practice, each array instance will be limited to ''fewer'' entries because of the way the hashing algorithm works internally.
+
+For performance reasons, each key value is used to calculate a hash code, which then places the association into one of 31 different "association lists" (31-way hash). Each hash list, is itself limited to a maximum of **16,777,216** entries. So depending upon how evenly spread out your key values are in hash code terms, you can store from **16,777,216** to **1,000,000,000** entries into a specific array instance. If a limit is reached when creating a new association, your program will receive the RETURN-CODE value [[COBCRETC|NC-RET-RESOURCE]]. This allows you to operate to the maximum extent possible, if your application demands it. To extend its capability, you might choose to use multiple instances of an array in a subprogram.
+
+The maximum key and data lengths for any given item is restricted to **9,999** bytes. This is mainly due to the data type **PIC 9(4).**
+==Planning for Growth==
+Given that the associative array is an exhaustible in memory resource, it is not a good idea to apply it to situations subject to growth. For example, never design a program to store an undefined number of records in an associative array, since it is likely to cause some horrible swapping before it finally crashes and burns on the user someday.
+==API Parameter Types==
+The COBOL associative array API takes the following types of parameters:
+{|
+! Parameter 
+! Type 
+! Description 
+|-
+| Instance Id 
+| PIC 9(9) 
+| Identifies the array to use 
+|-
+| Handle 
+| PIC 9(9) 
+| Iterator handle (index) 
+|-
+| Key pointer 
+| POINTER 
+| Specifies where the key starts 
+|-
+| Key length 
+| PIC 9999 
+| Specifies the key's length (bytes) 
+|-
+| Data pointer 
+| POINTER 
+| Specifies where the data starts 
+|-
+| Data length 
+| PIC 9999 
+| Specifies the data length (bytes) 
+|}
+==The Instance Id==
+The API provided permits you to have up to **1,000,000,000** different associative arrays, provided that your memory resource will support it. To distinguish one array from another, you specify an "instance id" value. This is any value of your choice, within the range of 0 to 9,999,999,999. When assigning a new association, the array is automatically created if it does not already exist.
+==The Iterator Handle==
+The iteration routines return handles to items within an associative array. The handle is an index value that can be used (along with the Instance Id value), to access any of the following:
+* Key content alone
+* Data content alone
+* Key and data content together
+The handle should not be manipulated or reverse engineered. They should not be predicted because the underlying mechanism may change in a future release of the software. Handles should only be used as a reference to the data item as provided by the API routines.
+
+The handle value **999,999,999** is currently reserved to represent "no handle". However, applications should use the symbolic value '''''NC-NULL-HANDLE''''' instead, which is defined in [[COBCEXTRA]]:
+<pre>
+        15  NC-NULL-HANDLE          PIC 9(9) VALUE 999999999.
+</pre>
+Applications should however normally test the [[COBCRETC|RETURN-CODE]] instead of testing for this special value.
+
+If however, your application needs to define a ''null value'' for a handle, the value '''''NC-NULL-HANDLE''''' can safely be used if you reference it by name. This practice will allow your applications to successfully recompile after a software upgrade, without further change.
+
+Note that handle values are unique only to a particular array ''instance''. It is possible for example, to receive an identical handle for different associations in different array instances. This is not a problem, because the handle must always be used in combination with an instance id to reference an association.
+
+Also see the notes above, under the heading "Limitations of the API", for more information about handle limitations.
+==What Can be Assumed About a Handle?==
+A handle id indexes directly into an entry in your associative array. Once the association is stored in the array (by instance), it never changes. Even if you restore the same ''key'' (without a delete), the handle for that association will remain unchanged. Only after a delete and subsequent reassign of an association, ''might'' the handle change.
+
+This persistent behaviour of the handle, will not change in future revisions of CobCurses and can be relied upon by your application. This useful feature makes it possible for you to save the handle reference in the same or other associative arrays. Just remember that the handle is only useful as a reference when paired with the array's own instance id. As noted earlier, handle values are unique only to the array instance specified.
+
+A delete operation leaves a "hole" in the hash selected list, by the current implementation. So a new assign operation immediately after a delete, ''might'' re-use that same slot (hole) and result in the same handle being assigned. However, if there are other existing holes in that list, they may be used in preference (closer to the start). This sort of implementation behaviour should __'''''not'''''__ be relied upon since changes in future software updates may change this.
+==Key Pointer and Length==
+The associative array API puts no constraints on the type of key data that you may use. However, special care must be taken with any structured items, because alignment can result in undefined data physically existing between items within your key. Undefined storage will result in unsuccessful key matches later on.
+
+Examples of the simplest type of keys would be either of the following two declarations:
+<pre>
+01  WS-CUSTOMER-NUMBER             PIC 9(9).
+01  WS-SUPPLIER-CODE               PIX X(6).
+</pre>
+However, it is often necessary to use a more complicated key, like the following:
+<pre>
+01  WS-ACCOUNT-PRODUCT-KEY.
+    05  WS-ACCT-KEY-CUST-NO        PIC 9(9).
+    05  WS-ACCT-KEY-PRODUCT-CODE   PIC X(12).
+</pre>
+When calling the API routines with these keys, you need to establish a pointer and a length for them. The following is the recommended way of doing this (using the last example):
+<pre>
+01  WS-API-AREA-1.
+    05  API-KEY-POINTER            POINTER.
+    05  API-KEY-LENGTH             PIC 9999.
+...
+SET API-KEY-POINTER TO ADDRESS OF WS-ACCOUNT-PRODUCT-KEY.
+MOVE LENGTH OF WS-ACCOUNT-PRODUCT-KEY TO API-KEY-LENGTH.
+</pre>
+Key information can be any mixture of text or binary information. There is no sort order implied in the iteration routines, so sort order is unimportant.
+==Data Pointer and Length==
+Very similar to the key parameters, some API routines involve the specification of data and data length. Like key data, the data used can be simple data items or structured items. The following shows an example of a small data structure and the parameter setup to point to it:
+<pre>
+01  WS-MSTR-RECORD.
+    05  MSTR-COMPANY-NO            PIC 9.
+    05  MSTR-PRODUCT-NO            PIC X(12).
+    05  MSTR-SUPPLIER-NO           PIC 9(6).
+    05  MSTR-QUANTITY-IN-STOCK     PIC 9(8) COMP.
+
+01  WS-DATA-AREA-1.
+    05  WS-DA1-DATA-POINTER        POINTER.
+    05  WS-DA1-DATA-LENGTH         PIC 9999.
+....
+SET WS-DA1-DATA-POINTER TO ADDRESS OF WS-MSTR-RECORD.
+MOVE LENGTH OF WS-MSTR-RECORD TO WS-DA1-DATA-LENGTH.
+</pre>
+In this example, you'll notice that item MSTR-QUANTITY-IN-STOCK is a COMP data item. Binary or text items can be stored in your associative array as you deem necessary.
+==Sort Order==
+The only key requirement that the associative array API has is that it must be possible to distinguish between identical keys and differing keys. There is __'''''no'''''__ sort order implied, and the iteration routines return items in a physical sequence, which is subject to change.
+==Key Comparisons==
+The key comparisons that are used are binary comparisons, since the key content may contain any content that the application designer has chosen to use. Key lengths can play a role in key comparisons (see also "A Note About Lengths" below). The following key comparison rules are used:
+* If the keys are of the ''same'' length, but ''differ'', then the keys ''differ.''
+* If the keys are of the ''same'' length, but ''equal'', then the keys '''''equal**.''
+* If the ''common'' length of the keys ''differ'', then the keys ''differ.''
+* If the ''common'' length of the keys are ''equal'', but the lengths ''differ'', the keys ''differ.''
+In other words:
+* The keys only match if the ''length'' and ''content'' both match.
+==A Note About Lengths==
+Pay special attention to routines that return key and data information. Parameters that are marked Input and Output with the "IO-" prefix indicate that, it must contain the maximum length of the buffer going into the called routine. Upon return, that same parameter will be updated to indicate the data length that was returned.
+
+Normally with structured data the input and returned lengths should equal. However, if the stored association for some reason has larger data than the receiving buffer will accept, the data returned will be truncated to the maximum length that was given going into the call. If the stored data is smaller than the maximum size of the receiving buffer, the buffer is first zeroed out with binary zeros, and only the stored data is returned (with the smaller length value returned by the call).
+
+The only time that these lengths should be of concern is when the key or data length has been stored with different lengths by your calling application.
+==Advanced Techniques==
+If your application should need an array of arrays, it is possible to do this by storing the instance id of the array in the first array's data item. Then when you do your first keyed lookup, the instance id is returned, allowing you then to use that array (by instance).
+
+----
+Back to [[Programmers_Guide|Programmer's Guide]]
