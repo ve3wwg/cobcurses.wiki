@@ -23,3 +23,4 @@ Visit the link [[Index|Installation and configuration]] or shortcut to the insta
 ==User Guide==
 A general [[General_Documentation|User Guide]] is available, which covers the conventions, recommendations and theory of operation behind CobCurses.
 ==Programming Information==
+[[Programmers_Guide]]
