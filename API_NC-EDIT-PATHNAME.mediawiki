@@ -1,0 +1,85 @@
+=NC-EDIT-PATHNAME=
+This routine is provided to make it easier for COBOL programs to have their Indexed Sequential Files in a location that depends upon the program's environment (i.e. environment variables on platforms that support them). The Screen Designer is an example of a suite with such a requirement, since by default it locates its files by checking for these environment variables:
+* COBCURSES_TOPDIR
+* COBCURSES_DATADIR
+When they are not defined, the CobCurses library assumes some defaults. See the section about [[Environment_Variables|Environment Variables]] for more details.
+
+This is one of the few routines that is permitted to be called before [[API_NC-OPEN|NC-OPEN]] has been called. This restriction is necessary due to the way that COBOL modules are loaded.
+
+----
+
+__'''''Note:'''''__ ''This routine is now considered **obsolete**.'' ''Use the CALLable routine [[COBCURSES-INIT-PATHNAME]] instead.'' ''NC-EDIT-PATHNAME will be withdrawn in a future release.''
+
+----
+
+NC-EDIT-PATHNAME looks for strings of the form ${VARNAME}. VARNAME is then looked up in the list of exported environment variables, and if defined, its value is substituted in its place (if not defined, a null string is supplied in its place). NC-EDIT-PATHNAME scans NC-PATHNAME until no further occurences are found. This recursive replacement allows indirection. For example, the Screen Designer defines one file name as:
+<pre>
+    VALUE "${COBCURSES_DATADIR}/SCREENS.X"
+</pre>
+But if the environment variable COBCURSES_DATADIR is defined as "${COBCURSES_TOPDIR}/data" (as it is by default), then this allows COBCURSES_TOPDIR to be changed without changing the definition of COBCURSES_DATADIR.
+
+Upon return, both the values NC-PATHNAME and NC-PATHNAME-LENGTH are populated. If you are returning the expanded pathname to a smaller buffer, you can check to see if NC-PATHNAME-LENGTH is longer than your receiving buffer, and issue an application error message.
+
+Note that NC-EDIT-PATHNAME ignores strings of the form "$HOME/whatever". It insists upon the curly braces to avoid problems with file names that might contain dollar signs within them.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-EDIT-PATHNAME
+</pre>
+===Inputs===
+<pre>
+    01  NC-COBCURSES.
+        10  FILLER.
+            20  NC-PATHNAME             PIC X(1024).
+</pre>
+===Outputs===
+<pre>
+    01  NC-COBCURSES.
+        10  FILLER.
+            20  NC-PATHNAME             PIC X(1024).
+            20  NC-PATHNAME-LENGTH      PIC 9999 COMP-5 VALUE 0.
+</pre>
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|}
+===Notes===
+# You must use the ${HOME} curly bracket syntax to invoke subsitutions.
+
+----
+==Example:==
+In the INPUT-OUTPUT SECTION, define the file something like this (note reference to SOME-FILE-NAME):
+<pre>
+    SELECT SOME-FILE
+        ASSIGN TO SOME-FILE-NAME
+        ORGANIZATION IS INDEXED
+        ACCESS IS RANDOM
+        RECORD KEY IS ...
+</pre>
+In the WORKING-STORAGE SECTION somewhere:
+<pre>
+   01  SOME-FILE-NAME             PIC X(256)
+       VALUE "${MY_DATA_DIR}/SOMEFILE.X".
+</pre>
+Prior to opening the file, perform the following:
+<pre>
+       MOVE SOME-FILE-NAME TO NC-PATHNAME.
+       PERFORM NC-EDIT-PATHNAME.
+       MOVE NC-PATHNAME TO SOME-FILE-NAME.
+</pre>
+Finally the file is opened with something like:
+<pre>
+       OPEN OUTPUT SOME-FILE.
+</pre>
+Make sure that your environment variable MY_DATA_DIR is defined ''and'' exported, prior to your program run:
+<pre>
+$ MY_DATA_DIR="$HOME/invoicing"
+$ export MY_DATA_DIR
+</pre>
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
