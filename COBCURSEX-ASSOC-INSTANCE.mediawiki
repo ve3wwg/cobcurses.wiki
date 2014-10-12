@@ -1,0 +1,34 @@
+=COBCURSEX-ASSOC-INSTANCE=
+This routine is provided as a programming convenience, since the application designer is free to choose his own instance id numbers. However, there are occasions where perhaps an undefined number of array instances may need to be created, and the developer simply needs a reference to a newly created and empty associative array.
+
+This routine assigns an '''''unused''''' instance id and then creates an empty associative array with that id. The id value is returned to the caller. Successive calls result in new arrays being created and their new ids being returned.
+==Performance Note==
+This API starts allocating from **100,000** for its instance ids. If you have many many arrays already defined with instance numbers above this starting point, then future calls will have to skip over them, looking for an unassigned instance. For this reason, it might be more sensible to choose your own instance id numbers below this starting point. This will also let you immediately determine if they are developer assigned or system assigned instance id values.
+
+If you have huge amounts of storage, and you have nearly maxed out on all of the instances possible, this routine will be horribly slow, as it will try up to 1,000,000,000 times looking for a free instance id. If no slots are available the return code will (eventually) be NC-RET-RESOURCE.
+==Copy Book==
+None.
+===Call===
+<pre>
+    CALL "COBCURSEX-ASSOC-INSTANCE"
+        USING WS-OUT-INSTANCE-ID.
+</pre>
+===Inputs===
+None.
+===Outputs===
+<pre>
+    01  WS-OUT-INSTANCE-ID        PIC 9(9).
+</pre>
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|-
+| NC-RET-RESOURCE 
+| No more arrays are available 
+|}
+
+----
+Return to the [[Associative_Arrays|Associative Array API]].
