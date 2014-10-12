@@ -48,7 +48,7 @@ The calling program should check the RETURN-CODE upon return, since a value of N
 | Screen size is too small 
 |}
 ==When the Screen is Too Small==
-When routine NC-DRAW-SCREEN detects that your screen is too small a message like the example [[https://github.com/ve3wwg/cobcurses/blob/master/images/ScreenTooSmall.png align="right"]] shown at right before returning to the calling program with the error code NC-RET-FAILED in RETURN-CODE. The calling program should take care to check the RETURN-CODE value for success, since this situation is quite real when using the X Window system (using an xterm or similar client). If however, you left the columns and lines as zero in the main screen definition, this check is bypassed.
+When routine NC-DRAW-SCREEN detects that your screen is too small a message like the example [[https://github.com/ve3wwg/cobcurses/blob/master/images/ScreenTooSmall.png]] shown at right before returning to the calling program with the error code NC-RET-FAILED in RETURN-CODE. The calling program should take care to check the RETURN-CODE value for success, since this situation is quite real when using the X Window system (using an xterm or similar client). If however, you left the columns and lines as zero in the main screen definition, this check is bypassed.
 
 Additionally, if there are insufficient colour pairs available when operating in colour mode, NC-DRAW-SCREEN will revert to monichrome operation by setting the value NC-CAP-COLOUR to 'N'.
 
