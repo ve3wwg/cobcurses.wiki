@@ -1,0 +1,37 @@
+=NC-PUT-MESSAGE-CR=
+This routine is used to put a message on the bottom line of the screen (the information line). This routine is identical to [[API_NC-PUT-MESSAGE|NC-PUT-MESSAGE]] except that it waits for a carriage return (enter key) before control returns to the calling program.
+
+Normally the caller only supplies a value for NC-MSGBUG, since the value NC-INFO-MSG-PAIR is established at initialization.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-PUT-MESSAGE-CR
+</pre>
+===Inputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-CONFIGURATION.
+            20  NC-INFO-MSG-PAIR        PIC 999 COMP-5 VALUE 0.
+        10  NC-INFO-MESSAGES.
+            20  NC-MSGBUF               PIC X(300).
+</pre>
+===Outputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-INFO-MESSAGES.
+            20  NC-MSG-PAUSE            PIC X VALUE 'N'.
+</pre>
+# Upon return the value NC-MSG-PAUSE will contain 'Y'.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|}
+===Notes===
+# The application would not normally modify the value NC-INFO-MSG-PAIR, since CobCurses does initialize this to a reasonable value. However, it is one of the inputs used.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
