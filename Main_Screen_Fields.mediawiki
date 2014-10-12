@@ -1,19 +1,19 @@
 =Main Screen Fields=
-[[image:Main_Screen_Name.PNG align="right"]] The first field (__Screen Name__) is what the screen is indexed by. It is the primary key for the main screen file.
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/Main_Screen_Name.png]] The first field (__Screen Name__) is what the screen is indexed by. It is the primary key for the main screen file.
 
-Fields 2 through 4 are for documentation purposes only.[[image:Main_Doc_Fields.PNG align="right"]]
+Fields 2 through 4 are for documentation purposes only.[[https://github.com/ve3wwg/cobcurses/blob/master/images/Main_Doc_Fields.png]]
 
 Field 5 (__Title Line)__ is the text that you would [[image:Main_Title_Field.PNG align="right"]]like to have centered at the top of the screen. If you leave this field blank, no title line will be displayed in your generated screen.
 
-[[image:Main_Show_Date_Time.PNG align="left"]] Fields 6 and 7 (__Show Date__ and __Show Time__ respectively) are binary inputs that indicate whether or not you want the date and time showing on the left and right corners of the title line respectively. Setting either of these to __N__ disables that display option in your generated screen.
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/Main_Show_Date_Time.png]] Fields 6 and 7 (__Show Date__ and __Show Time__ respectively) are binary inputs that indicate whether or not you want the date and time showing on the left and right corners of the title line respectively. Setting either of these to __N__ disables that display option in your generated screen.
 
-Field 8 (__Action Field__) is a binary value that indicates whether or not you are using an action field within your[[image:Main_Action.PNG align="right"]] screen. Specify __N__ for screens that only accept input from one or more input fields. Screens that edit records usually need an action field. For these, specify __Y__.
+Field 8 (__Action Field__) is a binary value that indicates whether or not you are using an action field within your[[https://github.com/ve3wwg/cobcurses/blob/master/images/Main_Action.png]] screen. Specify <ul>N</ul> for screens that only accept input from one or more input fields. Screens that edit records usually need an action field. For these, specify <ul>Y</ul>.
 
-[[image:Main_Min_Cols_Lines.PNG align="left"]] Fields 9 and 10 specify the minimum columns and lines respectively that your screen needs to operate correctly. This is especially important for xterm window use where the user controls the size of the window.
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/Main_Min_Cols_Lines.png]] Fields 9 and 10 specify the minimum columns and lines respectively that your screen needs to operate correctly. This is especially important for xterm window use where the user controls the size of the window.
 
-Field 11 (__Min. Colour Pairs__) specifies how many colour pairs the application insists upon for proper[[image:Main_Min_Pairs.PNG align="right"]] operation. Specify zero if you do not allocate any colour pairs. Screen Designer screens will use the two highest colour pairs available and colour pairs 1 and 2. Applications should start using pair 3 and higher. If you plan to specify your own colours, then indicate the number of colour pairs required (if essential).
+Field 11 (__Min. Colour Pairs__) specifies how many colour pairs the application insists upon for proper[[https://github.com/ve3wwg/cobcurses/blob/master/images/Main_Min_Pairs.png]] operation. Specify zero if you do not allocate any colour pairs. Screen Designer screens will use the two highest colour pairs available and colour pairs 1 and 2. Applications should start using pair 3 and higher. If you plan to specify your own colours, then indicate the number of colour pairs required (if essential).
 
-[[image:Main_Copy_Books.PNG align="left"]] Fields 12 and 13 (__W-S Section__ and __Procedure Div__) are simple file names that the screen generator will use when generating copy books. __Note:__ //These fields are ignored in CobCurses releases prior to 0.93.//
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/Main_Copy_Books.png]] Fields 12 and 13 (<ul>W-S Section</ul> and <ul>Procedure Div</ul>) are simple file names that the screen generator will use when generating copy books. <ul>Note:</ul> ''These fields are ignored in CobCurses releases prior to 0.93.''
 ----
 
 '''Next:''' [[Screen_Painter|The Screen Painter]]
