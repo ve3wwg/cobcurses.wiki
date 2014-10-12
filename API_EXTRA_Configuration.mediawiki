@@ -54,7 +54,7 @@ This results in the three values (shown with < and > as content quotation marks)
 ! Value 
 |-
 | 1 
-| \<Field one has a , (comma).\> 
+| <pre><Field one has a , (comma).></pre> 
 |-
 | 2 
 | \<"Field-2\> 
