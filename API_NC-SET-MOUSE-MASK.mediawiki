@@ -1,0 +1,51 @@
+=NC-SET-MOUSE-MASK=
+This API call allows you to select which mouse events you are interested in.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-SET-MOUSE-MASK
+</pre>
+===Inputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-MOUSE-MASKS.
+            20  NC-B1-MASK.
+                25  NC-B1-PRESSED-MSK   PIC X.
+                25  NC-B1-RELEASED-MSK  PIC X.
+                25  NC-B1-CLICKED-MSK   PIC X.
+                25  NC-B1-D-CLICKED-MSK PIC X.
+                25  NC-B1-T-CLICKED-MSK PIC X.
+            20  NC-B2-MASK.
+                25  NC-B2-PRESSED-MSK   PIC X.
+                25  NC-B2-RELEASED-MSK  PIC X.
+                25  NC-B2-CLICKED-MSK   PIC X.
+                25  NC-B2-D-CLICKED-MSK PIC X.
+                25  NC-B2-T-CLICKED-MSK PIC X.
+            20  NC-B3-MASK.
+                25  NC-B3-PRESSED-MSK   PIC X.
+                25  NC-B3-RELEASED-MSK  PIC X.
+                25  NC-B3-CLICKED-MSK   PIC X.
+                25  NC-B3-D-CLICKED-MSK PIC X.
+                25  NC-B3-T-CLICKED-MSK PIC X.
+</pre>
+===Outputs===
+None.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|-
+| NC-RET-FAIL 
+| Failed 
+|-
+| NC-RET-NSUPPORT 
+| Not supported (no mouse support) 
+|}
+===Notes===
+# CobCurses muse have mouse support compiled in, and the curses library used must support mice (this usually implies ncurses).
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
