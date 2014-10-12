@@ -1,0 +1,37 @@
+=NC-REGISTER-CSV-COLUMN=
+This routine allows you to register a field buffer by it's column heading name. This requires the prior use of the call [[API_NC-LOAD-CSV-HEADINGS|NC-LOAD-CSV-HEADINGS]] to name the columns.
+
+Specify the column heading name in NC-CSV-HEADING, and the buffer and length in NC-CSV-COL-BUFFER and NC-CSV-COL-BUFLEN respectively.
+==Copy Book==
+[[COBCURSX_Explained| COBCURSX]]
+===Call===
+<pre>
+    PERFORM NC-REGISTER-CSV-COLUMN
+</pre>
+===Inputs===
+<pre>
+01  COBCURSES-EXTRAS.
+    10  COBCURSES-REGISTER-COLUMN.
+        15  NC-CSV-HEADING          PIC X(64).
+        15  NC-CSV-COL-BUFFER       POINTER VALUE NULL.
+        15  NC-CSV-COL-BUFLEN       PIC 9999 COMP-5.
+</pre>
+===Outputs===
+None.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|-
+| NC-RET-BADPARM 
+| Bad parameter in call 
+|}
+===Notes===
+# The call will fail if NC-LOAD-CSV-HEADINGS has not been called.
+# Heading names are case ''insensitive''.
+# Trailing blanks on a column name are ignored.
+
+----
+Return to the [[COBCURSX_Explained|COBCURSX API Index]].
