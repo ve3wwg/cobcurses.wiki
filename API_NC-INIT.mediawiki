@@ -1,0 +1,186 @@
+==NC-INIT==
+The purpose of this routine is to initialize all of the CobCurses arrays to default values. It also puts CobCurses into “action mode” (see also 3270 mode). Normally application developers would not code the screen’s background screen segments, field definitions, state machine or restricted character sets for themselves (this is done by generated code out of the Screen Designer). But when custom entries are required, initialization of defaults makes it easier for the developer because the default values would not need to be specified.
+
+This paragraph should be the first thing that is called within a screen subprogram (assuming the main program has already opened the terminal with [[API_NC-OPEN|NC-OPEN]]). This NC-INIT initialization must occur before the procedure division copy book code for initializing the definitions of your screen segments and fields etc. Some of the generated code depends upon these defaults established by NC-INIT.
+==Copy Book==
+[[COBCURSQ_Explained|COBCURSQ]]
+
+==Call==
+<pre>
+    PERFORM NC-INIT
+</pre>
+==Inputs==
+None.
+==Outputs==
+<pre>
+    01  NC-RESTRICT-MAPS.
+        10  NC-RESTRICTX                PIC 99 COMP-5.
+        10  NC-RESTRICT-CHARSET         PIC X(80) OCCURS 20 TIMES.
+    01  NC-FIELD-DESCRIPTORS.
+        10  NC-FIELD-NUMBER             PIC 99 COMP-5.
+        10  NC-FDESC OCCURS 1 TO 80 TIMES.
+            20  ...
+    01  NC-SCREEN-DEFINITION.
+        10  NC-SCREENX                  PIC 9999 COMP-5.
+        10  NC-SCREEN-COUNT             PIC 9999 COMP-5.
+        10  NC-SCREEN-DATE              PIC 9(8) COMP-5.
+        10  NC-SCREEN-TIME              PIC 9(8) COMP-5.
+        10  NC-SCREEN-TITLEX            PIC 9999 COMP-5.
+        10  NC-BG-SCREEN OCCURS 80 TIMES.
+            20  ...
+    01  NC-FIELD-SEQUENCES.
+        10  NC-FSEQ-LAST                PIC 9999 COMP-5 VALUE 0.
+        10  NC-FSEQ-STATE               PIC 9999 COMP-5 VALUE 1.
+        10  NC-FSEQ-NEXT                PIC 9999 COMP-5 VALUE 0.
+        10  NC-FSEQUENCE OCCURS 1 TO 80 TIMES.
+            20  NC-FSEQ-FIELD-NO        PIC 9999 COMP-5.
+            20  NC-FSEQ-BCK-TO          PIC 9999 COMP-5.
+            20  NC-FSEQ-FWD-TO          PIC 9999 COMP-5.
+            20  NC-FSEQ-ESC-TO          PIC 9999 COMP-5.
+            20  NC-FSEQ-SLASH-TO        PIC 9999 COMP-5.
+    01  NC-COBCURSES.
+        10  NC-MOUSE-MASKS.
+            20  NC-B1-MASK.
+                25  NC-B1-PRESSED-MSK   PIC X.
+                25  NC-B1-RELEASED-MSK  PIC X.
+                25  NC-B1-CLICKED-MSK   PIC X.
+                25  NC-B1-D-CLICKED-MSK PIC X.
+                25  NC-B1-T-CLICKED-MSK PIC X.
+            20  NC-B2-MASK.
+                25 ...
+            20  NC-B3-MASK.
+                25 ...
+</pre>
+===Defaults for NC-BG-SCREEN===
+The following defaults are established for all array entries for NC-BG-SCREEN upon conclusion of NC-INIT:
+{|
+! NC-BG-TEXT 
+! NULL 
+|-
+| NC-BG-LENGTH 
+| ZERO 
+|-
+| NC-BG-Y 
+| ZERO 
+|-
+| NC-BG-X 
+| ZERO 
+|-
+| NC-BG-COLOUR-PAIR 
+| ZERO 
+|-
+| NC-BG-BOLD 
+| N 
+|-
+| NC-BG-UNDERLINE 
+| N 
+|-
+| NC-BG-REVERSE 
+| N 
+|-
+| NC-BG-TITLE-FLAG 
+| N 
+|-
+| NC-BG-DATE 
+| N 
+|-
+| NC-BG-TIME 
+| N 
+|}
+The purpose of each of these members is described in the section for the [[COBCURSL_Explained|COBCURSL]] copy book.
+===Defaults for NC-FDESC===
+The following defaults are established for all array entries for NC-FDESC upon the conclusion of NC-INIT:
+{|
+! NC-FDESC-LINE 
+! ZERO 
+|-
+| NC-FDESC-COLUMN 
+| ZERO 
+|-
+| NC-FDESC-ADDRESS 
+| NULL 
+|-
+| NC-FDESC-LENGTH 
+| ZERO 
+|-
+| NC-FDESC-WINLENGTH 
+| ZERO 
+|-
+| NC-FDESC-CLEAR 
+| N 
+|-
+| NC-FDESC-UPPERCASE 
+| Y 
+|-
+| NC-FDESC-MASK 
+| N 
+|-
+| NC-FDESC-NOT-BLANK 
+| N 
+|-
+| NC-FDESC-YN 
+| N 
+|-
+| NC-FDESC-VERIFY 
+| N 
+|-
+| NC-FDESC-RESTRICT 
+| ZERO 
+|-
+| NC-FDESC-SIGNED 
+| N 
+|-
+| NC-FDESC-DIGITS 
+| ZERO 
+|-
+| NC-FDESC-DECPLACES 
+| ZERO 
+|-
+| NC-FDESC-INFO 
+| NULL 
+|-
+| NC-FDESC-INFOLEN 
+| ZERO 
+|-
+| NC-FDESC-VISIBLE 
+| Y 
+|-
+| NC-FDESC-IGNORE-CHGS 
+| N 
+|-
+| NC-FDESC-COLOUR-FLAG 
+| N 
+|-
+| NC-FDESC-COLOUR-PAIR 
+| ZERO 
+|}
+The full description of these members is found in the section for the [[COBCURSL_Explained|COBCURSL]] copy book.
+===Defaults for NC-FSEQUENCE===
+The following defaults are established for all array entries for NC-FSEQUENCE upon the conclusion of NC-INIT:
+{|
+! NC-FSEQ-FIELD-NO 
+! ZERO 
+|-
+| NC-FSEQ-BCK-TO 
+| ZERO 
+|-
+| NC-FSEQ-FWD-TO 
+| ZERO 
+|-
+| NC-FSEQ-ESC-TO 
+| ZERO 
+|-
+| NC-FSEQ-SLASH-TO 
+| ZERO 
+|}
+The full description of these members is found in the section for the [[COBCURSL_Explained|COBCURSL]] copy book.
+===Defaults for NC-RESTRICT-CHARSET===
+The following defaults are established for all array entries for NC-RESTRICT-CHARSET upon the conclusion of NC-INIT
+{|
+! NC-RESTRICT-CHARSET 
+! SPACES 
+|}
+The full description of these members is found in the section for the [[COBCURSL_Explained|COBCURSL]] copy book.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
