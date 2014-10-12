@@ -1,0 +1,22 @@
+=NC-CLEAR-TO-END-LINE=
+This API call blanks out all columns from the present cursor position to the end of the line (clear to end of line).
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-CLEAR-TO-END-LINE
+</pre>
+===Inputs===
+None.
+===Outputs===
+None.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|}
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
