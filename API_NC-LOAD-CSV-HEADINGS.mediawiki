@@ -1,0 +1,57 @@
+=NC-LOAD-CSV-HEADINGS=
+This routine loads the spreadsheet *.CSV text as pointed to by NC-CSV-TEXT, for NC-CSV-LENGTH and parses it into columns. The contents of each column becomes the label for the column (i.e. the column name). Any prior registered associations are cleared before the current associations are loaded.
+
+Assuming that the pointer and length pointed to the following text:
+<pre>
+"First Name","Last Name","Email Address"
+</pre>
+The column headings would register as:
+{|
+! Column No. 
+! Column Name 
+|-
+| 1 
+| "First Name" 
+|-
+| 2 
+| "Last Name" 
+|-
+| 3 
+| "Email Address 
+|}
+Note that the column names are registered (and searched) '''''caseless'''''. If the field contains a double quote, then it should be doubled, as shown in the first column below:
+<pre>
+"Highly ""Dubious"" Result","Notes"
+</pre>
+==Copy Book==
+[[COBCURSX_Explained| COBCURSX]]
+===Call===
+<pre>
+    PERFORM NC-LOAD-CSV-HEADINGS
+</pre>
+===Inputs===
+<pre>
+01  COBCURSES-EXTRAS.
+    10  COBCURSES-CSV-TEXT.
+        15  NC-CSV-TEXT             POINTER VALUE NULL.
+        15  NC-CSV-LENGTH           PIC 9999 COMP-5 VALUE 0.
+</pre>
+===Outputs===
+None.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|-
+| NC-RET-BADPARM 
+| Bad parameter in call 
+|}
+===Notes===
+# The registration takes place internally within memory.
+# All name associations are caseless.
+# This call implies a call to [[API_NC-CLEAR-CSV-HEADINGS|NC-CLEAR-CSV-HEADINGS]]
+
+----
+Return to the [[COBCURSX_Explained|COBCURSX API Index]].
