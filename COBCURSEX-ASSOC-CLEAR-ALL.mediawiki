@@ -1,0 +1,24 @@
+=COBCURSEX-ASSOC-CLEAR-ALL=
+This routine can be called to eliminate all associative arrays currently in existence.
+==Copy Book==
+None.
+===Call===
+<pre>
+    CALL "COBCURSEX-ASSOC-CLEAR-ALL".
+</pre>
+===Inputs===
+None.
+===Outputs===
+None.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|}
+===Notes===
+This routine has no effect on the CSV spreadsheet API, even though it uses associative arrays in its implementation.
+
+----
+Return to the [[Associative_Arrays|Associative Array API]].
