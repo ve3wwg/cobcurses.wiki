@@ -1,0 +1,34 @@
+=COBCURSEX-ASSOC-DELETE=
+This routine permits the application to remove an association between key and data, by its key for the array identified by IN-INSTANCE.
+==Copy Book==
+None.
+===Call===
+<pre>
+    CALL "COBCURSEX-ASSOC-DELETE"
+      USING
+        IN-INSTANCE,
+        ASSOC-KEY-PARAM.
+
+</pre>
+===Inputs===
+<pre>
+77  IN-INSTANCE                 PIC 9(9).
+01  ASSOC-KEY-PARAM.
+    05  IN-KEY-POINTER          POINTER.
+    05  IN-KEY-LENGTH           PIC 9999.
+</pre>
+===Outputs===
+No output.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Key was found, and entry was deleted 
+|-
+| NC-RET-NOTFOUND 
+| Instance or key value was not found 
+|}
+
+----
+Return to the [[Associative_Arrays|Associative Array API]].
