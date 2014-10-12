@@ -1,0 +1,49 @@
+=COBCURSEX-ASSOC-FETCH-X=
+This routine is called when the application is iterating through an associative array to return the key and data content of the association.
+
+See also routines [[COBCURSEX-ASSOC-FETCH-KEY-X]] OR [[COBCURSEX-ASSOC-FETCH-DATA-X]]. See [[Iteration_Procedure|Iteration Procedure]] for information about iterating through associative arrays.
+==Copy Book==
+None.
+===Call===
+<pre>
+    CALL "COBCURSEX-ASSOC-FETCH-X"
+      USING
+        IN-INSTANCE,
+        IN-HANDLE,
+        IN-ASSOC-KEY,
+        IN-ASSOC-DATA,
+        OUT-KEY-LENGTH,
+        OUT-DATA-LENGTH.
+
+</pre>
+===Inputs===
+<pre>
+77  IN-INSTANCE                 PIC 9(9).
+77  IN-HANDLE                   PIC 9(9).
+01  IN-ASSOC-KEY.
+    05  IN-KEY-POINTER          POINTER.
+    05  IN-KEY-LENGTH           PIC 9999.
+01  IN-ASSOC-DATA.
+    05  IN-DATA-POINTER         POINTER.
+    05  IN-DATA-LENGTH          PIC 9999.
+</pre>
+Values IN-KEY-LENGTH and IN-DATA-LENGTH must contain the maximum buffer sizes prior to calling the routine.
+===Outputs===
+<pre>
+77  OUT-KEY-LENGTH              PIC 9999.
+77  OUT-DATA-LENGTH             PIC 9999.
+</pre>
+Data content is returned to the buffers pointed to by the POINTER values. The returned lengths are returned in the length items OUT-KEY-LENGTH and OUT-DATA-LENGTH.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Key and data was returned 
+|-
+| NC-RET-NOTFOUND 
+| Instance unknown, or handle was invalid 
+|}
+
+----
+Return to the [[Associative_Arrays|Associative Array API]].
