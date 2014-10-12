@@ -1,0 +1,76 @@
+=CobCurses Editing Features=
+
+A CobCurses input field supports these user keys (in action mode or 3270 mode):
+{|
+! Key 
+! EMACS-like keystroke 
+! Function 
+|-
+| HOME 
+| ^A (Control-A) 
+| Cursor to column 1 
+|-
+| END 
+| ^E 
+| Cursor to end of line. When repeated a second time, moves to the first blank of the trailing blanks. 
+|-
+| Arrow Left 
+| ^B 
+| Cursor left 
+|-
+| Arrow Right 
+| ^F 
+| Cursor right 
+|-
+| Arrow Up 
+| ^P 
+| Cursor up 
+|-
+| Arrow Down 
+| ^N 
+| Cursor down 
+|-
+|   
+| ^W 
+| Word right 
+|-
+|   
+| ^R 
+| Word left 
+|-
+| ESC 
+| ^G 
+| Escape field 
+|-
+| DEL 
+| ^D 
+| Delete character 
+|-
+| Backspace 
+| ^H 
+| Backspace character 
+|-
+|   
+| ^K 
+| Kill (delete) to end of line 
+|-
+|   
+| ^Z 
+| Undo last change 
+|-
+|   
+| ^U 
+| Complete undo (restores original value) 
+|-
+|   
+| ^Y 
+| Yank last killed text from ^K 
+|-
+| INS/Insert 
+|   
+| Toggles insert mode 
+|}
+An input field always starts in overtype mode. Pressing the INS key allows the user to insert characters at the point of the cursor. Pressing it again, returns the field to overtype mode.
+----
+
+Next: [[Using_Screen_Designer|Using Screen Designer]]
