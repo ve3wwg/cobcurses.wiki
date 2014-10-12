@@ -1,0 +1,29 @@
+=COBCURSEX-ASSOC-DELETE-X=
+This routine permits the application developer to specify the association to delete by its handle.
+==Copy Book==
+None.
+===Call===
+<pre>
+    CALL "COBCURSEX-ASSOC-DELETE-X" USING
+        IN-INSTANCE, IN-HANDLE.
+</pre>
+===Inputs===
+<pre>
+    77  IN-INSTANCE             PIC 9(9).
+    77  IN-HANDLE               PIC 9(9).
+</pre>
+===Outputs===
+None.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|-
+| NC-RET-NOTFOUND 
+| Instance or Handle was not known 
+|}
+
+----
+Return to the [[Associative_Arrays|Associative Array API]].
