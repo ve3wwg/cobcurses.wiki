@@ -1,0 +1,22 @@
+=NC-CLEAR=
+The purpose of this call is to clear the entire screen.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-CLEAR
+</pre>
+===Inputs===
+None.
+===Outputs===
+None.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|}
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
