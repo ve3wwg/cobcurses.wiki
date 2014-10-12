@@ -1,0 +1,34 @@
+=NC-PUT-TEXT-RAW=
+This routine is similar in function to [[API_NC-PUT-TEXT|NC-PUT-TEXT]], but without any connection to a “defined field” in NC-FDESC. With this routine, you must provide the field coordinates, the field’s buffer and its window and buffer lengths.
+
+Note also that you must put a suitable colour pair into the value NC-TEMP-COLOUR-PAIR.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-PUT-TEXT-RAW
+</pre>
+===Inputs===
+<pre>
+    01  NC-LOCALS-77.
+        10  NC-TEMP-COLOUR-PAIR         PIC 999 COMP-5.
+        10  NC-FIELD.
+            20  NC-FIELD-Y              PIC 9999 COMP-5 VALUE 1.
+            20  NC-FIELD-X              PIC 9999 COMP-5 VALUE 1.
+            20  NC-FIELD-LENGTH         PIC 9999 COMP-5 VALUE 0.
+            20  NC-FIELD-WINLEN         PIC 9999 COMP-5 VALUE 0.
+            20  NC-FIELD-BUFFER         POINTER VALUE NULL.
+
+</pre>
+===Outputs===
+None.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|}
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
