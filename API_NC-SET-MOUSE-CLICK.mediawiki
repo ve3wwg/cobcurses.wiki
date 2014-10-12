@@ -1,0 +1,34 @@
+=NC-SET-MOUSE-CLICK=
+This routine allows you to change the mouse click timing in milliseconds. It is possible for this routine to fail if there is no mouse support compiled into your CobCurses (see RETURN-CODE below).
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-SET-MOUSE-CLICK
+</pre>
+===Inputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-CURSES.
+            20  NC-MOUSE-CLICK-MS       PIC 9(9) COMP-5.
+</pre>
+# The NC-MOUSE-CLICK-MS value is in milliseconds.
+===Outputs===
+None.
+===RETURN-CODE:===
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|-
+| NC-RET-FAIL 
+| Failed 
+|-
+| NC-RET-NSUPPORT 
+| Not supported (no mouse support) 
+|}
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
