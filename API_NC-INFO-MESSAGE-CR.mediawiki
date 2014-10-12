@@ -1,0 +1,38 @@
+=NC-INFO-MESSAGE-CR=
+This routine is like [[API_NC-INFO-MESSAGE|NC-INFO-MESSAGE]] except that it does not return control to the calling program until the user presses the carriage return (enter) key.
+
+Normally only the values NC-MSG-TEXT and NC-MSG-LENGTH are supplied by the caller, since the value of NC-INFO-MSG-PAIR is established during initialization.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-INFO-MESSAGE-CR
+</pre>
+===Inputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-CONFIGURATION.
+            20  NC-INFO-MSG-PAIR        PIC 999 COMP-5 VALUE 0.
+        10  NC-INFO-MESSAGES.
+            20  NC-MSG-TEXT             POINTER VALUE NULL.
+            20  NC-MSG-LENGTH           PIC 9999 COMP-5 VALUE 0.
+</pre>
+==Outputs==
+<pre>
+    01  NC-COBCURSES.
+        10  NC-INFO-MESSAGES.
+            20  NC-MSG-PAUSE            PIC X VALUE 'N'.
+</pre>
+# The value NC-MSG-PAUSE will contain the value 'Y' upon return.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|}
+===Notes===
+# The application does not need to modify value NC-INFO-MSG-PAIR, since it is provided by CobCurses initialization.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
