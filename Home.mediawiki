@@ -1,7 +1,5 @@
 =Welcome To CobCurses=
 CobCurses is a package for use with the [[http://sourceforge.net/projects/open-cobol/|Open-Cobol compiler]]. This provides the COBOL programmer the ability to program screens in Open-Cobol, without SCREENS SECTION support. Since the screen I/O operations depend heavily on a curses package (see [http://www.wrkgrp.com/support/Curses.html a curses primer]), it must be compiled with a supported curses library.
-
-A more general description of the CobCurses project and overall features can be found on the [https://github.com/ve3wwg/cobcurses/wiki CobCurses Home Page]].
 ==Supported Curses Libraries==
 # Standard system curses (on some platforms, such as HP)
 # [http://www.gnu.org/software/ncurses/ Ncurses] (GNU, Linux, UNIX and Cygwin)
