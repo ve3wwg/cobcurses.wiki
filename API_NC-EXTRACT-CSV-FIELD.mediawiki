@@ -1,0 +1,62 @@
+=NC-EXTRACT-CSV-FIELD=
+Normally it is better to register your columns at initialization and then call upon [[API_NC-EXTRACT-CSV-RECORD|NC-EXTRACT-CSV-RECORD]] when you want to extract the columns from it. However, the NC-EXTRACT-CSV-FIELD routine can be useful for parsing text other ways, without any prior setup. It can be useful when you have registered columns, but you need to extract a particular column from a secondary source.
+
+The most important use for this routine is when you want to process a text column by column in a loop. For example, by setting the appropriate quoting and delimiter [[API_EXTRA_Configuration|options]], you can parse a UNIX command line.
+
+The input *.CSV text record is pointed to by
+* NC-CSV-TEXT
+* NC-CSV-LENGTH
+There are also input [[API_EXTRA_Configuration|options]] in COBCURSES-EXTRA-CONFIG that affect how the extraction takes place.
+
+The column number to be extracted is specified by
+* NC-EXTRACT-FIELD
+The buffer that receives the extracted content is specified by
+* NC-EXTRACT-BUFFER
+* NC-EXTRACT-BUFLEN
+This API can be called with or without prior registered associations, and has no impact upon them.
+==Copy Book==
+[[COBCURSX_Explained| COBCURSX]]
+===Call===
+<pre>
+    PERFORM NC-EXTRACT-CSV-FIELD
+</pre>
+===Inputs===
+Visit the page about the [[API_EXTRA_Configuration|configuration options]], for more details about them.
+<pre>
+01  COBCURSES-EXTRAS.
+    10  NC-EXTRA-CONFIG.
+        15  NC-CSV-DELIMITER        PIC X VALUE ','.
+        15  NC-CSV-MULT-DEL-FLAG    PIC X VALUE 'N'.
+            88  NC-SINGLE-DELIMTER  VALUE 'N'.
+            88  NC-MULT-DEL-AS-ONE  VALUE 'Y'.
+        15  NC-CSV-QUOTE-CONVENTION PIC X VALUE '"'.
+            88  NC-CSV-QUOTE        VALUE '"'.
+            88  NC-CSV-BACKSLASH    VALUE '\'.
+    10  COBCURSES-CSV-TEXT.
+        15  NC-CSV-TEXT             POINTER VALUE NULL.
+        15  NC-CSV-LENGTH           PIC 9999 COMP-5 VALUE 0.
+    10  COBCURSES-EXTRACT.
+        15  NC-EXTRACT-FIELD        PIC 9999 COMP-5 VALUE 0.
+        15  NC-EXTRACT-BUFFER       POINTER VALUE NULL.
+        15  NC-EXTRACT-BUFLEN       PIC 9999 COMP-5 VALUE 0.
+</pre>
+===Outputs===
+The buffer pointed to by NC-EXTRACT-BUFFER is blank filled and then receives the specified column's content.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|-
+| NC-RET-TRUNCATED 
+| One or more fields were truncated 
+|-
+| NC-RET-BADPARM 
+| Bad parameter in call 
+|}
+===Notes===
+# This call has no impact upon any prior registered columns.
+
+----
+Return to the [[COBCURSX_Explained|COBCURSX API Index]].
