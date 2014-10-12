@@ -13,7 +13,7 @@ Field 8 (__Action Field__) is a binary value that indicates whether or not you a
 
 Field 11 (__Min. Colour Pairs__) specifies how many colour pairs the application insists upon for proper[[https://github.com/ve3wwg/cobcurses/blob/master/images/Main_Min_Pairs.png]] operation. Specify zero if you do not allocate any colour pairs. Screen Designer screens will use the two highest colour pairs available and colour pairs 1 and 2. Applications should start using pair 3 and higher. If you plan to specify your own colours, then indicate the number of colour pairs required (if essential).
 
-[[https://github.com/ve3wwg/cobcurses/blob/master/images/Main_Copy_Books.png]] Fields 12 and 13 (<ul>W-S Section</ul> and <ul>Procedure Div</ul>) are simple file names that the screen generator will use when generating copy books. <ul>Note:</ul> ''These fields are ignored in CobCurses releases prior to 0.93.''
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/Main_Copy_Books.png]] Fields 12 and 13 ('''''W-S Section''''' and '''''Procedure Div'''''') are simple file names that the screen generator will use when generating copy books. '''''Note:''''' ''These fields are ignored in CobCurses releases prior to 0.93.''
 ----
 
 '''Next:''' [[Screen_Painter|The Screen Painter]]
