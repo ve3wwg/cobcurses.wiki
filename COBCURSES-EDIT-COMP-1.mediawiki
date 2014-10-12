@@ -1,0 +1,48 @@
+=COBCURSES-EDIT-COMP-1=
+This routine takes user input from input buffer WS-IN-TEXT for WS-IN-TEXT-LENGTH bytes, and converts the value into a COMP-1 data item. When parameter WS-IN-UNITS-CONFIG is omitted, only numeric values are edited out of the input buffer. Otherwise, input units may also be applied to the value found, affecting the exponent of the resulting COMP-1 data item returned.
+
+For a description of the WS-IN-UNITS-CONFIG string, see [[UNITS-CONFIG-STRING|Units Config String]].
+===Call===
+<pre>
+    CALL "COBCURSES-EDIT-COMP-1"
+      USING
+        WS-IN-TEXT,
+        WS-IN-TEXT-LENGTH,    (Prior length assumed if omitted)
+        WS-IN-UNITS-CONFIG,   (No units processing if omitted)
+        WS-OUT-COMP-1-ITEM.
+
+</pre>
+===Inputs===
+<pre>
+    01  WS-IN-TEXT            PIC X(40).
+    01  WS-IN-TEXT-LENGTH     PIC 9999.
+    01  WS-IN-UNITS-CONFIG    PIC X(80)
+        VALUE "... ".
+</pre>
+Even though PIC X(40) is used for WS-IN-TEXT here, it can be any reasonable length because you also specify the length as the second argument (unless omitted). Similarly, the string passed for [[UNITS-CONFIG-STRING|WS-IN-UNITS-CONFIG]] can be any reasonable length, ''but must be terminated with at least one blank''.
+===Outputs===
+<pre>
+    01  WS-OUT-COMP-1-ITEM    COMP-1.
+</pre>
+The value WS-OUT-COMP-1-ITEM is only valid if the RETURN code is NC-RET-OK.
+===Return Codes===
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|-
+| NC-RET-FAILED 
+| The input text was badly formatted (does not represent a numeric value) 
+|-
+| NC-RET-BADPARM 
+| An essential argument was not supplied or was incorrect, or the omitted length has no former value to assume 
+|}
+===Notes===
+# The value WS-OUT-COMP-1-ITEM is only valid when NC-RET-OK is returned.
+# The argument [[UNITS-CONFIG-STRING|WS-IN-UNITS-CONFIG]] must be terminated with at least one blank character.
+# Introduced in release 0.94.
+
+----
+Return to the [[Miscellaneous API Routines]].
