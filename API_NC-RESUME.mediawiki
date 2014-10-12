@@ -1,0 +1,24 @@
+=NC-RESUME=
+Use this paragraph name to resume CobCurses operation after a previous call to [[API_NC-SUSPEND|NC-SUSPEND]]. This call restores the terminal settings and the screen content that was in effect prior to the suspend operation.
+===Copy Book:===
+COBCURSQ.
+===Call===
+<pre>
+    PERFORM NC-RESUME.
+</pre>
+===Return Codes===
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|-
+| NC-RET-OPEN 
+| CobCurses was not opened with NC-OPEN 
+|}
+===Notes===
+# Made available in release 0.95
+
+----
+Return to [[Miscellaneous API Routines]]
