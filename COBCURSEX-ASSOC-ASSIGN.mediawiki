@@ -1,0 +1,38 @@
+=COBCURSEX-ASSOC-ASSIGN=
+This routine is used to create a new association between key data that you provide, and data that you provide. The key data is provided through pointer IN-KEY-POINTER, while the data is through IN-DATA-POINTER. Key and data lengths are in bytes.
+==Copy Book==
+None.
+===Call===
+<pre>
+    CALL "COBCURSEX-ASSOC-ASSIGN"
+      USING
+        IN-INSTANCE,
+        ASSOC-KEY-PARAM,
+        ASSOC-DATA-PARAM.
+
+</pre>
+===Inputs===
+<pre>
+77  IN-INSTANCE                 PIC 9(9).
+01  ASSOC-KEY-PARAM.
+    05  IN-KEY-POINTER          POINTER.
+    05  IN-KEY-LENGTH           PIC 9999.
+01  ASSOC-DATA-PARAM.
+    05  IN-DATA-POINTER         POINTER.
+    05  IN-DATA-LENGTH          PIC 9999.
+</pre>
+===Outputs===
+None.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|-
+| NC-RET-RESOURCE 
+| Too many entries, resources exhausted 
+|}
+
+----
+Return to the [[Associative_Arrays|Associative Array API]].
