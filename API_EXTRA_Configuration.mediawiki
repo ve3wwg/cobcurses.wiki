@@ -49,23 +49,21 @@ For example:
 </pre>
 This results in the three values (shown with < and > as content quotation marks) :
 {|
-|+
 |-
 ! Column No. 
 ! Value 
 |-
 | 1 
-| <Field one has a , (comma).> 
+| \<Field one has a , (comma).\> 
 |-
 | 2 
-| <"Field-2> 
+| \<"Field-2\> 
 |-
 | 3 
-| <Field 3 has a " quote.> 
+| \<Field 3 has a " quote.\> 
 |-
 | 4 
-| <Four has a \ backslash> 
-|-
+| \<Four has a \ backslash\> 
 |}
 The first backslash escapes field 1's comma. Field 2 includes a double quote as the first character of the data and is unquoted. Field 3 escapes a double quote within double quotes.
 
@@ -81,29 +79,27 @@ some_cmd -v --comment "This has been a \"slice\"" file1 file2
 </pre>
 can then be parsed into the following text segments (columns):
 {|
-|+
 |-
 ! Column No. 
 ! Value 
 |-
 | 1 
-| <some_cmd> 
+| \<some_cmd\> 
 |-
 | 2 
-| <-v> 
+| \<-v\> 
 |-
 | 3 
-| <--comment> 
+| \<--comment\> 
 |-
 | 4 
-| <This has been a "slice"> 
+| \<This has been a "slice"\> 
 |-
 | 5 
-| <file1> 
+| \<file1\> 
 |-
 | 6 
-| <file2> 
-|-
+| \<file2\> 
 |}
 
 ----
