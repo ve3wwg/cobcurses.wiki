@@ -5,7 +5,7 @@ __'''''3270 Mode:'''''__ ''the 3270 mode does not use a state table at all (it d
 
 Field states can be hand-coded in source code, but this is __not__ recommended. The best way is to use the Screen Designer’s Field State Machine Definitions screen. This screen is reached from the main screen, using the sTate (T) action:
 
-[[image:Field_State_Defn_Screen.PNG align="left"]]
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/Field_State_Defn_Screen.png]]
 
 The provided TEMPLATE screen program has already has some field states defined. The above screen displays the first state definition for it. The fields in blue are "display only" fields, for informational purposes.
 ==1.State Number==
