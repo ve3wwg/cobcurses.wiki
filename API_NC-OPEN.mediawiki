@@ -1,0 +1,26 @@
+=NC-OPEN=
+This is the paragraph that must be called before any other CobCurses screen routine can be used. It not only initializes the ncurses(3X) software, but it initializes and establishes many values described in the copy book COBCURSG (the global definitions).
+==Copy Book==
+[[COBCURSP_Explained| COBCURSP]]
+===Call===
+<pre>
+    PERFORM NC-OPEN
+</pre>
+===Inputs===
+None.
+===Outputs===
+See the areas described for the copy book [[COBCURSG_Explained|COBCURSG]].
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Open was successful 
+|-
+| NC-RET-FAIL 
+| Open failed 
+|-
+| NC-RET-OPEN 
+| NC-OPEN has already been called 
+|}
+Check the value [[COBCRETC|RETURN-CODE]] for success. If unsuccessful, no other CobCurses routine should be called (do not call [[API_NC-CLOSE|NC-CLOSE]]).
