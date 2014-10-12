@@ -1,0 +1,81 @@
+=NC-GET-TEXT-RAW=
+''Application programs do not normally use this routine.'' This routine is the lowest level paragraph call for a get text from input field operation. The caller must establish all NC-FIELD input parameters.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-GET-TEXT-RAW
+</pre>
+===Inputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-CONFIGURATION.
+            20  NC-EDIT-ATTR            PIC 9(18) COMP-5.
+            20  NC-EDIT-PAIR            PIC 999 COMP-5 VALUE 0.
+        10  NC-FIELD.
+            20  NC-FIELD-Y              PIC 9999 COMP-5 VALUE 1.
+            20  NC-FIELD-X              PIC 9999 COMP-5 VALUE 1.
+            20  NC-FIELD-LENGTH         PIC 9999 COMP-5 VALUE 0.
+            20  NC-FIELD-WINLEN         PIC 9999 COMP-5 VALUE 0.
+            20  NC-FIELD-BUFFER         POINTER VALUE NULL.
+            20  NC-FIELD-CLEAR          PIC X VALUE 'Y'.
+            20  NC-FIELD-UPPERCASE      PIC X VALUE 'Y'.
+            20  NC-FIELD-MASK           PIC X VALUE 'N'.
+            20  NC-FIELD-NOT-BLANK      PIC X VALUE 'N'.
+            20  NC-FIELD-RESTRICT       POINTER VALUE NULL.
+            20  NC-FIELD-SIGNED         PIC X VALUE 'N'.
+            20  NC-FIELD-DIGITS         PIC 9999 COMP-5 VALUE 0.
+            20  NC-FIELD-DECPLACES      PIC 9999 COMP-5 VALUE 0.
+            20  NC-FIELD-X-POS          PIC 9999 COMP-5 VALUE 0.
+
+</pre>
+===Outputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-FIELD.
+            20  NC-FIELD-X-POS          PIC 9999 COMP-5 VALUE 0.
+            20  NC-FIELD-EXIT           PIC X VALUE ' '.
+                88  NC-FIELD-EXIT-CR    VALUE '0'.
+                88  NC-FIELD-EXIT-CD    VALUE '2'.
+                88  NC-FIELD-EXIT-TAB   VALUE '3'.
+                88  NC-FIELD-EXIT-CU    VALUE '1'.
+                88  NC-FIELD-EXIT-BTAB  VALUE '4'.
+                88  NC-FIELD-EXIT-ESC   VALUE '5'.
+                88  NC-FIELD-EXIT-DOT   VALUE '.'.
+                88  NC-FIELD-EXIT-SLASH VALUE '/'.
+                88  NC-FIELD-EXIT-FKEY  VALUE 'F'.
+            20  NC-FIELD-ACTION         PIC X VALUE ' '.
+            20  NC-FIELD-SEARCH         PIC 9999 COMP-5.
+            20  NC-FIELD-FKEY REDEFINES NC-FIELD-SEARCH.
+                25 NC-FIELD-FKEY-NO     PIC 9999 COMP-5.
+            20  NC-FIELD-FB             PIC X VALUE ' '.
+                88  NC-FIELD-FORWARD    VALUE 'F'.
+                88  NC-FIELD-BACKWARD   VALUE 'B'.
+            20  NC-FIELD-EDIT-TARGET    PIC X.
+
+</pre>
+# Upon return NC-FIELD-EXIT indicates how the field was exited.
+# If the field was an "action field", the value NC-FIELD-ACTION will contain the action character.
+# If the field was an "action field", the value of NC-FIELD-SEARCH may contain a field number, else zero. For example, an action of "F10" means do a "Find" using the key in field 10. This causes NC-FIELD-ACTION to receive "F" and NC-FIELD-SEARCH to receive the value 10.
+# When NC-FIELD-EXIT-FKEY is true, the value NC-FIELD-FKEY-NO contains the function key number (1 to 12).
+# Upon exit, the NC-FIELD-FB indicates whether the field movement is moving forward or backward.
+==NC-FIELD-EDIT-TARGET==
+This flag is particularly important (release 0.95 and later) for routines using the value in NC-FIELD-SEARCH. The NC-FIELD-EDIT-TARGET is 'Y' if the field has been configured as an editable field ''__and__'' it is not in read-only status. The flag can also be set to 'N' when the NC-FIELD-SEARCH value is out of range.
+==Callbacks==
+None
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|}
+===Notes===
+# The value of NC-FIELD-X-POS is not reset in this API.
+# The value NC-FIELD-NUMBER is not referenced.
+# No NC-FDESC array entry is referenced by this call.
+# There are no callbacks produced.
+# The change indicator for the field is not recorded with the field definition. However, the value NC-FIELD-CHANGED can be tested.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
