@@ -1,0 +1,31 @@
+=NC-DRAW-BOX=
+This API performs the operations necessary to draw a box on the screen using the box coordinates provided.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-DRAW-BOX
+</pre>
+===Inputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-BOX-DATA.
+            20  NC-BOX-TOP-LINE         PIC 9999 COMP-5.
+            20  NC-BOX-LEFT-COLUMN      PIC 9999 COMP-5.
+            20  NC-BOX-BOTTOM-LINE      PIC 9999 COMP-5.
+            20  NC-BOX-BOTTOM-COLUMN    PIC 9999 COMP-5.
+</pre>
+===Outputs===
+None.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|}
+===Notes===
+# This routine is to be preferred over the application drawing its own box because it takes advantage of the special line characters to form the box (when available).
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
