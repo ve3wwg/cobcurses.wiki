@@ -1,0 +1,22 @@
+=NC-REFRESH=
+Screen output is buffered by curses/ncurses(3X), until input is required or it is flushed out by a call to “refresh” the screen. This permits the screen handling software to make various optimizations, allowing it to eliminate unnecessary terminal traffic. Your application can force a screen update by calling NC-REFRESH.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-REFRESH
+</pre>
+===Inputs===
+None.
+===Outputs===
+None.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|}
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
