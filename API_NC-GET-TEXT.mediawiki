@@ -1,0 +1,124 @@
+=NC-GET-TEXT=
+This API call is the main framework around which the Screen Designer revolves. This routine allows the application to display the initial value of the field, permit the user to enter and edit its contents, and then exit the field on one of several ways. Furthermore, optional features can be applied to automatically verify the input, force uppercase and enforce compliance etc. Optionally, the user may also specify that a verify routine be used to check the input.
+
+This routine performs the following general steps:
+# Updates the title date and time by a PERFORM [[API_NC-UPDATE-TITLE|NC-UPDATE-TITLE]] (if applicable)
+# Selects the field (PERFORMS [[API_NC-SELECT-FIELD|NC-SELECT-FIELD]])
+# Sets additional field options (clear, uppercase, password masking, not-blank, numeric options, and restricted character set selection).
+# Issues the "override message" or "field help" message on status line
+# Initializes NC-FIELD-VERIFIED to 'N' (for the verify callback)
+# Gets user input
+# Issues the NC-MOUSE-EVENT callback when applicable
+# Issues the NC-VERIFY-EVENT callback when applicable
+# Issues the NC-CHANGE-EVENT callback when applicable
+For a more complete description of the callbacks, visit the [[Callbacks|CobCurses Callbacks]] page.
+===__Notes:__===
+The NC-VERIFY-EVENT callback must set the following flag for a field that passes validation (this only applies to fields that use the user validation callback option):
+<pre>
+    MOVE 'Y' TO NC-FIELD-VERIFIED.
+</pre>
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-GET-TEXT
+</pre>
+===Inputs===
+<pre>
+    01  NC-FIELD-DESCRIPTORS.
+        10  NC-FIELD-NUMBER             PIC 99 COMP-5.
+        10  NC-FDESC OCCURS 1 TO 80 TIMES.
+            20  NC-FDESC-LINE           PIC 9999 COMP-5.
+            20  NC-FDESC-COLUMN         PIC 9999 COMP-5.
+            20  NC-FDESC-ADDRESS        POINTER.
+            20  NC-FDESC-LENGTH         PIC 9999 COMP-5.
+            20  NC-FDESC-WINLENGTH      PIC 9999 COMP-5.
+            20  NC-FDESC-CLEAR          PIC X.
+            20  NC-FDESC-UPPERCASE      PIC X.
+            20  NC-FDESC-MASK           PIC X.
+            20  NC-FDESC-NOT-BLANK      PIC X.
+            20  NC-FDESC-YN             PIC X.
+            20  NC-FDESC-RESTRICT       PIC 9999 COMP-5.
+            20  NC-FDESC-SIGNED         PIC X.
+            20  NC-FDESC-DIGITS         PIC 9999 COMP-5.
+            20  NC-FDESC-DECPLACES      PIC 9999 COMP-5.
+            20  NC-FDESC-VERIFY         PIC X.
+            20  NC-FDESC-VISIBLE        PIC X.
+            20  NC-FDESC-IGNORE-CHGS    PIC X.
+            20  NC-FDESC-INFO           POINTER.
+            20  NC-FDESC-INFOLEN        PIC 9999 COMP-5.
+            20  NC-FDESC-CHG-FLAG       PIC X.
+                88  NC-FDESC-CHANGED    VALUE 'Y'.
+            20  NC-FDESC-COLOUR-FLAG    PIC X.
+            20  NC-FDESC-COLOUR-PAIR    PIC 999 COMP-5.
+</pre>
+===Outputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-FIELD.
+            20  NC-FIELD-X-POS          PIC 9999 COMP-5 VALUE 0.
+            20  NC-FIELD-EXIT           PIC X VALUE ' '.
+                88  NC-FIELD-EXIT-CR    VALUE '0'.
+                88  NC-FIELD-EXIT-CD    VALUE '2'.
+                88  NC-FIELD-EXIT-TAB   VALUE '3'.
+                88  NC-FIELD-EXIT-CU    VALUE '1'.
+                88  NC-FIELD-EXIT-BTAB  VALUE '4'.
+                88  NC-FIELD-EXIT-ESC   VALUE '5'.
+                88  NC-FIELD-EXIT-DOT   VALUE '.'.
+                88  NC-FIELD-EXIT-SLASH VALUE '/'.
+                88  NC-FIELD-EXIT-FKEY  VALUE 'F'.
+            20  NC-FIELD-ACTION         PIC X VALUE ' '.
+            20  NC-FIELD-SEARCH         PIC 9999 COMP-5.
+            20  NC-FIELD-FKEY REDEFINES NC-FIELD-SEARCH.
+                25 NC-FIELD-FKEY-NO     PIC 9999 COMP-5.
+            20  NC-FIELD-FB             PIC X VALUE ' '.
+                88  NC-FIELD-FORWARD    VALUE 'F'.
+                88  NC-FIELD-BACKWARD   VALUE 'B'.
+            20  NC-FIELD-CHG-FLAG       PIC X VALUE ' '.
+                88  NC-FIELD-CHANGED    VALUE 'Y'.
+            20  NC-FIELD-MOUSE-FLAG     PIC X VALUE 'N'.
+                88  NC-FIELD-MOUSE-EVENT VALUE 'Y'.
+            20  NC-FIELD-VERIFIED       PIC X VALUE 'N'.
+            20  NC-FIELD-EDIT-TARGET    PIC X.
+
+</pre>
+# The buffer pointed to by NC-FIELD-BUFFER(NC-FIELD-NUMBER) for a length
+of NC-FIELD-LENGTH(NC-FIELD-NUMBER) will be populated (or edited) based
+upon user input.
+# Upon return NC-FIELD-EXIT indicates how the field was exited.
+# If the field was an "action field", the value NC-FIELD-ACTION will contain the action character.
+# If the field was an "action field", the value of NC-FIELD-SEARCH may contain a field number, else zero. For example, an action of "F10" means do a "Find" using the key in field 10. This causes NC-FIELD-ACTION to receive "F" and NC-FIELD-SEARCH to receive the value 10.
+# When NC-FIELD-EXIT-FKEY is true, the value NC-FIELD-FKEY-NO contains the function key number (1 to 12).
+# Upon exit, the NC-FIELD-FB indicates whether the field movement is moving forward or backward.
+# When NC-FIELD-MOUSE-EVENT is true, the field exit was taken due to a captured mouse event.
+# The value of NC-FIELD-VERIFIED is initialized to 'N' if the field accepts a verify callback, and should contain a 'Y' (set by your callback code) upon exit if the field requires validation through a callback.
+
+'''''__Release 0.95 and later:__''''' Any action routines, particularly where a field is to be visited as part of an edit operation should consult the flag NC-FIELD-EDIT-TARGET first. If 
+this flag is not the value 'Y', then the field is not editable (it may be read-only or a key field that cannot be edited). Only when the flag is set to 'Y' does the value of NC-FIELD-SEARCH reference an editable field.
+
+==Side Effects==
+<pre>
+    01  NC-COBCURSES.
+        10  NC-FIELD-WAIVE-INFO         PIC X VALUE 'N'.
+    01  NC-RESTRICT-MAPS.
+        10  NC-RESTRICTX                PIC 99 COMP-5.
+        10  NC-INFO-MESSAGES.
+            20  NC-MSG-TEXT             POINTER VALUE NULL.
+            20  NC-MSG-LENGTH           PIC 9999 COMP-5 VALUE 0.
+            20  NC-MSG-PAUSE            PIC X VALUE 'N'.
+            20  NC-MSGBUF               PIC X(300).
+</pre>
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|}
+===Notes===
+# The value of NC-FIELD-X-POS is always reset so that the field input starts in column 1.
+# Fields that request a verify procedure will cause a NC-VERIFY-EVENT callback when a field exit occurs. Fields that don’t have this option selected, suppress this callback.
+# The change event callback only occurs if the after image of the input buffer differs from the before image. However, this callback is suppressed for fields that have requested that changes be ignored.
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
