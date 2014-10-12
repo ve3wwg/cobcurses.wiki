@@ -1,0 +1,28 @@
+=NC-ADDSTR=
+This API causes a string of characters to be written to the terminal screen at the current cursor position, using the current colour pair (when using colour) and the current terminal attribute. The cursor position moves right as each character is written to the terminal.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-ADDSTR
+</pre>
+===Inputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-STRING-DATA.
+            20  NC-STR-DATA             POINTER VALUE NULL.
+            20  NC-STR-LENGTH           PIC 9999 COMP-5 VALUE 0.
+</pre>
+===Outputs===
+None.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|}
+===Notes===
+Since the value of NC-STR-DATA is a pointer to a string, you should exercise caution when using this API call. Be sure to specify the correct length in NC-STR-LENGTH and use Cobol built-in functions to specify the length whenever possible.
+
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
