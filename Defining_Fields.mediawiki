@@ -1,6 +1,6 @@
 =Defining Fields=
 Once you have created a screen and its background image with “paint mode”, you are ready to start defining fields. To enter the field designer, use the action “Q” from the main screen. This brings up the following screen (after we have searched for the first field with Find):
-[[image:Field_Design_Screen.PNG align="left"]]
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/Field_Design_Screen.png]]
 
 The blue fields are read-only fields that are there to display related descriptive information. The screen name TEMPLATE and its description from the main screen are show at the top, underneath the screen title line.
 
