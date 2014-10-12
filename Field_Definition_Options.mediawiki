@@ -2,7 +2,7 @@
 Due to the large array of field options, the //input sequence// of this screen does not drag the user through all of the possible options. During input, you only visit fields 1 through 7. Defaults have been applied to the other field attributes if you did a __New__ action and made it all the way back to the action field for a __Save__ action. To change the defaults, the user can edit the option values by selecting the option by its field number (fields numbered 10 through 32).
 
 ==10.Uppercase==
-[[image:Field_Opts_10-17.PNG align="right"]] When the value of this is set to Y, the input keystrokes are forced to uppercase for letters. This saves the data entry operator from having to fuss around with a caps lock, or to hold the shift key when uppercase is demanded by the application. Forcing uppercase is also a good idea in key fields that do not distinguish by case.
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/Field_Opts_10-17.png]] When the value of this is set to Y, the input keystrokes are forced to uppercase for letters. This saves the data entry operator from having to fuss around with a caps lock, or to hold the shift key when uppercase is demanded by the application. Forcing uppercase is also a good idea in key fields that do not distinguish by case.
 
 Note however, this option only affects “input” from the keyboard. If lowercase data is placed into the field buffer from a database record, the field will be displayed as it was given.
 ==11.Password==
@@ -29,7 +29,7 @@ Specify this value when your field’s buffer is longer than the screen column w
 
 The input field is self-scrolling with the user’s field cursor. When the field is exited however, only the leftmost portion of the input is shown.
 ==20.Signed==
-[[image:Field_Numeric_Options.PNG align="right"]] Specify Y in this field only when you must accept a signed numeric value from the input field. This allows either the + or – sign to be entered and returned by the field.
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/Field_Numeric_Options.png]] Specify Y in this field only when you must accept a signed numeric value from the input field. This allows either the + or – sign to be entered and returned by the field.
 ==21.Digits==
 Specify the number of integer digits for fields that must accept a numeric value. When non-zero, this option specifies how many digits are in front of the decimal point (maximum).
 
@@ -51,7 +51,7 @@ When a COMP-1 or COMP-2 data type is chosen, the field # 23 (Charset) actually b
 The units specification string is optional however, and still permits the use of scientific display notation with exponents, if necessary. For example you could enter "12.3E3" to specify 12300.
 ==23.Charset/Units==
 It is usually best if an input field can edit the data as it is being typed. Sometimes coded values and names may only have certain acceptable characters. For example, a Cobol name must consist only of letters, digits, an underscore or a hyphen. This field lets you name a pre-existing character set to restrict user input to. If you need to define a new character set, then use action R from the main screen. Leaving this field blank means that there is no character set restriction involved.
-[[image:Field_Charset.PNG align="left"]]
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/Field_Charset.png]]
 Be aware that this is a browseable field, when using the cursor down (and up) arrows.
 
 When field "24.COMP-X" has specified a "1" for COMP-1 or "2" for COMP-2 COBOL data type, this field is interpreted as a "units specirfication" string (optional-- leave as blank if you don't want to employ units). Unit specification strings follow a strict format. When specified correctly, they can allow convenient input and output of scientific or engineering values.
@@ -62,7 +62,7 @@ This flag will be instrumental in helping to generate the field state array info
 
 '''''3270 Mode''':__// //This flag is ignored for 3270 mode operation.//
 ==31.Ignore Changes==
-[[image:Field_Prog_Options.PNG align="right"]] Every input field carries with it a flag that marks whether or not it has been changed in value. When an exit from a field occurs, the current value is compared with the original value it had when the user started to input/edit that field. When a change is detected, that fields flag is set to Y until it is reset by the application.
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/Field_Prog_Options.png]] Every input field carries with it a flag that marks whether or not it has been changed in value. When an exit from a field occurs, the current value is compared with the original value it had when the user started to input/edit that field. When a change is detected, that fields flag is set to Y until it is reset by the application.
 
 Sometimes fields are used for display purposes only. For example, one screen field might be used to display a customer name when a valid customer number is entered in another field. Display fields of this sort do not need change tracking. Setting the option to Y makes it easier to determine if an input field has changed, because there will be no false changes registered by display only fields.
 ==32.Verify Procedure==
