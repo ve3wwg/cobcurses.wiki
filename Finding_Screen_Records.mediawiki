@@ -1,12 +1,12 @@
 =Finding Screen Records (Record Lookup)=
 Existing defined screens are easily found with the use of the “F” action. Enter “F” into the action field and press return. The cursor will move to the primary key field, which is field #1 (Screen Name).
-[[image:Find_Screen.PNG]]
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/Find_Screen.png]]
 The status line indicates that you have two choices:
 # Enter the key name (Screen Name) and press Return (Enter).
 # Use the cursor up and cursor down keys to browse through existing records.
 The first approach is best when you know exactly the name of the record you want. You simply key it in and press Return. In the example below, we have entered TEMPLATE followed by the Return key.
 
-[[image:Found_Template.PNG]]
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/Found_Template.png]]
 
 Once a record has been retrieved this way, the cursor moves back to the action field.
 ----
