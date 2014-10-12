@@ -1,0 +1,42 @@
+=COBCURSEX-ASSOC-FETCH-KEY-X=
+This routine is used when iterating through the contents of an associative array. Given an iterator handle to the content, this routine returns the key information from the stored association.
+
+See also routines [[COBCURSEX-ASSOC-FETCH-X]] or [[COBCURSEX-ASSOC-FETCH-DATA-X]]. See [[Iteration_Procedure|Iteration Procedure]] for information about iterating through associative arrays.
+==Copy Book==
+None.
+===Call===
+<pre>
+    CALL "COBCURSEX-ASSOC-FETCH-KEY-X"
+      USING
+        IN-INSTANCE,
+        IN-HANDLE,
+        IN-ASSOC-KEY,
+        OUT-KEY-LENGTH.
+
+</pre>
+===Inputs===
+<pre>
+77  IN-INSTANCE                 PIC 9(9).
+77  IN-HANDLE                   PIC 9(9).
+01  IN-ASSOC-KEY.
+    05  IN-KEY-POINTER          POINTER.
+    05  IN-KEY-LENGTH           PIC 9999.
+</pre>
+===Outputs===
+<pre>
+77  OUT-KEY-LENGTH              PIC 9999.
+</pre>
+Key content is returned through the pointer IN-KEY-POINTER.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Key was returned 
+|-
+| NC-RET-NOTFOUND 
+| Instance Id was unknown or invalid handle 
+|}
+
+----
+Return to the [[Associative_Arrays|Associative Array API]].
