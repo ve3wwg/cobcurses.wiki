@@ -1,0 +1,113 @@
+=Programmer's Guide to CobCurses=
+This section is concerned with the various COBOL programming components provided by the CobCurses package. The API is divided below by Copy Book, since that is how the programmer gains access to the various CobCurses functions.
+==The Basics==
+If you want a high-level view of the steps involved, visit "[[The_Basics_of_Action_Mode_Screen|The Basics of an Action Mode Screen]]".
+For 3270 mode screens, visit "[[The_Basics_of_3270_Screens|The Basics of a 3270 Mode Screen]]".
+==Template Programs==
+The link "[[Template_Programs|The Template Programs]]" discusses the example programs provided by the CobCurses package. It shows how to assemble a main program and one screen program together. Once this framework is used, it is a fairly simple matter to layer other screens on top of the one main program.
+==COPY Books==
+Before the CobCurses provided paragraphs can be discussed in the API context, you need to become familiar with the COPY books provided. These are installed in ${prefix}/include/cobcurses on your platform:
+{|
+! Name 
+! Division 
+! Description 
+|-
+| [[COBCRETC]] 
+| WORKING-STORAGE SECTION 
+| Symbolic definitions of RETURN-CODES used 
+|-
+| [[COBCKEYS]] 
+| WORKING-STORAGE SECTION 
+| Key code definitions for special keyboard keys 
+|-
+| [[COBCATTR]] 
+| WORKING-STORAGE SECTION 
+| Terminal attribute code definitions 
+|-
+| [[COBCCOLOUR]] 
+| WORKING-STORAGE SECTION 
+| Terminal colour code definitions 
+|-
+| [[COBCURSG_Explained|COBCURSG]] 
+| WORKING-STORAGE SECTION or LINKAGE SECTION 
+| Globals necessary for opening and closing the ncurses(3X) terminal. Every CobCurses program needs access to these definitions. Defined in main program, and then passed to subprograms. 
+|-
+| [[COBCURSL_Explained|COBCURSL]] 
+| WORKING-STORAGE SECTION 
+| Local definitions that are unique to a particular screen subprogram. 
+|-
+| [[COBCURSQ_Explained|COBCURSQ]] 
+| PROCEDURE DIVISION 
+| Paragraphs that interact with ncurses(3X) during a screen session. 
+|-
+| [[COBCURSP_Explained|COBCURSP]] 
+| PROCEDURE DIVISION 
+| Paragraphs that open and close a terminal for ncurses(3X) terminal operations. 
+|-
+| [[COBC3270_Explained|COBC3270]] 
+| PROCEDURE DIVISION 
+| Paragraphs that support 3270 mode of operation. 
+|-
+| COBCPARMS 
+| PROCEDURE DIVISION and LINKAGE SECTION 
+| ''This is for internal use only''. It specifies the names of working storage section 01 groupings that are passed to different shared library routines (libcobcurses). 
+|-
+| [[NULLEVENTS]] 
+| PROCEDURE DIVISION 
+| For declaring null events in programs that don't process callbacks 
+|-
+| [[BKU-RECD]] 
+| N/A 
+| For use by the sdbackup / sdload backup utilities 
+|-
+| [[COBCEXTRA]] 
+| DATA DIVISION 
+| For declaring "extra" feature data items 
+|-
+| [[COBCURSX_Explained|COBCURSX]] 
+| PROCEDURE DIVISION 
+| For declaring "extra" API 
+|}
+==Callbacks Used for Action Mode Screens==
+Copy book [[COBCURSQ]] defines the routines [[API_NC-GET-TEXT|NC-GET-TEXT]] and [[API_NC-FIELD-STATE-MACHINE|NC-FIELD-STATE-MACHINE]] (the later is normally used directly). Both of these paragraphs issue callbacks in the form of PERFORM statements, into your application program. Information about these callbacks can be found at the link [[Callbacks|CobCurses Callbacks]].
+==Spreadsheet *.CSV Support==
+Look at the documentation for copy book [[COBCEXTRA]] and [[COBCURSX_Explained|COBCURSX]].
+==Associative Array API==
+There is no copy book for this API set, since all calls are made with the usual COBOL CALL statement. Visit the link [[Associative_Arrays|Associative Arrays]] for the API details.
+=Miscellaneous API=
+These are routines that require no prior initialization, and may exist as separate shared modules. The index for these routines is found under [[Miscellaneous API Routines]].
+==C Header Files==
+At this time there are no ''supported'' definitions in the C header files that are installed. See the [[C_Header_Files|C Header Files]], for more details.
+==Utility Programs==
+The CobCurses package provides a few utilities to help you with the creation of your COBOL screens. In fact, the Screen Designer was used to bootstrap itself as a COBOL screen based utility. The utilities provided by CobCurses are summarized in the table. To view more information about a particular utility, follow the HTML link provided.
+{|
+! Command 
+! Description/ 
+|-
+| [[init-cobcurses|init-cobc]] 
+| Initalizes your database of screen definitions 
+|-
+| [[Define_Your_Screen|sdesign]] 
+| The Screen Designer utility 
+|-
+| [[Generate_Copy_Books|sdgenerate]] 
+| Generate copy books for use in your screen programs 
+|-
+| [[cobcurses-config]] 
+| Provides information about your installed CobCurses toolset 
+|-
+| [[sdbackup]] 
+| Backup all CobCurses Indexed Files 
+|-
+| [[sdload]] 
+| Load into CobCurses Indexed Files 
+|}
+==CobCurses Indexed Sequential Files==
+Information about the files used by the CobCurses utilities can be found under [[CobCurses Indexed Files|Indexed Files for CobCurses]].
+==Backup and Recovery==
+The present version of CobCurses does not provide the most "user friendly" tools for this job. But the tools do exist to selectively unload or to load CobCurses indexed sequential files. Visit the page [[Backup_and_Recovery|Backup and Recovery]] for more information.
+==CobCurses Environment==
+For details about the environment variables that affect the operation of the CobCurses utilities and your programs making use of the CobCurses library, see the section on [[Environment_Variables|Environment]] for the details.
+
+----
+You'll find some [[OC Notes|random notes about the Open-Cobol compiler here]].
