@@ -1,0 +1,39 @@
+=COBCURSEX-ASSOC-HANDLE=
+This routine allows you to fetch the handle to the last successful association made. This allows your application to save a convenient reference to the key/data association. The last handle assigned is tracked internally for each instance.
+==Copy Book==
+None.
+===Call===
+<pre>
+    CALL "COBCURSEX-ASSOC-HANDLE" USING
+        IN-INSTANCE,
+        OUT-HANDLE.
+</pre>
+===Inputs===
+<pre>
+    77  IN-INSTANCE                 PIC 9(9).
+</pre>
+The reference to IN-INSTANCE does not require any alignment. This allows you to refer to an instance value in a structure used in other API calls.
+===Outputs===
+<pre>
+    77  OUT-HANDLE                  PIC 9(9).
+</pre>
+The handle to the last successful [[COBCURSEX-ASSOC-ASSIGN]] operation (for that instance) is returned in OUT-HANDLE. The variable OUT-HANDLE has no alignment requirements, and may be part of an existing structure.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|-
+| NC-RET-NOTFOUND 
+| The Instance ID was not found 
+|-
+| NC-RET-END 
+| There is/was no last assigned handle 
+|}
+==Notes:==
+# If the last successful association was followed by a deletion, then NC-RET-END will be returned.
+# If there have been no associations made, the value NC-RET-END is returned.
+
+----
+Return to the [[Associative_Arrays|Associative Array API]].
