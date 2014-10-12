@@ -1,7 +1,7 @@
 =Character Set Maintenance=
 This screen is invoked from the main screen by action "R". This brings up the following maintenance screen: Release 0.94 and later adds field # 4 (Test Unit Spec.) and read-only field "Value:". These two fields are not associated with "character sets", and should be ignored for character set maintenance.
 
-[[image:ChrSetMaintScreen.PNG]]
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/ChrSetMaintScreen.png]]
 This screen is pretty much self explanatory. It responds to all of the usual Save, Exit, New and Find commands. Browsing of defined character sets is also possible using the cursor up and down keys in field # 1. The "Charset Name" is the key reference for the character set being defined, and the field "Charset Data" contains all the valid characters that belong to the set.
 
 If the blank is to be included in the character set, it must be listed first. Otherwise, the character set definition is logically terminated with the first occurrence of a blank.
