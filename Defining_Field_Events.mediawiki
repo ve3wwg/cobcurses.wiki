@@ -1,0 +1,172 @@
+=Defining Field States=
+Now you know that there is a state machine, and a state machine array that needs to be initialized and put to use. How do you define one?
+
+__'''''3270 Mode:'''''__ ''the 3270 mode does not use a state table at all (it does however have its own state machine). Hence 3270 forms do not require any field state events to be defined. This is one of the reasons that 3270 forms are simpler to build and maintain.''
+
+Field states can be hand-coded in source code, but this is __not__ recommended. The best way is to use the Screen Designer’s Field State Machine Definitions screen. This screen is reached from the main screen, using the sTate (T) action:
+
+[[image:Field_State_Defn_Screen.PNG align="left"]]
+
+The provided TEMPLATE screen program has already has some field states defined. The above screen displays the first state definition for it. The fields in blue are "display only" fields, for informational purposes.
+==1.State Number==
+Every screen will have at least as many states as there are user input fields. Looking at the Field State Machine Definitions screen, the New command will have the user visit fields 1 through 8 inclusive, before returning to the Action field. This tells you that you will have at least 8 states to define.
+
+To help ease the state definitions process, it is highly recommended that you reserve the first n states for n input fields. Looking at our example template screen below:
+[[image:Templ_Screen_Example.PNG align="none"]]
+you can count 3 input fields, requiring 3 states before you get to the action field.
+To define the input sequence, you want the fields to follow one after another:
+# Input field 1 (Key Field) and then move to field # 2 (state 2)
+# Input field 2 (Data Field) and then procedure to # 3 (state 3)
+# Input field 3 (Descriptive Data) and then procedure to the action field.
+The input sequence then moves through 3 states, asking for input from each field (the state numbers matching the field’s number). So when a New action is invoked, the field state machine is told to start in state #1. Assuming the data is valid and the user enters Return each time, the field state machine is told to visit the next state (and associated field) going forward.
+
+What happens when the user backs up with cursor up, or <Dot>+<Return>? The state array must anticipate all possible field exit events. With each state, there is at least six items that must be defined. They are:
+# The state number itself
+# The field number the state is to invoke for input
+# What state # to visit if the user backs out of a field (Dot+Return, cursor up etc.).
+# What state # to visit if the user goes forward (Return, cursor down etc.)
+5# What state # to visit if the user wants to “escape” out of the input sequence (Escape key or Control-G).
+# What state # to visit if the user “slashes” out of the field (Slash+Return).
+To disable a feature, you simply specify the same state that it was already at. Looking at the screen shown earlier (with field named “KEY”), you can see that state # 1, will return to state # 1 if the user tries to slash out of the field (view field “6.Slash To”). This effectively defeats that slash feature for that field.
+
+Examining that same state record, you can see that if the user backs out of the field (or cursors up), that the state machine will return to state # 10, which as you will see is a state used by the “action field” (which is also field # 10).
+
+If you invoke the Find action, and then use the cursor keys to browse all of the defined states for the TEMPLATE screen, you would arrive at the following table of possible states:
+{|
+! State # 
+! Field # / Name 
+! Back To 
+! Fwd To 
+! Esc To 
+! Slash To 
+! Group Header 
+! COBOL Name 
+|-
+| 1 
+| 1 / KEY 
+| 10 
+| 2 
+| 10 
+| 1 
+| N 
+|   
+|-
+| 2 
+| 2 / DATA 
+| 1 
+| 3 
+| 10 
+| 2 
+| N 
+|   
+|-
+| 3 
+| 3 / DESC 
+| 2 
+| 10 
+| 10 
+| 3 
+| N 
+|   
+|-
+| 10 
+| 10 / Action 
+| 10 
+| 10 
+| 10 
+| 10 
+| N 
+|   
+|-
+| 11 
+| 0 / no field 
+| 10 
+| 10 
+| 10 
+| 10 
+| N 
+| FSEQ-EDIT 
+|-
+| 12 
+| 1 / KEY 
+| 10 
+| 10 
+| 10 
+| 10 
+| N 
+| FSEQ-FIND 
+|}
+From this table, you can see the three input states, that invoke each of the input fields 1 through 3 before arriving at the action field in state 10. The column “Forward To” identifies the next input state in the input sequence. If Return is pressed in the third field (Description), the “Forward To” value puts the state machine into state 10, where the action field is entered (also numbered as field 10). Once you reach the action field, the state machine always returns to state 10 no matter what you do in that field (assuming no program intervention that is).
+
+For some actions, you want to stay in state 10 to continue to accept more actions. For example, after you enter “S” to save, you return to the action field for more input. How then does the New action command send the state machine back to state 1, to ask for an input sequence?
+
+The answer lies in the fact that your custom action code (in callbacks) can also change the next state to be used by the Field State Machine (FSM). If you look at the template program’s source code, you will find this code being executed when a New action is invoked:
+<pre>
+5200-ACTION-N.
+    IF UNSAVED-CHANGES THEN
+        PERFORM 8010-WARNING-UNSAVED-CHANGES
+    ELSE
+        PERFORM 5100-ACTION-C
+        MOVE 1 TO NC-FSEQ-NEXT
+    END-IF.
+</pre>
+This paragraph first checks for unsaved changes. If there are no unsaved changes (in the ELSE block), the code to “Cancel” (or clear) the current record is performed (5100-ACTION-C), and the FSM is requested to resume with state # 1. To change the next state you wish to visit, you must change the value NC-FSEQ-NEXT. This code sets the next state to 1.
+
+If the user escapes out of any of the input fields, according to the state definitions shown, they will be taken back to the action field. There the user can perform a Cancel to clear all fields, and execute a Exit, if they need to.
+==Edit States==
+You should always reserve state numbers “action + 1” and “action + 2” for two other normally occurring states. The first of these is the “edit state”, and the later is for doing a search (find).
+
+No field is selected in state 11, because this is plugged in as needed by your code. When you have retrieved a record or entered one with New, you have data that can be edited by field number. By entering the number of the field to edit in the action field, you have a small amount of code doing the following (see the template program):
+<pre>
+5900-ACTION-EDIT.
+    IF DEFINED-RECORD THEN
+        MOVE FSEQ-EDIT TO NC-FSEQ-NEXT
+        MOVE NC-FIELD-SEARCH TO NC-FSEQ-FIELD-NO(NC-FSEQ-NEXT)
+    ELSE
+        MOVE "No current record to edit." TO NC-MSGBUF
+        PERFORM NC-PUT-ERROR-OVERRIDE
+    END-IF.
+</pre>
+First the code checks to see if there is a “defined record” available to edit (there is no point in allowing the user to change a field if it won’t let him save it—or worse saving an incomplete record). If there is a valid record to edit, then the code changes the next state to one labeled as FSEQ-EDIT (this is state 11 in the TEMPLATE screen).
+
+The field that you want the FSM to visit, is plugged into the state machine array value NC-FSEQ-FIELD-NO(NC-FSEQ-NEXT). This will change, every time the user selects a new field to edit (the field # to edit comes from NC-FIELD-SEARCH for action fields).
+==Find States==
+Most screens must provide some sort of search facility. You could choose to dedicate a special field for the purpose, or just re-use one of the input fields as is done in the TEMPLATE screen program. To reuse a given field in search mode, a special state FSEQ-FIND (state 12) was allocated for the purpose. Note how this state always chooses field 1 (Key) for the purpose (this is our search field).
+
+For “simple finds”, all that is required is that the user enter a value in the search field and then press Return to exit back to the action field (a suitable lookup would have occurred before returning to the action field).
+
+A more advanced find includes the use of the cursor keys to browse up and down through a series of records. This is done in the template screen program if you want to see how this is done. Browsing is trickier because you must perform the search as two parts:
+# Initiate and search
+# If cursor keys, keep the FSM in the FSEQ-FIND state for successive cursor key searches.
+==Exiting the FSM==
+To cause the FSM to stop processing more states, and return to the calling program, you must cause the next state to become zero. Ironically, this must be done by using the value 9999:
+<pre>
+    MOVE 9999 TO NC-FSEQ-NEXT
+</pre>
+Before a callback is made, the FSM has already decided what the next state will be. The FSM will check NC-FSEQ-NEXT upon return from the callback to see if there is a non-zero value in it. If it is non-zero, that value becomes the next state for the FSM to enter.
+
+The value 9999 must be used because the value zero would be treated as “no change in state”. Value 9999 is then treated as an alias for zero, requesting for it to enter state zero. This causes the FSM to stop and return to the calling program.
+
+When defining your state machine, be careful about zero states. If any of these zeros are encountered while your user is using your screen, your FSM will stop and return control to your calling screen program. Depending upon how it is coded, the screen will probably exit.
+
+==FSEQ-name Values==
+The state definition screen allows you to optionally name your states. The Screen Designer will generate these names automatically for you. If you follow the numbering conventions suggested earlier, the states and field numbers will match for input sequence fields.
+
+It is also recommended that you leave a small gap in state numbers between the input fields and the action field. This allows you to add a few more fields later with minimal state machine disruption. The next higher multiple of ten is often useful for the action field number and state. Using the same state number as the action field number is not essential, but it simplifies things (in the template program state 10 used action field number 10).
+
+Special states, like the edit state and the find state should be labeled with Cobol acceptable names (values entered into field “8.Cobol Name”). These names will be prefixed with “FSEQ-“, which can then be used within your source code. No name is generated where the field is left blank.
+==Group Header==
+This is a provision for identifying alternate input sequences. At the moment it only serves as documentation.
+
+Some screens may take the user through a different set of input fields depending upon the situation. A book jobber may take the data entry operator through fields that only specify basic prepublication data for a book that is about to be published. After the book is received from the publisher, more detailed information can be added using another input sequence.
+
+Group headers are designed to identify the start of these state chains of input sequences. These states will naturally not correspond with input field numbers, but this is of no consequence because each state explicitly names the field involved by field number.
+
+A group header may also be important to a multi-valued secondary key search.
+
+If you have additional input sequences, please mark the first in the chain with a Y. Future Screen Designer programs may be able to assist you in some way because of it.
+
+'''''3270 Mode''''': ''This flag is ignored by 3270 mode operation, since it does not use field state tables.''
+----
+
+Next: [[Character_Set_Maintenance|Character Set Maintenance]]
