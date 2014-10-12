@@ -12,7 +12,7 @@ This routine performs the following general steps:
 # Issues the NC-VERIFY-EVENT callback when applicable
 # Issues the NC-CHANGE-EVENT callback when applicable
 For a more complete description of the callbacks, visit the [[Callbacks|CobCurses Callbacks]] page.
-===__Notes:__===
+===Notes:===
 The NC-VERIFY-EVENT callback must set the following flag for a field that passes validation (this only applies to fields that use the user validation callback option):
 <pre>
     MOVE 'Y' TO NC-FIELD-VERIFIED.
@@ -93,7 +93,7 @@ upon user input.
 # When NC-FIELD-MOUSE-EVENT is true, the field exit was taken due to a captured mouse event.
 # The value of NC-FIELD-VERIFIED is initialized to 'N' if the field accepts a verify callback, and should contain a 'Y' (set by your callback code) upon exit if the field requires validation through a callback.
 
-'''''__Release 0.95 and later:__''''' Any action routines, particularly where a field is to be visited as part of an edit operation should consult the flag NC-FIELD-EDIT-TARGET first. If 
+'''''Release 0.95 and later:''''' Any action routines, particularly where a field is to be visited as part of an edit operation should consult the flag NC-FIELD-EDIT-TARGET first. If 
 this flag is not the value 'Y', then the field is not editable (it may be read-only or a key field that cannot be edited). Only when the flag is set to 'Y' does the value of NC-FIELD-SEARCH reference an editable field.
 
 ==Side Effects==
