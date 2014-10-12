@@ -15,11 +15,11 @@ The following is an example units specification for electronic capacitance. The 
 * pF - picofarads
 
 The following screen shows what the "U" test would look like. The user has just entered "U" and return causing the screen to test the data in field "2. Charset Data". At the bottom of the screen it reports that there were 3 options and 3 unit specifications. It also indicates that the units specification parsed without errors:
-[[image:UActionTest.PNG]]
+[[https://github.com/ve3wwg/cobcurses/blob/master/images/UActionTest.PNG]]
 
 ===Testing Units Input/Output:===
 
-To make it easier to verify that your units specification string is going to behave correctly, the user can type "4" in the action field to perform tests in field # 4. What you see below is the aftermath of the user typing in the data ".002uf" and pressing return. Field # 4 is reformatted according to the units specification (from field 2), and the "Value:" field at the right. The "Value" field displays the actual number that will be returned to your application as a COMP-2 item (COMP-1 can also be used).[[image:pt002ufTest.PNG]]
+To make it easier to verify that your units specification string is going to behave correctly, the user can type "4" in the action field to perform tests in field # 4. What you see below is the aftermath of the user typing in the data ".002uf" and pressing return. Field # 4 is reformatted according to the units specification (from field 2), and the "Value:" field at the right. The "Value" field displays the actual number that will be returned to your application as a COMP-2 item (COMP-1 can also be used).[[https://github.com/ve3wwg/cobcurses/blob/master/images/pt002ufTest.PNG]]
 Entering "4" again in the action field will clear field # 4, and allow you to try a new input specification. When you press return, it will reformat the value and place it in field # 4, according to the unit specification. Note also that the status line indicates a successful parse of the units spec. If there was an error in the unit spec, this would be indicated on the status line.
 ----
 '''Next:''' [[Code Generation|Code Generation Screen]]
