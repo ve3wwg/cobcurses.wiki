@@ -1,0 +1,33 @@
+=Record Maintenance States=
+The template program that is provided, maintains record state information about the current record that is/is not currently displayed. Record maintenance screens should observe the following general guidelines for action mode screens:
+{|
+! Action 
+! Description of Operation 
+|-
+| S 
+| A screen record must be “defined” before you can save. Either a newly entered record has to have been entered, or a record has to have been retrieved. If there is no current record, no save should be performed. 
+|-
+| E 
+| Check for changes to the current record (if there is one). If there are outstanding changes, the user should be prompted to Save or Cancel. 
+|-
+| N 
+| Check for changes to the current record. Prompt the user to Save or Cancel before starting a new record if there are unsaved changes. 
+|-
+| D 
+| You cannot delete a record that is not on file. If the user has done a New to enter a record, but has not yet saved it, you should flag that as an error without attempting a Delete on the file. 
+|-
+| F 
+| A find will cobber the current record, so you must check for unsaved changes. Issue a message to Save or Cancel if there are unsaved changes. 
+|-
+| C 
+| This action has no check. It immediately clears the current record and resets all record state information. 
+|-
+| # 
+| A field cannot be edited if there is no “defined record”. Only if the user has retrieved a record or finished entering one with the New action, can a user go back and randomly edit field data. 
+|-
+| O 
+| This has no record state dependencies 
+|}
+
+----
+Next: [[Curses_Support|Curses Support]]
