@@ -1,0 +1,40 @@
+=NC-INIT-COLOUR-PAIR=
+This API call changes the specified colour pair to specify a new foreground and background colour. This association is saved within the ncurses(3X) library.
+
+This call should only be made if NC-HAS-COLOUR is true. Be sure to select a pair number that does not exceed the value NC-COLOUR-PAIRS.
+
+The caller supplies the values NC-PAIR-NUMBER, NC-FOREGROUND-COLOUR and NC-BACKGROUND-COLOR. Upon return this associate is stored within curses(3X), if the call was succesful.
+==Copy Book==
+[[COBCURSQ_Explained| COBCURSQ]]
+===Call===
+<pre>
+    PERFORM NC-INIT-COLOUR-PAIR
+</pre>
+===Inputs===
+<pre>
+    01  NC-COBCURSES.
+        10  NC-CURSES.
+            20  NC-CAP-COLOUR           PIC X.
+                88 NC-HAS-COLOUR        VALUE 'Y'.
+            20  NC-CHG-COLOUR           PIC X.
+                88 NC-CAN-CHANGE-COLOUR VALUE 'Y'.
+            20  NC-COLOUR-PAIRS         PIC 999 COMP-5.
+        10  NC-COLOUR-PAIR.
+            20  NC-PAIR-NUMBER          PIC 9999 COMP-5.
+            20  NC-FOREGROUND-COLOUR    PIC 9999 COMP-5.
+            20  NC-BACKGROUND-COLOUR    PIC 9999 COMP-5.
+</pre>
+# NC-PAIR-NUMBER has a range of 1 to NC-COLOUR-PAIRS.
+# Colours are defined in copy book [[COBCCOLOUR]].
+===Outputs===
+None.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|}
+
+----
+Return to the [[COBCURSQ_Explained|COBCURSQ API Index]].
