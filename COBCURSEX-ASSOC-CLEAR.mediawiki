@@ -1,0 +1,28 @@
+=COBCURSEX-ASSOC-CLEAR=
+This routine clears the associative array of all content by the specified array instance Id.
+==Copy Book==
+None.
+===Call===
+<pre>
+    CALL "COBCURSEX-ASSOC-CLEAR"
+        USING IN-INSTANCE.
+</pre>
+===Inputs===
+<pre>
+    77  IN-INSTANCE             PIC 9(9).
+</pre>
+===Outputs===
+None.
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Instance found and cleared (eliminated) 
+|-
+| NC-RET-NOTFOUND 
+| Instance Id was not known 
+|}
+
+----
+Return to the [[Associative_Arrays|Associative Array API]].
