@@ -23,10 +23,10 @@ Note that the length of binary input fields (Y/N) should be one.
 * F - Find record (by field number)
 * P - Paint (locate a field)
 * # - Field # to edit
-Most of these actions should be obvious now that you know how they work in the main screen. The Paint action invokes the same screen painter you saw before from the main screen. You can still make changes to the background if necessary, but its main purpose from this launching point is to //point at your field’s line and column number//. When you //exit// from the paint mode, your //field’s line and column numbers will be updated// with the last cursor position used (screen field numbers 4 and 5).
+Most of these actions should be obvious now that you know how they work in the main screen. The Paint action invokes the same screen painter you saw before from the main screen. You can still make changes to the background if necessary, but its main purpose from this launching point is to ''point at your field’s line and column number''. When you ''exit'' from the paint mode, your ''field’s line and column numbers will be updated'' with the last cursor position used (screen field numbers 4 and 5).
 
-===__//Warning//__===
-//Be careful with the use of the Paint action. Returning from the paint mode screen can __unintentionally__ alter the line and column of the field definition currently being displayed, if you end up saving that change. If it has changed and you don’t want to keep it, just use the Cancel option to avoid being prompted to save the change later.//
+===Warning===
+''Be careful with the use of the Paint action. Returning from the paint mode screen can __unintentionally__ alter the line and column of the field definition currently being displayed, if you end up saving that change. If it has changed and you don’t want to keep it, just use the Cancel option to avoid being prompted to save the change later.''
 ----
 
 '''Next:''' [[Field_Definition_Options|Field Definition Options]]
