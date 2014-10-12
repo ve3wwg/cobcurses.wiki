@@ -1,0 +1,39 @@
+=Screen Design using CobCurses=
+This section will describe some guidelines and principles behind the generation of screen programs using CobCurses.
+==Action Mode Screen Guidelines==
+As you know, CobCurses supports [[CobCurses_Modes|two modes of screen operation]]. In action mode, CobCurses is oriented to a certain set of conventions. Understanding these conventions is important for the user of the Screen Designer utility and the user is encouraged to fashion his action mode programs along the same principles for end-user ease of use and consistency.
+
+The CobCurses philosophy is that Screens that manage records should support the following general “actions”, for consistency and to reduce operator training requirements:
+
+{|
+! Action 
+! Description of Operation 
+|-
+| S 
+| Save / Resave the currently displayed record 
+|-
+| E 
+| Exit the screen 
+|-
+| N 
+| New record - begin input sequence 
+|-
+| D 
+| Delete the currently displayed record 
+|-
+| F 
+| Find a record (search and optional browse) 
+|-
+| C 
+| Cancel the current record (clear) 
+|-
+| # 
+| Edit the field by field number 
+|-
+| O 
+| Other - displays other actions that are possible 
+|}
+You application may have other action codes in addition to these. If the number of actions possible becomes a long list (too long for the status line), use ‘O’ for other to cycle through all of the possible choices. ‘O’ is not used for screens with shorter action lists.
+----
+
+Next: [[Record_Maintenance_States|Record Maintenance States]]
