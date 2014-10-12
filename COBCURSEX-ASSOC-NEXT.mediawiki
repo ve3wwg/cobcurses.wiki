@@ -1,0 +1,42 @@
+=COBCURSEX-ASSOC-NEXT=
+This routine is called to obtain the handle to subsequent items in an associative array, when iterating through it. As input, you provide the instance Id and the last iterator handle used. Upon return, a new handle replaces the value in IO-HANDLE.
+
+See [[Iteration_Procedure|Iteration Procedure]] for information about iterating through associative arrays. See also the [[COBCURSEX-ASSOC-FIRST]] routine.
+==Copy Book==
+None.
+===Call===
+<pre>
+    CALL "COBCURSEX-ASSOC-NEXT"
+      USING
+        IN-INSTANCE,
+        IO-HANDLE.
+
+</pre>
+===Inputs===
+<pre>
+    77  IN-INSTANCE             PIC 9(9).
+    77  IO-HANDLE               PIC 9(9).
+</pre>
+The value of IO-HANDLE should be the last handle used. This comes from either [[COBCURSEX-ASSOC-FIRST]] or a prior call to COBCURSEX-ASSOC-NEXT.
+==Outputs==
+<pre>
+    77  IO-HANDLE               PIC 9(9).
+</pre>
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Key was returned 
+|-
+| NC-RET-NOTFOUND 
+| Instance Id was unknown or invalid handle 
+|-
+| NC-RET-END 
+| End of array (no more items to return) 
+|}
+===Notes===
+# The value of the returned handle is invalid when RETURN-CODE is not NC-RET-OK.
+
+----
+Return to the [[Associative_Arrays|Associative Array API]].
