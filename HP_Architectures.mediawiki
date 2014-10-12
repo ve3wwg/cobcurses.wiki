@@ -1,0 +1,44 @@
+=HP Architectures=
+If you are installing CobCurses or Open-Cobol on HPUX, one of the first questions that arises is which HP architecture should I use? CobCurses ./configure will determine the best architecture to build CobCurses for, but this may need to agree with the way Open-Cobol is compiled.
+==Which Architecture Should I Use?==
+If you don't know exactly what your HP hardware supports, it is possible to run a small C program to find out. Go into the CobCurses ./src directory and look for the program hp_cpuid.c file. Compile and run it as follows, using the native cc compiler (or aCC):
+<pre>
+$ cc hp_cpuid.c
+$ ./a.out
+B.11.11 214 214
+</pre>
+The third (last) number is the important one, since this tells us about your hardware. If you were now to look in the C header file /usr/include/sys/unistd.h, you would see the following entries:
+<pre>
+#  define CPU_HP_MC68020  0x20C /* Motorola MC68020 */
+#  define CPU_HP_MC68030  0x20D /* Motorola MC68030 */
+#  define CPU_HP_MC68040  0x20E /* Motorola MC68040 */
+#  define CPU_PA_RISC1_0  0x20B /* HP PA-RISC1.0 */
+#  define CPU_PA_RISC1_1  0x210 /* HP PA-RISC1.1 */
+#  define CPU_PA_RISC1_2  0x211 /* HP PA-RISC1.2 */
+#  define CPU_PA_RISC2_0  0x214 /* HP PA-RISC2.0 */
+#  define CPU_PA_RISC_MAX 0x2FF /* Maximum value for HP PA-RISC systems */
+#  define CPU_HP_INTEL_EM_1_0  0x300 /* HP-INTEL EM  */
+</pre>
+The 214 that the program reported, indicates that your hardware supports the HP PA-RISC2.0 architecture.
+
+The HP C compiler (cc) supports the +DA<architecture> command line option. [[http:''docs.hp.com/en/5966-9844/ch01s05.html|HP documents]] the following choices:
+{|
+! Compiler Option 
+! Architecture 
+|-
+| +DA1.1 
+| PA-RISC1.1 
+|-
+| +DA867 
+| ? 
+|-
+| +DA2.0 or +DA2.0N 
+| PA-RISC2.0 (32-bit) 
+|-
+| +DA2.0W 
+| PA-RISC2.0 (64-bit) 
+|-
+| +DAportable 
+| "portable" 
+|}
+For the HP compiler you should specify one of the above architecture options in both CFLAGS and CPPFLAGS when you run ./configure (this may influence type sizes and other conditional preprocessing).
