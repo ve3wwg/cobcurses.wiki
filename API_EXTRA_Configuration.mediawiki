@@ -57,13 +57,13 @@ This results in the three values (shown with < and > as content quotation marks)
 | <pre><Field one has a , (comma).></pre> 
 |-
 | 2 
-| \<"Field-2\> 
+| <pre><"Field-2></pre> 
 |-
 | 3 
-| \<Field 3 has a " quote.\> 
+| <pre><Field 3 has a " quote.></pre> 
 |-
 | 4 
-| \<Four has a \ backslash\> 
+| <pre><Four has a \ backslash></pre> 
 |}
 The first backslash escapes field 1's comma. Field 2 includes a double quote as the first character of the data and is unquoted. Field 3 escapes a double quote within double quotes.
 
@@ -84,22 +84,22 @@ can then be parsed into the following text segments (columns):
 ! Value 
 |-
 | 1 
-| \<some_cmd\> 
+| <pre><some_cmd></pre> 
 |-
 | 2 
-| \<-v\> 
+| <pre><-v></pre> 
 |-
 | 3 
-| \<--comment\> 
+| <pre><--comment></pre> 
 |-
 | 4 
-| \<This has been a "slice"\> 
+| <pre><This has been a "slice"></pre> 
 |-
 | 5 
-| \<file1\> 
+| <pre><file1></pre> 
 |-
 | 6 
-| \<file2\> 
+| <pre><file2></pre> 
 |}
 
 ----
