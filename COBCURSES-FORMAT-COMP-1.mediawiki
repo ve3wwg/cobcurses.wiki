@@ -1,0 +1,55 @@
+=COBCURSES-FORMAT-COMP-1=
+This routine allows you to format a COMP-1 value nicely into user readable text (See also [[COBCURSES-FORMAT-COMP-2]] for COMP-2 data types). The output will be scientific notation when it needs to be. When WS-IN-ENG-FORMAT-FLAG is 'Y', the exponents used will be some multiple of 3 (engineering format).
+
+The value of WS-IN-DIGITS indicates how many significant digits you expect in the result. This value affects how the result is rounded for displaying purposes. Specifying too many digits for a COMP-1 item will result in some erroneous digits in the least significant places. See the page [[floating-point-precision|Floating Point Precision]] for some guidelines.
+
+The optional [[UNITS-CONFIG-STRING|WS-IN-UNITS-CONFIG]] argument allows the result to be formatted to use units, where possible. When omitted, no units are attached to the result string.
+
+The output buffer WS-OUT-BUFFER receives the formatted result, to a maximum of WS-IN-BUFFER-LENGTH bytes. There should be room enough for the number of digits expected, plus leading sign, 'E+999' in case an exponent is necessary, and optionally space for unit designations.
+===Call===
+<pre>
+    CALL "COBCURSES-FORMAT-COMP-1"
+      USING
+        WS-IN-COMP-1-ITEM,
+        WS-IN-ENG-FORMAT-FLAG,    (When omitted, 'Y' is assumed)
+        WS-IN-DIGITS,
+        WS-IN-UNITS-CONFIG,       (Can be omitted)
+        WS-OUT-BUFFER,
+        WS-IN-BUFFER-LENGTH.      (When omitted, last length used is assumed)
+
+</pre>
+===Inputs===
+<pre>
+    01  WS-IN-COMP-1-ITEM                 COMP-1.
+    01  WS-IN-ENG-FORMAT-FLAG             PIC X VALUE 'Y'.
+    01  WS-IN-DIGITS                      PIC 99.
+    01  WS-IN-UNITS-CONFIG                PIC X(50)
+        VALUE "-asis,k=3,Meg=6,-append=ohms ".  (for example)
+    01  WS-IN-BUFFER-LENGTH               PIC 99.
+
+</pre>
+===Outputs===
+<pre>
+    01  WS-OUT-BUFFER                     PIC X(32).
+</pre>
+===Return Codes===
+{|
+! RETURN-CODE 
+! Notes 
+|-
+| NC-RET-OK 
+| Successful 
+|-
+| NC-RET-TRUNCATED 
+| Result was larger than the buffer permitted 
+|-
+| NC-RET-BADPARM 
+| An essential argument was not supplied or was incorrect, or the omitted length has no former value to assume 
+|}
+===Notes===
+# Made available in release 0.94
+# No units are provided if WS-IN-UNITS-CONFIG is omitted.
+# The last length used in this call is assumed if WS-IN-BUFFER-LENGTH is omitted.
+
+----
+Return to [[Miscellaneous API Routines]]
