@@ -336,7 +336,11 @@ suitable environment setup script.
 Following that you need to initialize your personal
 CobCurses database by invoking the command :
 
-  init-cobcurses
+  init-cobcurses (out of date)
+
+now
+
+  init-cobc [-t -]
 
 This initializes files in /home/wgay/cobcurses/data
 This initializes files in /home/wgay/cobcurses/data
@@ -350,6 +354,9 @@ make[2]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src'
 make[1]: Leaving directory `/home/wgay/work/jun15/cobcurses-0.92/src'
 
 </pre>
+
+The init-cobc option '''''-t -''''' optionally includes records for a demo. If you don't need the demo data, leave the option off.
+
 ==5. Environmental Changes==
 The following example shows a ''temporary environment'' change. To effect the change permanently, you should modify your /etc/profile or your $HOME/.profile (or equivalent) scripts.
 <pre>
