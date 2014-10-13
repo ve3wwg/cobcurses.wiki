@@ -17,8 +17,8 @@ Note that eventually there are plans to use PDCurses in the future for native Wi
 ==Installation==
 Visit the link [[Index|Installation and configuration]] or shortcut to the installation section of interest in the Wiki navigation column to your left.
 
-* [[Linux_Installation Linux Installation]]
-* [[Cygwin_Installation Cygwin Installation]]
+* [[Linux_Installation|Linux Installation]]
+* [[Cygwin_Installation|Cygwin Installation]]
 ==User Guide==
 A general [[General_Documentation|User Guide]] is available, which covers the conventions, recommendations and theory of operation behind CobCurses.
 ==Programming Information==
