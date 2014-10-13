@@ -16,7 +16,7 @@ Note that eventually there are plans to use PDCurses in the future for native Wi
 # The usual POSIX tools (like sed and a Bourne-like shell)
 ==Installation==
 Visit the link [[Index|Installation and configuration]] or shortcut to the installation section of interest in the Wiki navigation column to your left.
-
+* [[Installing-Open-Cobol|Installing OpenCobol]]
 * [[Linux_Installation|Linux Installation]]
 * [[Cygwin_Installation|Cygwin Installation]]
 ==User Guide==
