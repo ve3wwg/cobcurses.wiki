@@ -1,22 +1,23 @@
 =Welcome To CobCurses=
-CobCurses is a package for use with the [[http://sourceforge.net/projects/open-cobol/|Open-Cobol compiler]]. This provides the COBOL programmer the ability to program screens in Open-Cobol, without SCREENS SECTION support. Since the screen I/O operations depend heavily on a curses package (see [http://www.wrkgrp.com/support/Curses.html a curses primer]), it must be compiled with a supported curses library.
+CobCurses is a package for use with [https://sourceforge.net/projects/open-cobol/ GnuCOBOL(formerly OpenCOBOL)]. This provides the COBOL programmer the ability to program screens in OpenCOBOL/GnuCOBOL, without using/needing SCREEN SECTION support.
+Since the screen I/O operations depend heavily on a curses package (see [http://www.wrkgrp.com/support/Curses.html a curses primer]), it must be compiled with a supported curses library.
 ==Supported Curses Libraries==
 # Standard system curses (on some platforms, such as HP)
-# [http://www.gnu.org/software/ncurses/ Ncurses] (GNU, Linux, UNIX and Cygwin)
+# [https://www.gnu.org/software/ncurses/ Ncurses] (GNU, Linux, UNIX, Cygwin / MSYS)
 ==Unsupported Curses Libraries==
-# [http://sourceforge.net/projects/pdcurses PDCurses] (for posix platforms)
+# [https://pdcurses.org/ PDCurses] (for POSIX platforms)
 
 Note that eventually there are plans to use PDCurses in the future for native Windows builds.
 ==Package Prerequisites:==
-# Open-Cobol support (version 0.33.0+ and must support the compiler -b option)
+# OpenCOBOL / GnuCOBOL (version 0.33.0+, must support the compiler -b option)
 # Curses library (see above)
-# Indexed Sequential File support from the Cobol compiler (Berkeley Database Library or equivalent)
-# automake (also required for Open-Cobol)
+# Indexed Sequential File support in the COBOL runtime
+# automake
 # GNU make
 # The usual POSIX tools (like sed and a Bourne-like shell)
 ==Installation==
 Visit the link [[Index|Installation and configuration]] or shortcut to the installation section of interest in the Wiki navigation column to your left.
-* [[Installing-Open-Cobol|Installing OpenCobol]]
+* [[Installing-Open-Cobol|Installing OpenCOBOL]]
 * [[Linux_Installation|Linux Installation]]
 * [[Cygwin_Installation|Cygwin Installation]]
 ==User Guide==
@@ -24,7 +25,7 @@ A general [[General_Documentation|User Guide]] is available, which covers the co
 ==Programming Information==
 * [[Programmers_Guide]]
 ==Screen Shots==
-Cobcurses has menu capability as well, which is shown in some of the example screen shots below:
+CobCurses has menu capability as well, which is shown in some of the example screen shots below:
 
 [[https://github.com/ve3wwg/cobcurses/blob/master/images/SS_Actions.jpg]]
 [[https://github.com/ve3wwg/cobcurses/blob/master/images/SS_Avail_Fields.jpg]]
